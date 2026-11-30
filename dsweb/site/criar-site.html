@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if("scrollRestoration" in history){history.scrollRestoration="manual"}if(!location.hash){scrollTo(0,0)}</script>
+<title>Crie o seu site em 3 passos · Design System · Érick Jesus</title>
+<meta name="description" content="Escolha nome, logo, cores e fonte, veja o seu site pronto na hora e baixe tudo para publicar ou para a sua IA continuar. Grátis, acessível e sem cadastro.">
+<meta name="theme-color" content="#102a21">
+<link rel="stylesheet" href="assets/css/ds-fonts.css">
+<link rel="stylesheet" href="assets/css/ds-tokens.css">
+<link rel="stylesheet" href="assets/css/ds-base.css">
+<link rel="stylesheet" href="assets/css/criar-site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header site-header--brand">
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="https://erickjesus.com/">Érick Jesus</a>
+    <nav class="site-nav" aria-label="Principal"><button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-principal" data-ds-nav-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+      <ul class="site-nav__list" id="nav-principal"><li><a href="https://erickjesus.com/#trabalhos">Trabalhos</a></li><li><a href="https://erickjesus.com/ideias/">Ideias</a></li><li><a href="design-system.html" aria-current="page">Design System</a></li><li><a href="https://erickjesus.com/sobre.html">Sobre</a></li><li><a href="https://erickjesus.com/?origem=ds-criar-site#contato">Contato</a></li></ul></nav>
+  </div>
+  <div class="container wz-hero">
+    <p class="wz-hero__kicker"><a href="design-system.html">Prumo</a> · Criar o meu site</p>
+    <h1>Seu site pronto em 3 passos.</h1>
+    <p class="wz-hero__lead">Escolha nome, cores e fonte, veja o resultado na hora e baixe tudo: o site para publicar e as regras para a sua IA continuar. Grátis, sem cadastro.</p>
+  </div>
+</header>
+
+<main id="conteudo" class="container wz" data-wizard>
+  <ol class="steps wz-steps" aria-label="Passos">
+    <li data-step-ind="1" aria-current="step"><span class="steps__marker" aria-hidden="true">1</span><div><p class="steps__title">Sua marca <span class="sr-only" data-step-state></span></p><p class="steps__text">Nome, logo, cores e fonte</p></div></li>
+    <li data-step-ind="2"><span class="steps__marker" aria-hidden="true">2</span><div><p class="steps__title">Modelo <span class="sr-only" data-step-state></span></p><p class="steps__text">Que tipo de site</p></div></li>
+    <li data-step-ind="3"><span class="steps__marker" aria-hidden="true">3</span><div><p class="steps__title">Levar para a IA <span class="sr-only" data-step-state></span></p><p class="steps__text">Baixar e pedir à sua IA</p></div></li>
+  </ol>
+
+  <div class="wz-layout">
+    <form class="wz-form" id="wz-form" novalidate>
+      <!-- PASSO 1 -->
+      <section class="wz-step card" data-step="1" aria-labelledby="wz-t1">
+        <h2 id="wz-t1" tabindex="-1">1. Sua marca</h2>
+        <div class="field">
+          <label for="wz-nome">Nome do negócio (obrigatório)</label>
+          <input id="wz-nome" name="nome" type="text" autocomplete="organization" required maxlength="60" placeholder="Ex.: Padaria Sol">
+          <p class="field-error" id="wz-nome-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <span class="wz-label" id="wz-logo-l">Logo (opcional)</span>
+          <p class="field-help" id="wz-logo-h">PNG, SVG, JPG ou WebP. O arquivo fica só no seu navegador: não é enviado para nenhum servidor.</p>
+          <div class="wz-file">
+            <label class="btn btn--secondary" for="wz-logo">Escolher logo</label>
+            <input class="sr-only" id="wz-logo" type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" aria-describedby="wz-logo-h">
+            <span class="wz-file__name" id="wz-logo-nome" aria-live="polite">Nenhum logo escolhido</span>
+            <button class="btn btn--secondary" type="button" id="wz-logo-tirar" hidden>Tirar o logo</button>
+          </div>
+          <p class="field-help">Se o logo for escuro, ele pode sumir no cabeçalho colorido. Nesse caso, use a versão clara (branca) do logo.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Fonte</legend>
+          <div class="wz-options" id="wz-fontes"></div>
+        </fieldset>
+
+        <div class="wz-colors">
+          <div class="field">
+            <label for="wz-cor">Cor principal</label>
+            <p class="field-help" id="wz-cor-h">Usada nos botões, links e no cabeçalho.</p>
+            <div class="wz-color"><input id="wz-cor-pick" type="color" value="#17352a" aria-label="Escolher a cor principal no seletor" tabindex="-1"><input id="wz-cor" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="7" value="#17352a" aria-describedby="wz-cor-h"></div>
+          </div>
+          <div class="field">
+            <label for="wz-dest">Cor de destaque</label>
+            <p class="field-help" id="wz-dest-h">Só para detalhes e fundos suaves. Nunca vira texto.</p>
+            <div class="wz-color"><input id="wz-dest-pick" type="color" value="#c9a227" aria-label="Escolher a cor de destaque no seletor" tabindex="-1"><input id="wz-dest" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="7" value="#c9a227" aria-describedby="wz-dest-h"></div>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Cantos</legend>
+          <div class="wz-options wz-options--row">
+            <div class="choice"><input type="radio" name="raio" id="wz-r0" value="0"><label for="wz-r0">Retos</label></div>
+            <div class="choice"><input type="radio" name="raio" id="wz-r8" value="8" checked><label for="wz-r8">Suaves</label></div>
+            <div class="choice"><input type="radio" name="raio" id="wz-r16" value="16"><label for="wz-r16">Arredondados</label></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Fundo da página</legend>
+          <div class="wz-options wz-options--row" id="wz-fundos"></div>
+        </fieldset>
+
+        <div class="wz-notes" id="wz-notas" role="status" aria-live="polite"></div>
+        <div class="wz-nav"><button class="btn btn--primary" type="button" data-go="2">Continuar para o modelo</button></div>
+      </section>
+
+      <!-- PASSO 2 -->
+      <section class="wz-step card" data-step="2" aria-labelledby="wz-t2" hidden>
+        <h2 id="wz-t2" tabindex="-1">2. Modelo</h2>
+        <fieldset class="field">
+          <legend>Que tipo de site você quer?</legend>
+          <p class="field-help">Os textos e as ilustrações são de exemplo. No passo 3, a sua IA troca tudo pelo que é do seu negócio.</p>
+          <div class="wz-options" id="wz-modelos"></div>
+        </fieldset>
+        <a class="wz-jump" href="#wz-prev-t">Ver a prévia</a>
+        <div class="wz-nav"><button class="btn btn--secondary" type="button" data-go="1">Voltar</button><button class="btn btn--primary" type="button" data-go="3">Continuar para baixar</button></div>
+      </section>
+
+      <!-- PASSO 3 -->
+      <section class="wz-step card" data-step="3" aria-labelledby="wz-t3" hidden>
+        <h2 id="wz-t3" tabindex="-1">3. Levar para a sua IA</h2>
+        <p class="wz-intro">Falta pouco. O seu site já está montado com textos de exemplo. Agora você baixa e pede para a sua IA trocar os textos pelos do seu negócio.</p>
+        <div class="field">
+          <label for="wz-sobre">O que é o seu negócio, em uma frase (opcional)</label>
+          <p class="field-help" id="wz-sobre-h">Vai no pedido para a sua IA, para ela já saber do que se trata.</p>
+          <textarea id="wz-sobre" rows="3" maxlength="300" aria-describedby="wz-sobre-h" placeholder="Ex.: Padaria de bairro com pão de fermentação natural, café da manhã e entrega na vizinhança."></textarea>
+        </div>
+
+        <div class="field">
+          <span class="wz-label">Fotos (opcional)</span>
+          <p class="field-help" id="wz-fotos-h">A primeira foto aparece no destaque do site. Todas vão no pacote para a sua IA usar. Ficam só no seu navegador até você baixar.</p>
+          <div class="wz-file">
+            <label class="btn btn--secondary" for="wz-fotos">Escolher fotos</label>
+            <input class="sr-only" id="wz-fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="wz-fotos-h">
+          </div>
+          <ul class="wz-photos" id="wz-lista-fotos"></ul>
+        </div>
+
+        <ol class="wz-finish">
+          <li>
+            <h3>Baixe o seu site</h3>
+            <p>Vem um arquivo .zip (uma pasta compactada) com o site pronto, o guia para colocar no ar e as regras para a sua IA.</p>
+            <button class="btn btn--cta" type="button" id="wz-baixar">Baixar meu site (.zip)</button>
+            <div class="wz-done" id="wz-feito" hidden>
+              <p class="wz-done__t">Baixado: <strong id="wz-arquivo">site.zip</strong>, na pasta Downloads.</p>
+              <p>Quer ver antes? Descompacte o arquivo e abra <code>site/index.html</code>. Para colocar no ar sem programar, siga o <code>COMO-PUBLICAR.md</code> que vem dentro.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Copie o pedido para a IA</h3>
+            <p>Ele já explica à IA o que é o seu negócio, onde estão os arquivos e as regras do site.</p>
+            <label class="sr-only" for="wz-pedido">Pedido para a IA</label>
+            <textarea id="wz-pedido" rows="8" readonly></textarea>
+            <button class="btn btn--primary" type="button" id="wz-copiar">Copiar pedido</button>
+          </li>
+          <li>
+            <h3>Abra a sua IA, anexe o .zip e cole o pedido</h3>
+            <p>Funciona no Claude, no ChatGPT ou no Gemini. A IA faz perguntas curtas, uma de cada vez, e devolve o site com os seus textos.</p>
+            <details class="wz-help-box"><summary>A minha IA não aceita o arquivo .zip</summary><p>Descompacte o arquivo: no Windows, clique com o botão direito e escolha "Extrair tudo"; no Mac e no celular, toque no arquivo. Depois anexe o arquivo <code>design-system/AGENTS.md</code> e as páginas da pasta <code>site/</code>.</p></details>
+          </li>
+        </ol>
+        <p class="wz-help">Travou em algum passo? Quer ajuda para fazer isso? <a href="https://erickjesus.com/?origem=ds-criar-site#contato">Me fala</a>.</p>
+        <div class="wz-nav"><button class="btn btn--secondary" type="button" data-go="2">Voltar</button></div>
+      </section>
+      <p class="wz-toast" id="wz-aviso" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="wz-preview" aria-labelledby="wz-prev-t">
+      <div class="wz-preview__bar">
+        <h2 id="wz-prev-t">Prévia ao vivo</h2>
+        <div class="wz-seg" role="group" aria-label="Tamanho da prévia">
+          <button class="btn btn--secondary" type="button" data-w="390" aria-pressed="true">Celular</button>
+          <button class="btn btn--secondary" type="button" data-w="1280" aria-pressed="false">Computador</button>
+        </div>
+      </div>
+      <div class="wz-frame" id="wz-frame-box"><iframe id="wz-frame" title="Prévia do seu site"></iframe></div>
+      <p class="wz-contrast" id="wz-contraste"></p>
+    </section>
+  </div>
+
+  <p class="wz-help"><a href="conceitos-ux.html">Por que o site sai assim? Conceitos de UX em linguagem simples</a></p>
+  <p class="wz-help"><a href="auditor.html">Mexeu no site depois? Confira a acessibilidade no auditor</a></p>
+  </main>
+
+<footer class="site-footer"><div class="container"><ul class="site-footer__links"><li><a href="https://www.linkedin.com/in/erickjesus/">LinkedIn</a></li><li><a href="https://erickjesus.com/privacidade.html">Privacidade</a></li><li><a class="wcag-badge" href="https://erickjesus.com/acessibilidade.html"><svg class="icon wcag-badge__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14M12 8.5v5M9 21l3-7.5 3 7.5"/></svg>Acessibilidade: meta WCAG AAA</a></li></ul><p class="site-footer__legal">© 2026 Érick Jesus · São Paulo · BR. Código aberto (MIT) e documentação CC BY 4.0. Nada do que você escolhe aqui sai do seu navegador.</p></div></footer>
+<script src="assets/js/ds-components.js" defer></script>
+<script src="assets/js/ds-engine.js"></script>
+<script src="assets/js/ds-assets.js"></script>
+<script src="assets/js/ds-wizard.js"></script>
+</body>
+</html>

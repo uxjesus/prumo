@@ -1,0 +1,182 @@
+/* ==========================================================================
+   v0.7 Camada Material (Material 3 Expressive adaptado ao Prumo)
+   Mesmas decisões do Material: camada de estado (8% hover, 10% foco e toque),
+   botão em pílula que fica mais quadrado ao pressionar, elevação em 5 níveis,
+   cards elevado/preenchido/contorno, molas no movimento e onda de toque (JS).
+   Valores perto do Material, com pequenas diferenças: card 13px (M3 12),
+   diálogo 26px (M3 28), botão 48px (M3 40, sobe por causa do alvo AAA de 44px).
+   ========================================================================== */
+@property --sl{syntax:'<number>';inherits:false;initial-value:0}
+:root{--sl-color:currentColor}
+/* véu da camada de estado: usa a cor do conteúdo, então funciona com qualquer marca */
+.btn,.btn:active,.btn:focus-visible,.icon-btn,.icon-btn:active,.icon-btn:focus-visible,.btn-group button,.btn-group button:active,.tabs__tab,.tabs__tab:active,.pagination a,.pagination a:active,.menu__item,.menu__item:focus-visible,.menu__item:active,.qty button,.qty button:active,.card--link,.card--link:active,.pcard,.pcard:active,.bl-chips button,.bl-chips button:active,.bk-tile,.bk-tile:active,.bk-pill,.bk-pill:active,.st-btn,.st-btn:active{
+  background-image:linear-gradient(color-mix(in srgb,var(--sl-color) calc(var(--sl) * 100%),transparent) 0 0)}@media (hover:hover){.btn:hover,.icon-btn:hover,.btn-group button:hover,.tabs__tab:hover,.pagination a:hover,.menu__item:hover,.qty button:hover,.card--link:hover,.pcard:hover,.bl-chips button:hover,.bk-tile:hover,.bk-pill:hover,.st-btn:hover{
+  background-image:linear-gradient(color-mix(in srgb,var(--sl-color) calc(var(--sl) * 100%),transparent) 0 0)}}
+@media (hover:hover){
+  .btn:hover,.icon-btn:hover,.btn-group button:hover,.tabs__tab:hover,.pagination a:hover,.menu__item:hover,.qty button:hover,
+  .card--link:hover,.pcard:hover,.bl-chips button:hover,.bk-tile:hover,.bk-pill:hover,.st-btn:hover{--sl:var(--state-hover)}
+}
+
+.btn:focus-visible,.icon-btn:focus-visible,.btn-group button:focus-visible,.tabs__tab:focus-visible,.pagination a:focus-visible,.menu__item:focus-visible,.qty button:focus-visible,
+.card--link:focus-within,.pcard:focus-within,.bl-chips button:focus-visible,.bk-tile:focus-visible,.bk-pill:focus-visible,.st-btn:focus-visible{--sl:var(--state-focus)}
+.btn:active,.icon-btn:active,.btn-group button:active,.tabs__tab:active,.pagination a:active,.menu__item:active,.qty button:active,
+.card--link:active,.pcard:active,.bl-chips button:active,.bk-tile:active,.bk-pill:active,.st-btn:active{--sl:var(--state-press)}
+
+/* ---------- botões ---------- */
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:48px;padding:var(--space-2) var(--space-5);border-width:1px;border-radius:var(--radius-button);font-weight:600;letter-spacing:.006em;-webkit-tap-highlight-color:transparent;
+  transition:--sl 150ms linear,border-radius var(--duration-spring-fast) var(--spring-fast),box-shadow 200ms var(--ease),background-color 200ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{border-radius:var(--radius-button)}
+
+.btn .icon,.btn svg{width:1.25rem;height:1.25rem;flex:none;margin-inline-start:calc(-1 * var(--space-1))}
+.btn--primary{background-color:var(--color-action-primary-default)}@media (hover:hover){.btn--primary:hover{background-color:var(--color-action-primary-default)}}
+.btn--secondary{background-color:var(--color-surface-default);border-color:var(--color-border-control)}@media (hover:hover){.btn--secondary:hover{background-color:var(--color-surface-default);border-color:var(--color-border-control)}}
+.btn--cta{background-color:var(--color-highlight-sun);filter:none}@media (hover:hover){.btn--cta:hover{background-color:var(--color-highlight-sun);filter:none}}
+.btn--tonal{background-color:var(--color-surface-muted);color:var(--color-text-default)}
+.btn--text{background-color:transparent;color:var(--color-action-primary-default);padding-inline:var(--space-4)}
+.btn--elevated{background-color:var(--color-surface-default);color:var(--color-action-primary-default);box-shadow:var(--elevation-1)}
+@media (hover:hover){
+  .btn--primary:hover,.btn--cta:hover,.btn--tonal:hover{box-shadow:var(--elevation-1)}
+  .btn--elevated:hover{box-shadow:var(--elevation-2)}
+}
+
+.btn--lg{min-height:56px;padding-inline:var(--space-6);font-size:1.0625rem}
+.btn:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;box-shadow:none;background-color:color-mix(in srgb,var(--color-text-default) 12%,transparent);color:color-mix(in srgb,var(--color-text-default) 60%,transparent);border-color:transparent}
+
+/* botão de ícone: círculo que fica mais quadrado ao pressionar */
+.icon-btn{position:relative;overflow:hidden;border-width:1px;border-radius:var(--radius-button);transition:--sl 150ms linear,border-radius var(--duration-spring-fast) var(--spring-fast),background-color 200ms var(--ease)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:focus-visible{border-radius:var(--radius-button)}
+@media (hover:hover){.icon-btn:hover{background-color:transparent}}
+.icon-btn--filled{background-color:var(--color-action-primary-default);color:var(--color-text-on-dark)}@media (hover:hover){.icon-btn--filled:hover{background-color:var(--color-action-primary-default);color:var(--color-text-on-dark)}}
+.icon-btn--tonal{background-color:var(--color-surface-muted)}@media (hover:hover){.icon-btn--tonal:hover{background-color:var(--color-surface-muted)}}
+/* grupo de botões conectado: cantos internos pequenos, externos redondos, o escolhido vira pílula */
+.btn-group{gap:2px;border:0;border-radius:0;overflow:visible}
+.btn-group button{position:relative;overflow:hidden;min-height:48px;padding-inline:var(--space-4);border-radius:var(--radius-md);background-color:var(--color-surface-muted);color:var(--color-text-default);
+  transition:--sl 150ms linear,border-radius var(--duration-spring-fast) var(--spring-fast),background-color 200ms var(--ease)}
+.btn-group button+button{border-left:0}
+.btn-group button:first-child{border-radius:var(--radius-button) var(--radius-md) var(--radius-md) var(--radius-button)}
+.btn-group button:last-child{border-radius:var(--radius-md) var(--radius-button) var(--radius-button) var(--radius-md)}
+.btn-group button:only-child{border-radius:var(--radius-button)}
+@media (hover:hover){.btn-group button:hover{background-color:var(--color-surface-muted)}}
+.btn-group button[aria-pressed="true"]{background-color:var(--color-action-primary-default);color:var(--color-text-on-dark);border-radius:var(--radius-button)}
+.btn-group button:active{transform:none}
+.btn-group button:focus-visible{outline-offset:2px}
+
+/* ---------- cards: elevado (padrão), preenchido e contorno ---------- */
+.card,.tile,.idea-card,.pcard{border:0;border-radius:var(--radius-lg);background-color:var(--color-surface-default);box-shadow:var(--elevation-1)}
+.card--filled{background-color:var(--color-surface-muted);box-shadow:none}
+.card--outlined,.pricing{border:1px solid var(--color-border-decorative);box-shadow:none}
+.pricing--featured{border-color:transparent;box-shadow:var(--elevation-2)}
+.card--link,.pcard,.work-card--link{transition:--sl 150ms linear,box-shadow 250ms var(--ease),transform var(--duration-spring-fast) var(--spring-fast)}
+@media (hover:hover){
+  .card--link:hover,.pcard:hover{transform:none;box-shadow:var(--elevation-2)}
+  .card--outlined.card--link:hover,.card--filled.card--link:hover{box-shadow:var(--elevation-1)}
+  .work-card--link:hover{transform:none;box-shadow:var(--elevation-3)}
+  .pcard:hover{border-color:transparent}
+}
+
+.card--link:active,.pcard:active,.work-card--link:active{transform:scale(.99);box-shadow:var(--elevation-1)}
+.card--link:focus-within{outline:3px solid var(--color-action-primary-default);outline-offset:3px}
+.pcard__media,.tile__media{border-radius:var(--radius-md)}
+.metric-card,.testimonial,.feature{border-radius:var(--radius-lg)}
+
+/* ---------- etiquetas e chips (Material: cantos de 8px) ---------- */
+.tag{border-radius:var(--radius-md)}
+.bl-chips button{position:relative;overflow:hidden;border-width:1px;border-radius:var(--radius-md);transition:--sl 150ms linear,background-color 200ms var(--ease)}
+.bl-chips button[aria-pressed="true"]{background-color:var(--color-surface-muted);border-color:var(--color-surface-muted);color:var(--color-text-default)}
+.bl-chips button[aria-pressed="true"]::before{content:"✓";content:"✓" / "";margin-right:var(--space-2)}
+
+/* ---------- campos: contorno de 4px de canto, como o Material ---------- */
+.field input,.field textarea,.field select{border-radius:var(--radius-sm)}
+.choice input{transition:box-shadow 150ms linear,transform var(--duration-fast) var(--ease)}
+@media (hover:hover){.choice input:hover:not(:disabled){box-shadow:0 0 0 10px color-mix(in srgb,var(--color-action-primary-default) calc(var(--state-hover) * 100%),transparent)}}
+
+.choice input:active:not(:disabled){box-shadow:0 0 0 10px color-mix(in srgb,var(--color-action-primary-default) calc(var(--state-press) * 100%),transparent)}
+
+/* interruptor: trilho 52x32, polegar cresce ao ligar e ao pressionar */
+.switch input{width:52px;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),box-shadow 150ms linear}
+.switch input::before{top:6px;left:6px;width:16px;height:16px;transition:transform var(--duration-spring-fast) var(--spring-fast),width var(--duration-spring-fast) var(--spring-fast),height var(--duration-spring-fast) var(--spring-fast),top var(--duration-spring-fast) var(--spring-fast),left var(--duration-spring-fast) var(--spring-fast),background-color 200ms var(--ease)}
+.switch input:checked::before{top:2px;left:2px;width:24px;height:24px;transform:translateX(20px)}
+.switch input:active::before{top:0;left:0;width:28px;height:28px}
+.switch input:checked:active::before{transform:translateX(20px)}
+@media (hover:hover){.switch input:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--color-action-primary-default) calc(var(--state-hover) * 100%),transparent)}}
+
+
+/* abas: indicador de 3px com cantos de cima arredondados, desliza com mola */
+.tabs__tab{position:relative;border-bottom-color:transparent;transition:--sl 150ms linear}
+@media (hover:hover){.tabs__tab:hover{background-color:transparent}}
+.tabs__tab::after{content:"";position:absolute;left:var(--space-3);right:var(--space-3);bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--color-action-primary-default);transform:scaleX(0);transition:transform var(--duration-spring-fast) var(--spring-fast)}
+.tabs__tab[aria-selected="true"]{border-bottom-color:transparent;color:var(--color-action-primary-default)}
+.tabs__tab[aria-selected="true"]::after{transform:scaleX(1)}
+
+/* paginação: círculos sem borda, a página atual preenchida */
+.pagination a{border-color:transparent;border-radius:var(--radius-button);transition:--sl 150ms linear,border-radius var(--duration-spring-fast) var(--spring-fast)}
+@media (hover:hover){.pagination a:hover{background-color:transparent}}
+.pagination a:active{transform:scale(.94)}
+.pagination a[aria-current="page"]{background-color:var(--color-action-primary-default)}@media (hover:hover){.pagination a[aria-current="page"]:hover{background-color:var(--color-action-primary-default)}}
+/* menus, dicas e camadas */
+.menu__list{border:0;border-radius:var(--radius-sm);box-shadow:var(--elevation-2);padding:var(--space-2) 0}
+.menu__item{min-height:48px;border-radius:0;padding-inline:var(--space-4)}
+.menu__item:focus-visible{background-color:transparent}@media (hover:hover){.menu__item:hover{background-color:transparent}}
+.tooltip__content{border-radius:var(--radius-sm)}
+.modal,.cmdk{border-radius:var(--radius-2xl);box-shadow:var(--elevation-3)}
+.drawer{border-radius:var(--radius-2xl) 0 0 var(--radius-2xl)}
+.toast-region>*{box-shadow:var(--elevation-3)}
+.cookie{border:0;box-shadow:var(--elevation-3)}
+.fab{min-height:56px;border-radius:var(--radius-lg);background-color:var(--color-surface-muted);color:var(--color-text-default);box-shadow:var(--elevation-3)}
+@media (hover:hover){.fab:hover{box-shadow:var(--elevation-4)}}
+
+.fab:active{border-radius:var(--radius-md)}
+.qty{border-radius:var(--radius-button)}
+.qty button{position:relative;overflow:hidden;transition:--sl 150ms linear}
+@media (hover:hover){.qty button:hover{background-color:var(--color-surface-default)}}
+/* ---------- sites de exemplo ---------- */
+.bk-tile,.bk-pill{position:relative;overflow:hidden;transition:--sl 150ms linear,transform var(--duration-spring-fast) var(--spring-fast),border-radius var(--duration-spring-fast) var(--spring-fast)}
+.bk-tile:active{transform:scale(.98)}
+.st-btn{position:relative;overflow:hidden;border-radius:var(--radius-button);transition:--sl 150ms linear,border-radius var(--duration-spring-fast) var(--spring-fast)}
+.st-btn:active{transform:scale(.97)}
+.co-ship__opt,.pq-rad{transition:background-color 200ms var(--ease),border-color 200ms var(--ease)}
+/* a seguradora é cópia fiel do case real: mantém os botões como no case */
+.pq .btn{border-width:2px;border-radius:var(--radius-md);padding:var(--space-3) var(--space-5)}
+.pq .btn:active{border-radius:var(--radius-md)}
+@media (hover:hover){.pq .btn--primary:hover{background-color:var(--color-action-primary-hover);box-shadow:none}.pq .btn--cta:hover{filter:brightness(.95);box-shadow:none}}
+/* alvos que encolhiam em 320px */
+.bk-round,.pq-info{flex:none;min-width:44px}
+
+/* onda de toque (criada pelo components.js) */
+.ds-ripple{position:absolute;z-index:0;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);pointer-events:none;animation:ds-ripple 550ms var(--ease) forwards}
+@keyframes ds-ripple{to{transform:scale(1);opacity:0}}
+
+/* contraste alto e cores forçadas: cards ganham borda de novo */
+@media (prefers-contrast:more){.card,.tile,.idea-card,.pcard,.menu__list{border:2px solid var(--color-border-control)}.btn--tonal,.btn-group button{outline:1px solid var(--color-border-control);outline-offset:-1px}}
+@media (forced-colors:active){.card,.tile,.idea-card,.pcard,.menu__list,.btn-group button,.btn--tonal,.btn--text{border:1px solid CanvasText}.tabs__tab::after{background:Highlight}}
+/* reduzir movimento: nada de onda, mola ou encolher; o estado muda na hora */
+@media (prefers-reduced-motion:reduce){.ds-ripple{display:none}.btn:active,.icon-btn:active,.pagination a:active,.st-btn:active{transform:none}.card--link:active,.pcard:active,.work-card--link:active,.bk-tile:active{transform:none}}
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{transition-duration:0ms!important;animation:none!important}
+:root[data-motion="reduce"] .ds-ripple{display:none}
+/* no toque, a forma muda com a mola (o bloco de movimento v0.4.1 encurtava para 80ms) */
+.btn:active,.icon-btn:active,.pagination a:active,.btn-group button:active,.st-btn:active{transition:--sl 150ms linear,transform 120ms var(--ease),border-radius var(--duration-spring-fast) var(--spring-fast),box-shadow 200ms var(--ease),background-color 200ms var(--ease)}
+.tabs [role="tab"]:active,.qty button:active{transform:none;transition:--sl 150ms linear}
+
+/* v0.7 card com mídia (Material): imagem ou prévia no topo, conteúdo abaixo */
+.card:has(>.card__media){padding:var(--space-3) var(--space-3) var(--space-5)}
+.card:has(>.card__media)>:not(.card__media){margin-inline:var(--space-3)}
+.card>.eyebrow{margin-bottom:calc(-1 * var(--space-2))}
+.card__media{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:var(--radius-md);background:var(--media-bg,var(--color-surface-muted));box-shadow:inset 0 0 0 1px var(--color-border-decorative)}
+.card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.card__media iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.card .cluster{margin:0;padding:0;list-style:none;gap:var(--space-2)}
+.card .cluster li{max-width:none}
+.card-list{margin:0;padding:0;list-style:none;gap:var(--space-6)}
+.card-list>li{display:flex;max-width:none}
+.card-list>li>.card{width:100%}
+.section__actions{margin-top:var(--space-6)}
+
+/* v0.7 conclusão: confete por cima de tudo, sem bloquear clique; some com reduzir movimento */
+.ds-confetti{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ds-confetti{display:none}}
+.done-note{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);margin:var(--space-7) 0 0;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-muted);color:var(--color-text-default)}
+.done-note h2{margin:0;font-size:1.375rem}
+.done-note p{margin:0}
+.done-note .icon{width:2rem;height:2rem}
