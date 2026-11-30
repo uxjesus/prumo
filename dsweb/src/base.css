@@ -829,3 +829,5 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .form-soft{display:grid;gap:var(--space-3);justify-items:start;padding:var(--space-4);border:2px solid var(--color-feedback-warning-border);border-radius:var(--radius-md);background:var(--color-feedback-warning-surface);color:var(--color-feedback-warning-text)}.form-soft p{margin:0}.form-soft[hidden]{display:none}
 /* v0.8: faixas da marca. Dentro delas a 'ação' passa a ser a faixa (surface.brand). No claro os valores são iguais; no modo escuro a faixa fica escura em vez de clara. */
 .work-card,.cta-banner,.compare__layer--after,.stats-band,.store-bar,.promo,.site-footer--brand,.site-header--brand,.auth-split__panel,.sidebar--brand{--color-action-primary-default:var(--color-surface-brand);--color-action-primary-hover:var(--color-surface-brand-hover);--color-text-on-dark:var(--color-text-on-brand)}
+/* v0.8: texto longo (link, código, palavra sem espaço) quebra dentro do acordeão em vez de estourar a tela. Achado no Rulekeeper. */
+.accordion summary,.accordion__body{overflow-wrap:anywhere;min-width:0}
