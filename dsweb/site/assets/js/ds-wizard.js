@@ -54,6 +54,16 @@
     if (photos.length) h = h.split('src="fotos/' + photos[0].name + '"').join('src="' + photos[0].url + '"');
     return { html: h, derived: out.derived };
   }
+  // v0.9: tema da prévia (claro ou escuro), só para ver; o pacote baixado traz os dois.
+  var previewTheme = 'light';
+  document.querySelectorAll('[data-theme-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      previewTheme = b.getAttribute('data-theme-pick');
+      document.querySelectorAll('[data-theme-pick]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  function themed(h) { return h.replace(/<html lang="pt-BR"/i, '<html lang="pt-BR" data-theme="' + previewTheme + '"'); }
   function fit() {
     var bw = box.clientWidth, w = previewW, sc = Math.min(1, bw / w);
     frame.style.width = w + 'px'; frame.style.height = (box.clientHeight / sc) + 'px';
@@ -64,7 +74,7 @@
     var p = previewDoc(), d = p.derived;
     // A prévia é vitrine: links e formulários dentro dela não abrem outra página dentro da caixinha.
     var stay = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;e.preventDefault();var h=a.getAttribute("href")||"";if(h.length>1&&h.charAt(0)==="#"){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView();}},true);document.addEventListener("submit",function(e){e.preventDefault();},true);<\/script>';
-    frame.srcdoc = /<\/body>/i.test(p.html) ? p.html.replace(/<\/body>/i, stay + '</body>') : p.html + stay; fit();
+    var ph = themed(p.html); frame.srcdoc = /<\/body>/i.test(ph) ? ph.replace(/<\/body>/i, stay + '</body>') : ph + stay; fit();
     var notes = d.notes.filter(function (n) { return n.level !== 'info'; });
     $('wz-notas').innerHTML = notes.map(function (n) { return '<p>' + esc(n.text) + '</p>'; }).join('');
     var rows = d.report.rows, ok = rows.filter(function (r) { return r.ok; }).length;

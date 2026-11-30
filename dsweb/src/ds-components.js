@@ -541,9 +541,63 @@
     el.addEventListener('focusin', function () { el.classList.add('is-visible'); });
   }
 
+
+  // ---------- v0.9: Voltar com histórico (Rulekeeper) ----------
+  // Se a pessoa veio de outra página deste site, volta no histórico (mantém rolagem e busca digitada).
+  // Se abriu o link direto (ou veio de outro site), segue o href: o destino de reserva.
+  function initBack(a) {
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var ref = document.referrer, same = false;
+      try { same = !!ref && new URL(ref).origin === location.origin && ref !== location.href; } catch (err) { same = false; }
+      if (same && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  }
+  // ---------- v0.9: sugestões de busca ----------
+  // A lista aparece só com a busca vazia; tocar numa sugestão preenche o campo e (com data-submit) já busca.
+  function initSuggest(box) {
+    var input = document.getElementById(box.getAttribute('data-ds-suggest')); if (!input) return;
+    function sync() { box.hidden = input.value.trim() !== ''; }
+    input.addEventListener('input', sync); sync();
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      input.value = b.textContent.trim(); input.dispatchEvent(new Event('input', { bubbles: true })); input.focus();
+      if (box.hasAttribute('data-submit') && input.form) { if (input.form.requestSubmit) input.form.requestSubmit(); else input.form.submit(); }
+    });
+  }
+  // ---------- v0.9: lembrar a última escolha ----------
+  // Guarda só os campos do bloco, neste navegador. Sempre mostra que lembrou e deixa limpar com um toque.
+  // Nunca guarda senha, cartão, código nem campo com data-ds-no-remember. Se o armazenamento falhar, segue sem lembrar.
+  function initRemember(root) {
+    var key = 'ds-lembrar:' + root.getAttribute('data-ds-remember'), note = root.querySelector('.remember-note');
+    var live = root.querySelector('[data-remember-live]');
+    function fields() { return $$('input[name],select[name],textarea[name]', root).filter(function (f) { var ac = f.getAttribute('autocomplete') || ''; return f.type !== 'password' && f.type !== 'file' && !/^cc-|one-time-code/.test(ac) && !f.hasAttribute('data-ds-no-remember'); }); }
+    function read() { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+    function save() {
+      var d = {};
+      fields().forEach(function (f) { if (f.type === 'radio') { if (f.checked) d[f.name] = f.value; } else if (f.type === 'checkbox') { d[f.name] = d[f.name] || []; if (f.checked) d[f.name].push(f.value); } else d[f.name] = f.value; });
+      try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) { return; }
+    }
+    var saved = read(), used = false;
+    if (saved) fields().forEach(function (f) {
+      if (!(f.name in saved)) return; var v = saved[f.name];
+      if (f.type === 'radio') { f.checked = f.value === v; used = true; } else if (f.type === 'checkbox') { f.checked = Array.isArray(v) && v.indexOf(f.value) >= 0; used = true; } else if (v !== '') { f.value = v; used = true; }
+    });
+    if (note) note.hidden = !used;
+    root.addEventListener('change', save);
+    var clear = root.querySelector('[data-remember-clear]');
+    if (clear) clear.addEventListener('click', function () {
+      try { localStorage.removeItem(key); } catch (e) { /* segue */ }
+      fields().forEach(function (f) { if (f.type === 'radio' || f.type === 'checkbox') f.checked = f.defaultChecked; else if (f.tagName === 'SELECT') { $$('option', f).forEach(function (o) { o.selected = o.defaultSelected; }); } else f.value = f.defaultValue; });
+      if (note) note.hidden = true;
+      if (live) live.textContent = 'Escolhas apagadas. Começando do zero.';
+      var first = fields()[0]; if (first) first.focus();
+    });
+  }
+
   DS.init = function (root) {
     root = root || document;
-    var map = { '[data-ds-reveal]': initReveal, '[data-ds-marquee]': initMarquee, '[data-ds-tabs]': initTabs, '[data-ds-segmented]': initSegmented, '[data-ds-menu]': initMenu, '[data-ds-nav-toggle]': initNav, '[data-ds-range]': initRange, '[data-ds-copy]': initCopy, '[data-ds-compare]': initCompare, '[data-ds-spotlight]': initSpotlight, 'dialog[data-ds-cmdk]': initCmdk, '[data-ds-password]': initPassword, '[data-ds-otp]': initOtp, '[data-ds-qty]': initQty, '[data-ds-dropzone]': initDropzone, '[data-ds-calendar]': initCalendar, 'form[data-ds-validate]': initValidate, '[data-ds-cookie]': initCookie, '[data-ds-chat]': initChat, '[data-ds-table]': initTable, '[data-ds-notifs]': initNotifs, '[data-ds-celebrate]': initCelebrate };
+    var map = { '[data-ds-reveal]': initReveal, '[data-ds-marquee]': initMarquee, '[data-ds-tabs]': initTabs, '[data-ds-segmented]': initSegmented, '[data-ds-menu]': initMenu, '[data-ds-nav-toggle]': initNav, '[data-ds-range]': initRange, '[data-ds-copy]': initCopy, '[data-ds-compare]': initCompare, '[data-ds-spotlight]': initSpotlight, 'dialog[data-ds-cmdk]': initCmdk, '[data-ds-password]': initPassword, '[data-ds-otp]': initOtp, '[data-ds-qty]': initQty, '[data-ds-dropzone]': initDropzone, '[data-ds-calendar]': initCalendar, 'form[data-ds-validate]': initValidate, '[data-ds-cookie]': initCookie, '[data-ds-chat]': initChat, '[data-ds-table]': initTable, '[data-ds-notifs]': initNotifs, '[data-ds-celebrate]': initCelebrate, 'a[data-ds-back]': initBack, '[data-ds-suggest]': initSuggest, '[data-ds-remember]': initRemember };
     Object.keys(map).forEach(function (sel) { $$(sel, root).forEach(function (el) { if (el.__ds) return; el.__ds = 1; map[sel](el); }); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { DS.init(); }); else DS.init();

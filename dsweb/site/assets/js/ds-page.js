@@ -38,16 +38,27 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  // v0.9: tema da prévia (claro ou escuro), só para ver; o pacote baixado traz os dois.
+  var previewTheme = 'light';
+  document.querySelectorAll('[data-theme-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      previewTheme = b.getAttribute('data-theme-pick');
+      document.querySelectorAll('[data-theme-pick]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render(); if (typeof refreshFrames === 'function') refreshFrames();
+    });
+  });
+  function themed(h) { return h.replace(/<html lang="pt-BR"/i, '<html lang="pt-BR" data-theme="' + previewTheme + '"'); }
   var lastDerived = null;
   function render(announce) {
     var out = E.exportFiles(state, A), d = out.derived; lastDerived = out;
     var total = d.report.rows.length, okN = d.report.rows.filter(function (r) { return r.ok; }).length;
     var html = '<strong>' + (d.report.allPass ? 'Contraste AAA: ' + okN + ' de ' + total + ' pares passam.' : 'Atenção: ' + (total - okN) + ' pares falham.') + '</strong>';
     if (d.notes.length) html += '<ul>' + d.notes.map(function (n) { return '<li>' + esc(n.text) + '</li>'; }).join('') + '</ul>';
+    if (d.reportDark) { var okD = d.reportDark.rows.filter(function (r) { return r.ok; }).length; html += '<br>' + (d.reportDark.allPass ? 'Modo escuro: ' + okD + ' de ' + d.reportDark.rows.length + ' pares passam.' : 'Modo escuro: ' + (d.reportDark.rows.length - okD) + ' pares falham.'); }
     els.status.innerHTML = html;
     var css = out.files['tokens.css'].replace(/url\("fonts\//g, 'url("' + FONT_BASE) + A.baseCss;
     if (typeof refreshFrames === 'function' && compFrames && (compFrames.length || (liveFrames && liveFrames.length))) refreshFrames();
-    els.frame.srcdoc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prévia dos componentes</title><style>' + css + '</style></head><body>' + sampleHtml() + STAY + '</body></html>';
+    els.frame.srcdoc = themed('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prévia dos componentes</title><style>' + css + '</style></head><body>' + sampleHtml() + STAY + '</body></html>');
   }
   els.frame.addEventListener('load', function () {
     try { var h = els.frame.contentDocument.documentElement.scrollHeight; els.frame.style.height = Math.max(520, h + 8) + 'px'; } catch (e) { /* mesma origem; ignora */ }
@@ -146,7 +157,7 @@
   function frameDoc(ex) {
     var out = lastDerived || E.exportFiles(state, A);
     var js = ex.behavior ? '<script>' + A.componentsJs.replace(/<\/script/g, '<\\/script') + '<\/script>' : '';
-    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(ex.title) + '</title><style>' + out.files['tokens.css'].replace(/url\("fonts\//g, 'url("' + FONT_BASE) + A.baseCss + 'body{padding:var(--space-5);--cookie-position:static}.toast-region{position:fixed}</style></head><body>' + ex.example + js + STAY + '</body></html>';
+    return themed('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(ex.title) + '</title><style>' + out.files['tokens.css'].replace(/url\("fonts\//g, 'url("' + FONT_BASE) + A.baseCss + 'body{padding:var(--space-5);--cookie-position:static}.toast-region{position:fixed}</style></head><body>' + ex.example + js + STAY + '</body></html>');
   }
   function fit(f, id) {
     f.addEventListener('load', function () { try { var h = f.contentDocument.documentElement.scrollHeight; f.style.height = Math.max(MINH[id] || 0, h + 4) + 'px'; } catch (e) { f.style.height = (MINH[id] || 320) + 'px'; } });

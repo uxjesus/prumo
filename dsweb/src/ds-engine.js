@@ -388,7 +388,10 @@
   }
   function changelogMd(d, A) {
     return ['# Histórico de mudanças', '', 'Formato: versão, data, o que mudou. Mantenha a mais nova no topo.', '',
-      '## ' + (A.catalog.version || '0.8.0') + ' - 2026-11-30',
+      '## ' + (A.catalog.version || '0.9.0') + ' - 2026-11-30',
+      '- 5 componentes novos vindos do app Rulekeeper (97 no total): Voltar com histórico (back-link, com variante sobre imagem), Anterior e próximo (seq-nav), Busca com sugestões (search-suggest, com busca grande), Lista ranqueada com o motivo (rank-list) e Lembrar a última escolha (remember-choice, sempre visível e com botão para limpar).',
+      '- Troca de tema (claro, escuro, do aparelho) no editor e no assistente.', '',
+      '## 0.8.0 - 2026-11-30',
       '- Modo escuro oficial: mesmos nomes de token, só valores, calculados a partir da marca. Liga com data-theme="dark" ou segue o aparelho com data-theme="auto". Contraste AAA recalculado (texto 7:1, borda e foco 3:1) e medido no contrast-report.md.',
       '- Token novo text.on-tint: texto de tag neutra, avatar e mídia sem foto (no escuro vira texto claro).',
       '- Fonte de título com reserva: var(--font-display, var(--font-base)). Nova combinação "Leitura" (Atkinson Hyperlegible no texto, Archivo nos títulos).',

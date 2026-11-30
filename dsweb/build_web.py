@@ -60,7 +60,7 @@ for c in comps:
     elif c['name'] in ORGANISMOS_EXTRA: c['level'] = 'organismo'
 
 schemas = {c['name']: c['schema'] for c in comps}
-catalog = {"name": "Catálogo de componentes", "version": "0.8.0", "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
+catalog = {"name": "Catálogo de componentes", "version": "0.9.0", "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
 
 guardrails = [
  'Templates (template-*) são esqueletos: cada .slot diz qual organismo entra; troque o slot pelo HTML de components/<nome>.html.',
