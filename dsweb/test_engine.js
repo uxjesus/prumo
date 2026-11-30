@@ -64,6 +64,18 @@ const ids=[...out.files['galeria.html'].matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
   ['template-landing','template-article','template-article-blog','template-checkout'].forEach(id=>{const b=A.templates.find(x=>x.id===id).body; t(id+': cabeçalho e rodapé na cor da marca',/site-header--brand/.test(b)&&/site-footer--brand/.test(b))});
   t('modelos sem "negócio local"',!A.templates.some(x=>/neg[oó]cio local|açougue/i.test(x.body)));
   t('14 páginas de modelo em 5 sites',A.templates.length===14&&new Set(A.templates.map(x=>x.group)).size===5); }
+
+// v0.8: modo escuro (Rulekeeper)
+{let badD=0;for(let i=0;i<3000;i++){const x=E.derive({brand:R(),accent:R()});if(!x.reportDark.allPass){badD++;if(badD<4)console.log(JSON.stringify(x.input),JSON.stringify(x.reportDark.failures))}}
+ t('escuro: 3000 combinacoes aleatorias, 0 falhas AAA',badD===0,badD+' falharam');
+ for(const c of ['#ffffff','#000000','#ffff00','#808080','nope'])t('escuro extremo '+c,E.derive({brand:c,accent:c}).reportDark.allPass);
+ const x=E.derive({});t('escuro tem os mesmos nomes de token do claro',JSON.stringify(Object.keys(x.dark).sort())===JSON.stringify(Object.keys(x.tokens).sort()));
+ const css=E.exportFiles({},A).files['tokens.css'];t('tokens.css tem [data-theme="dark"] e auto',css.includes('[data-theme="dark"]{')&&css.includes('@media (prefers-color-scheme: dark)')&&css.includes('[data-theme="auto"]'));
+ const rk=E.derive({brand:'#7a1420',accent:'#c9a227'});t('marca do Rulekeeper: página escura igual à do app (#1a0a0c)',rk.dark['surface.page']==='#1a0a0c',rk.dark['surface.page']);
+ const f=E.exportFiles({},A).files;t('pacote traz DEFINICAO-DE-PRONTO.md',!!f['DEFINICAO-DE-PRONTO.md']&&f['DEFINICAO-DE-PRONTO.md'].includes('Crivo por componente'));
+ t('llms.txt fala do modo escuro',f['llms.txt'].includes('escuro'));t('contrast-report tem seção do escuro',f['contrast-report.md'].includes('## Modo escuro'));
+ t('base.css: títulos com reserva de fonte',!/var\(--font-display\)/.test(f['base.css']));
+ const lf=E.exportFiles({font:'leitura'},A);t('fonte Leitura: Atkinson no texto e Archivo nos títulos',lf.files['tokens.css'].includes('--font-display: "Archivo"')&&lf.fontFiles.includes('fonts/archivo-latin-wght-normal.woff2'));}
 // v0.4.3: fundo da página e site pronto
 { ['branco','suave','marca'].forEach(bg=>{ for(let i=0;i<200;i++){const b='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),a='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');const d=E.derive({brand:b,accent:a,bg});if(!d.report.allPass){t('fundo '+bg+' passa AAA com '+b,false);return}} t('fundo '+bg+': 200 marcas aleatórias passam AAA',true)});
   t('fundo marca usa o tom claro da marca',E.derive({bg:'marca'}).tokens['surface.page']==='#e8efea');

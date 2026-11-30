@@ -762,7 +762,7 @@ ROWS = [
   ('romance', 'Romance', ['chuva','seul','lua','tempero','rosa']),
   ('docs', 'Documentários', ['raizes','arrebentacao','plateia','fotograma','cordada']),
 ]
-ST_HOME_BODY = ('<div class="st grow">' + ST_THEME + st_head() + '<main id="main"><h1 class="sr-only">{{marca}}: filmes, séries e documentários</h1>'
+ST_HOME_BODY = ('<div class="st grow" data-theme="light">' + ST_THEME + st_head() + '<main id="main"><h1 class="sr-only">{{marca}}: filmes, séries e documentários</h1>'
   '<section class="st-hero" id="st-hero" aria-roledescription="carrossel" aria-label="Destaques">' + ''.join(slide(i, t) for i, t in enumerate(HERO))
   + '<div class="st-hero__ctrl"><button class="st-ctrl-btn" type="button" id="st-pause" aria-label="Pausar a troca automática dos destaques">' + ic(I['pause'], 20) + '</button><ul class="st-dots">'
   + ''.join(f'<li><button type="button" data-sl="{i}" aria-label="Destaque {i+1}: {TD[t]["nome"]}"{" aria-current=&quot;true&quot;" if i == 0 else ""}><span></span></button></li>' for i, t in enumerate(HERO)).replace('&quot;', '"')
@@ -799,7 +799,7 @@ EPS = ['O sinal','Quem respondeu','Rota de colisão','Silêncio no rádio','A ou
 def ep_li(i, n, thumb_tid):
     return (f'<li class="st-ep"><div class="st-ep__thumb">{media(thumb_tid, 480)}<button type="button" data-play-ep="{i}" aria-label="Assistir episódio {i+1}: {n}">{ic(I["play"], 36)}</button></div>'
             f'<div><h3>{i+1}. {n}</h3><p>{44 + i * 3} min · Um passo a mais na missão, e uma pista que muda tudo.</p></div></li>')
-ST_TIT_BODY = ('<div class="st grow">' + ST_THEME + st_head('') + '<main id="main">'
+ST_TIT_BODY = ('<div class="st grow" data-theme="light">' + ST_THEME + st_head('') + '<main id="main">'
   '<section class="st-detail"><div class="st-bg" id="tt-bg">' + media('orion', 1600, eager=True) + '</div><div class="st-scrim"></div><div class="container"><div class="st-hero__text">'
   '<p class="st-kicker" id="tt-kick">' + d0['genero'] + '</p><h1 class="st-title" id="tt-nome">' + d0['nome'] + '</h1><p class="st-meta" id="tt-meta">' + meta_line(d0) + '</p>'
   '<p class="st-syn" id="tt-sin">' + d0['sinopse'] + '</p><div class="st-actions"><button class="st-btn st-btn--play" type="button" id="tt-play">' + ic(I['play']) + 'Assistir</button>'
@@ -823,7 +823,7 @@ $('tt-sim').innerHTML=sim.slice(0,8).map(function(k){return '<li>'+cardHtml(k)+'
 })();</script>''')
 page('template-streaming-titulo', 'Página do título', 'Título com capa, sinopse, classificação, episódios por temporada, ficha, minha lista e player.', shell(ST_TIT_BODY))
 
-ST_ERR_BODY = ('<div class="st grow">' + ST_THEME + st_head('') + '<main id="main"><section class="st-404"><div class="stack" style="justify-items:center">'
+ST_ERR_BODY = ('<div class="st grow" data-theme="light">' + ST_THEME + st_head('') + '<main id="main"><section class="st-404"><div class="stack" style="justify-items:center">'
   '<p class="st-title" aria-hidden="true">404</p><h1 style="margin:0;font-size:clamp(1.75rem,5vw,2.5rem)">Esta página saiu de cartaz.</h1><p style="margin:0;color:var(--st-muted);max-width:44ch">O endereço pode ter mudado ou nunca ter existido. Que tal voltar para o início ou buscar um título?</p>'
   '<div class="st-actions" style="justify-content:center"><a class="st-btn st-btn--play" href="' + ST_HOME + '">Ir para o início</a><a class="st-btn st-btn--ghost" href="' + ST_HOME + '#st-q">Buscar um título</a></div></div></section>'
   + row('err-sug', 'Que tal assistir a algo daqui?', ['neblina','pipa','mare','orion','domingo','luz']) + '</main>' + st_foot() + '</div>')

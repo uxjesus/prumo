@@ -54,6 +54,7 @@
     inter: { label: 'Inter (a mais comum em sites de IA)', stack: '"Inter", system-ui, sans-serif', link: 'https://fonts.google.com/specimen/Inter' , files: [['Inter', 'inter-latin-wght-normal.woff2', '100 900', 'inter']] },
     editorial: { label: 'Editorial (títulos com serifa, sem download)', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', display: '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif', link: null },
     atkinson: { label: 'Atkinson Hyperlegible (feita para baixa visão)', stack: '"Atkinson Hyperlegible", system-ui, sans-serif', link: 'https://fonts.google.com/specimen/Atkinson+Hyperlegible' , files: [['Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-400-normal.woff2', '400', 'atkinson-hyperlegible'], ['Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-700-normal.woff2', '700', 'atkinson-hyperlegible']] },
+    leitura: { label: 'Leitura (Atkinson Hyperlegible no texto, Archivo nos títulos)', stack: '"Atkinson Hyperlegible", system-ui, sans-serif', display: '"Archivo", system-ui, sans-serif', displayWeight: 800, link: 'https://fonts.google.com/specimen/Atkinson+Hyperlegible e https://fonts.google.com/specimen/Archivo', files: [['Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-400-normal.woff2', '400', 'atkinson-hyperlegible'], ['Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-700-normal.woff2', '700', 'atkinson-hyperlegible'], ['Archivo', 'archivo-latin-wght-normal.woff2', '100 900', 'archivo']] },
     portfolio: { label: 'Portfólio (Archivo no texto, Bricolage Grotesque nos títulos)', stack: '"Archivo", system-ui, sans-serif', display: '"Bricolage Grotesque", "Archivo", system-ui, sans-serif', displayWeight: 800, link: 'https://fonts.google.com/specimen/Archivo e https://fonts.google.com/specimen/Bricolage+Grotesque' , files: [['Archivo', 'archivo-latin-wght-normal.woff2', '100 900', 'archivo'], ['Bricolage Grotesque', 'bricolage-grotesque-latin-wght-normal.woff2', '200 800', 'bricolage-grotesque']] }
   };
   var FEEDBACK = { success: 145, info: 212, warning: 32, error: 2 };
@@ -68,6 +69,60 @@
   var DEFAULTS = { name: 'Meu design system', brand: '#17352a', accent: '#c9a227', radius: 8, font: 'system', bg: 'branco' };
   // v0.4.3: fundo da página. Cartões e campos continuam brancos por cima.
   var BGS = { branco: 'Branco', suave: 'Creme suave (puxado do destaque)', marca: 'Tom claro da marca' };
+
+
+  // ---------- v0.8: modo escuro (mesmos nomes de token, só valores) ----------
+  // Inspirado no tema escuro do app Rulekeeper (feito com o Prumo v0.5). Tudo é recalculado a partir da marca
+  // e só sai se passar: texto 7:1 em todas as superfícies, borda de controle e foco 3:1.
+  function deriveDark(primary, accent, onHi) {
+    var ph = hex2hsl(primary), H = ph[0], S = ph[1], ah = hex2hsl(accent);
+    function surf(l) { return hsl2hex(H, Math.min(S, 0.5) * 0.9, l); }
+    var page = surf(0.07), dflt = surf(0.105), subtle = surf(0.14), muted = surf(0.19);
+    var accentSubtle = hsl2hex(ah[0], Math.min(ah[1], 0.6) * 0.75, 0.15);
+    var SURF = [page, dflt, subtle, muted, accentSubtle];
+    function okAll(c, min, list) { return (list || SURF).every(function (x) { return contrast(c, x) >= min; }); }
+    // sobe a luminosidade (mantendo matiz) até passar em todas as superfícies
+    function lift(h, s, from, min, list) { for (var l = from; l <= 0.99; l += 0.005) { var c = hsl2hex(h, s, l); if (okAll(c, min, list)) return c; } return '#ffffff'; }
+    var ink = lift(H, Math.min(S, 0.6) * 0.45, 0.93, 7.05);
+    // texto de apoio: o mais escuro (menos brilho) que ainda passa 7:1 em todas as superfícies
+    var textMuted = lift(H, Math.min(S, 0.5) * 0.35, 0.70, 7.05);
+    // ação: tom claro da marca; o texto sobre ela é o tom escuro da marca (7:1 nos dois sentidos)
+    var onAction = hsl2hex(H, Math.min(1, S), 0.10);
+    var action = null, hover = null, l;
+    for (l = 0.72; l <= 0.97; l += 0.005) { var c1 = hsl2hex(H, Math.max(0.55, S), l); if (okAll(c1, 7.05) && contrast(onAction, c1) >= 7.05) { action = c1; break; } }
+    if (!action) { action = lift(H, 0.3, 0.8, 7.05); onAction = '#000000'; }
+    var al = hex2hsl(action)[2];
+    for (l = al + 0.06; l <= 0.985; l += 0.005) { var c2 = hsl2hex(H + 4, Math.max(0.55, S), l); if (okAll(c2, 7.05) && contrast(onAction, c2) >= 7.05 && c2 !== action) { hover = c2; break; } }
+    if (!hover) hover = mix(action, WHITE, 0.35);
+    var error = lift(4, 1, 0.80, 7.05);
+    var borderDecor = hsl2hex(H, Math.min(S, 0.5) * 0.45, 0.24);
+    // borda de controle: a mais escura que ainda dá 3:1 em todas as superfícies
+    var borderControl = lift(H, Math.min(S, 0.5) * 0.25, 0.40, 3.05);
+    // destaque: só decoração, clareado até 3:1 nas superfícies (para ser visto)
+    var accentDeco = lift(ah[0], Math.min(ah[1], 0.75), Math.max(ah[2], 0.5), 3.05);
+    var t = {
+      'text.default': ink, 'text.on-highlight': onHi, 'text.on-tint': ink, 'text.muted': textMuted, 'text.on-dark': onAction, 'text.error': error, 'text.link-hover': hover,
+      'surface.default': dflt, 'surface.subtle': subtle, 'surface.muted': muted, 'surface.accent-subtle': accentSubtle,
+      'action.primary.default': action, 'action.primary.hover': hover,
+      'border.decorative': borderDecor, 'border.control': borderControl, 'accent.decoration': accentDeco, 'highlight.sun': TAGS.sun
+    };
+    Object.keys(FEEDBACK).forEach(function (k) {
+      var h = FEEDBACK[k], fs = hsl2hex(h, 0.45, 0.15);
+      var list = [fs, dflt, page];
+      t['feedback.' + k + '.text'] = lift(h, 0.85, 0.72, 7.05, list.concat([subtle, muted]));
+      t['feedback.' + k + '.surface'] = fs;
+      t['feedback.' + k + '.border'] = lift(h, 0.6, 0.35, 3.05, list);
+    });
+    t['surface.page'] = page;
+    // faixa da marca no escuro: tom escuro e saturado da marca, com o texto claro 7:1 e o destaque amarelo 3:1
+    var bS = Math.min(Math.max(S, 0.35), 0.7), brandS = null, brandH = null;
+    for (l = 0.24; l >= 0.08; l -= 0.005) { var b1 = hsl2hex(H, bS, l); if (contrast(ink, b1) >= 7.05 && contrast(TAGS.sun, b1) >= 3.05 && contrast(borderControl, b1) >= 1) { brandS = b1; break; } }
+    if (!brandS) brandS = surf(0.12);
+    var bl0 = hex2hsl(brandS)[2];
+    for (l = bl0 + 0.05; l > bl0; l -= 0.005) { var b2 = hsl2hex(H, bS, l); if (contrast(ink, b2) >= 7.05) { brandH = b2; break; } }
+    t['surface.brand'] = brandS; t['surface.brand-hover'] = brandH || brandS; t['text.on-brand'] = ink;
+    return t;
+  }
 
   // ---------- derivacao ----------
   function derive(input) {
@@ -131,7 +186,7 @@
     });
     // 6) destaque e decoracao (nunca texto)
     var tokens = {
-      'text.default': ink, 'text.on-highlight': onHi, 'text.muted': textMuted, 'text.on-dark': WHITE, 'text.error': error, 'text.link-hover': hover,
+      'text.default': ink, 'text.on-highlight': onHi, 'text.on-tint': onHi, 'text.muted': textMuted, 'text.on-dark': WHITE, 'text.error': error, 'text.link-hover': hover,
       'surface.default': WHITE, 'surface.subtle': subtle, 'surface.muted': muted, 'surface.accent-subtle': accentSubtle,
       'action.primary.default': primary, 'action.primary.hover': hover,
       'border.decorative': borderDecor, 'border.control': borderControl, 'accent.decoration': accent, 'highlight.sun': TAGS.sun
@@ -149,11 +204,15 @@
       for (var hl2 = hex2hsl(hover)[2]; hl2 > 0.02; hl2 -= 0.0025) { var hc2 = hsl2hex(ph[0] - 6, ph[1], hl2); if (contrast(hc2, WHITE) >= 7.1 && contrast(hc2, page) >= 7.05) { h2 = hc2; break; } }
       hover = h2 || mix(hover, BLACK, 0.2); tokens['action.primary.hover'] = hover; tokens['text.link-hover'] = hover;
     }
+    // v0.8: faixa da marca (cabeçalho, rodapé, capa, banner). No claro é a própria ação; no escuro vira um tom escuro da marca.
+    tokens['surface.brand'] = tokens['action.primary.default']; tokens['surface.brand-hover'] = tokens['action.primary.hover']; tokens['text.on-brand'] = WHITE;
     if (contrast(accent, WHITE) < 4.5) notes.push({ level: 'info', text: 'A cor de destaque ' + accent + ' tem ' + contrast(accent, WHITE).toFixed(2) + ':1 sobre branco. Tudo bem: ela é só decoração, nunca texto nem fundo de texto.' });
     var out = { input: { name: String(inp.name || DEFAULTS.name).slice(0, 60), brand: brand, accent: accent, radius: radius, font: font, bg: bg }, tokens: tokens, notes: notes,
       radius: { sm: Math.max(0, Math.round(radius / 2)), md: radius, lg: Math.round(radius * 1.625), xl: Math.min(34, Math.round(radius * 2.625)), '2xl': Math.min(40, Math.round(radius * 3.25)), pill: 999 },
       button: radius === 0 ? 0 : (radius <= 4 ? radius : 999) }; // v0.6: raios em proporção Fibonacci (8, 13, 21 no padrão)
+    out.dark = deriveDark(primary, accent, onHi);
     out.report = report(out);
+    out.reportDark = report({ tokens: out.dark }, true);
     return out;
   }
 
@@ -164,14 +223,18 @@
     ['text.on-dark', 'action.primary.default', 7], ['text.on-dark', 'action.primary.hover', 7], ['text.link-hover', 'surface.default', 7],
     ['text.error', 'surface.default', 7], ['text.error', 'surface.subtle', 7], ['text.error', 'surface.muted', 7],
     ['text.default', 'surface.page', 7], ['text.muted', 'surface.page', 7], ['text.error', 'surface.page', 7], ['action.primary.default', 'surface.page', 7], ['text.link-hover', 'surface.page', 7], ['border.control', 'surface.page', 3],
-    ['border.control', 'surface.default', 3], ['highlight.sun', 'action.primary.default', 3], ['text.on-highlight', 'highlight.sun', 7]
+    ['border.control', 'surface.default', 3], ['highlight.sun', 'action.primary.default', 3], ['text.on-highlight', 'highlight.sun', 7],
+    ['text.on-brand', 'surface.brand', 7], ['text.on-brand', 'surface.brand-hover', 7], ['highlight.sun', 'surface.brand', 3], ['text.on-tint', 'surface.muted', 7], ['text.on-tint', 'surface.accent-subtle', 7], ['action.primary.default', 'surface.default', 7], ['text.default', 'surface.page', 7]
   ];
   Object.keys(FEEDBACK).forEach(function (k) {
     var p = 'feedback.' + k + '.';
     RULES.push([p + 'text', 'surface.default', 7], [p + 'text', p + 'surface', 7], [p + 'border', 'surface.default', 3], [p + 'border', p + 'surface', 3]);
   });
-  function report(d) {
-    var rows = RULES.map(function (r) {
+  // No escuro a ação é clara, então o destaque amarelo ao lado dela não tem 3:1 (os dois são claros).
+  // O botão de destaque continua identificado pelo texto (7:1 sobre ele), o que a WCAG 1.4.11 aceita; mede-se então o destaque contra a superfície.
+  function report(d, dark) {
+    var rules = dark ? RULES.map(function (r) { return r[0] === 'highlight.sun' && r[1] === 'action.primary.default' ? ['highlight.sun', 'surface.default', 3] : r; }) : RULES;
+    var rows = rules.map(function (r) {
       var ratio = contrast(d.tokens[r[0]], d.tokens[r[1]]);
       return { fg: r[0], bg: r[1], ratio: Math.round(ratio * 100) / 100, min: r[2], ok: ratio >= r[2] };
     });
@@ -193,6 +256,7 @@
       var ratios = {}; RULES.forEach(function (r) { if (r[0] === k) ratios[r[1]] = Math.round(contrast(d.tokens[k], d.tokens[r[1]]) * 100) / 100; });
       var t = { $type: 'color', $value: colorToken(d.tokens[k]), $description: desc[k] };
       if (Object.keys(ratios).length) t.$extensions = { 'com.dsedit.contrast': ratios };
+      if (d.dark && d.dark[k]) { t.$extensions = t.$extensions || {}; t.$extensions['com.prumo.modes'] = { dark: colorToken(d.dark[k]) }; }
       node[parts[parts.length - 1]] = t;
     });
     var tag = {}; Object.keys(TAGS).forEach(function (k) { tag[k] = { $type: 'color', $value: colorToken(TAGS[k]), $description: 'Fundo de rótulo. Texto sempre text.on-highlight (7:1 ou mais).' }; });
@@ -229,12 +293,27 @@
     Object.keys(MOTION).forEach(function (k) { l.push('  --' + k + ': ' + MOTION[k] + ';'); });
     [ELEVATION, STATE, SPRING].forEach(function (o) { Object.keys(o).forEach(function (k) { l.push('  --' + k + ': ' + o[k] + ';'); }); });
     l.push('  --radius-button: ' + (d.button === 999 ? '999px' : d.button / 16 + 'rem') + ';');
-    l.push('  --font-base: ' + FONTS[d.input.font].stack + ';', '  --font-display: ' + (FONTS[d.input.font].display || FONTS[d.input.font].stack) + ';', '  --font-display-weight: ' + (FONTS[d.input.font].displayWeight || 700) + ';', '}');
+    l.push('  --font-base: ' + FONTS[d.input.font].stack + ';', '  --font-display: ' + (FONTS[d.input.font].display || FONTS[d.input.font].stack) + ';', '  --font-display-weight: ' + (FONTS[d.input.font].displayWeight || 700) + ';', '  color-scheme: light;', '}');
+    l.push(darkCss(d));
     return l.join('\n') + '\n';
+  }
+  // v0.8: modo escuro. Mesmos nomes de token, só os valores mudam. Opcional: o padrão continua claro.
+  // data-theme="dark" liga sempre; data-theme="auto" segue o aparelho; data-theme="light" (ou nada) fica claro.
+  function darkVars(d, ind) { return Object.keys(d.dark).map(function (k) { return ind + '--color-' + k.replace(/\./g, '-') + ': ' + d.dark[k] + ';'; }).concat([ind + '--overlay-backdrop: rgb(0 0 0 / 0.72);', ind + 'color-scheme: dark;']).join('\n'); }
+  function darkCss(d) {
+    return ['/* Modo escuro (opcional). Ligue com <html data-theme="dark"> ou siga o aparelho com <html data-theme="auto">. Mesmos tokens, só valores; contraste AAA recalculado. */',
+      '[data-theme="dark"]{', darkVars(d, '  '), '}',
+      '/* Trecho claro dentro de página escura (ex.: <div data-theme="light">). */',
+      '[data-theme="light"]{', Object.keys(d.tokens).map(function (k) { return '  --color-' + k.replace(/\./g, '-') + ': ' + d.tokens[k] + ';'; }).join('\n'), '  --overlay-backdrop: rgb(0 0 0 / 0.6);', '  color-scheme: light;', '}',
+      '@media (prefers-color-scheme: dark){', '  [data-theme="auto"]{', darkVars(d, '    '), '  }', '}'].join('\n');
   }
   function contrastMd(d) {
     var l = ['# Relatório de contraste - ' + d.input.name, '', 'Meta: texto 7:1 (WCAG AAA), controles 3:1. Todos os pares abaixo foram medidos.', '', '| Texto/elemento | Fundo | Razao | Meta | Status |', '|---|---|---|---|---|'];
     d.report.rows.forEach(function (r) { l.push('| ' + r.fg + ' | ' + r.bg + ' | ' + r.ratio.toFixed(2) + ':1 | ' + r.min + ':1 | ' + (r.ok ? 'OK' : 'FALHA') + ' |'); });
+    if (d.reportDark) {
+      l.push('', '## Modo escuro', '', 'Mesmos pares, com os valores do modo escuro. No escuro o destaque amarelo é medido contra a superfície (a ação também é clara; o botão de destaque é identificado pelo texto, 7:1).', '', '| Texto/elemento | Fundo | Razao | Meta | Status |', '|---|---|---|---|---|');
+      d.reportDark.rows.forEach(function (r) { l.push('| ' + r.fg + ' | ' + r.bg + ' | ' + r.ratio.toFixed(2) + ':1 | ' + r.min + ':1 | ' + (r.ok ? 'OK' : 'FALHA') + ' |'); });
+    }
     return l.join('\n') + '\n';
   }
   function guardrailsBlock(d, A) {
@@ -248,7 +327,7 @@
     var rules = A.aiRules.map(function (g, i) { return (i + 1) + '. ' + g; }).join('\n');
     var a11y = A.aiA11y.map(function (g) { return '### ' + g.title + '\n' + g.rule + '\n\nCerto:\n```html\n' + g.good + '\n```\nErrado:\n```html\n' + g.bad + '\n```'; }).join('\n\n');
     return ['# ' + d.input.name + ' - regras para IA', '', 'Você está construindo interface com o design system "' + d.input.name + '". Leia tudo antes de gerar qualquer código. Alvo: WCAG 2.2 AAA, mobile-first, 100% responsivo.', '',
-      '## Como trabalhar (obrigatório)', rules, '', '## Guardrails do sistema', gr, '', '## Tokens (única fonte de cor, espaço, raio e fonte)', tk, '- Espaço: `--space-1` a `--space-10` (escala de 8pt). Raio: `--radius-sm|md|lg|xl|pill`. Fonte: `--font-base`, `--font-display`, `--font-display-weight`. Sombra: `--shadow-sm|md|lg`. Movimento: `--duration-press|fast|release|base|enter`, `--ease`, `--ease-out`, `--lift`, `--enter-distance` (todo controle clicável tem estado pressionado; entrada só com `data-ds-reveal`). Fundo de camada: `--overlay-backdrop`.', '', '## Catálogo de componentes (só existem estes)', comps, '', 'HTML pronto de cada peça: `components/<nome>.html` e `galeria.html` (abra no navegador). Detalhes e schema: `components.json` e `schemas/`. Estilos: `base.css`. Comportamento (teclado, foco, ARIA): `components.js`.', '', '## Como fazer sem estragar a acessibilidade', a11y, '', '## Checklist final (responda antes de entregar)', A.aiChecklist.map(function (c) { return '- [ ] ' + c; }).join('\n'), '',
+      '## Como trabalhar (obrigatório)', rules, '', '## Guardrails do sistema', gr, '', '## Tokens (única fonte de cor, espaço, raio e fonte)', tk, '- Espaço: `--space-1` a `--space-10` (escala de 8pt). Raio: `--radius-sm|md|lg|xl|pill`. Fonte: `--font-base`, `--font-display` (títulos; se não existir, use `var(--font-display, var(--font-base))`), `--font-display-weight`. Modo escuro: os mesmos tokens com outros valores, ligado por `data-theme="dark"` (sempre) ou `data-theme="auto"` (segue o aparelho) no `<html>`; sem atributo fica claro. Sombra: `--shadow-sm|md|lg`. Movimento: `--duration-press|fast|release|base|enter`, `--ease`, `--ease-out`, `--lift`, `--enter-distance` (todo controle clicável tem estado pressionado; entrada só com `data-ds-reveal`). Fundo de camada: `--overlay-backdrop`.', '', '## Catálogo de componentes (só existem estes)', comps, '', 'HTML pronto de cada peça: `components/<nome>.html` e `galeria.html` (abra no navegador). Detalhes e schema: `components.json` e `schemas/`. Estilos: `base.css`. Comportamento (teclado, foco, ARIA): `components.js`.', '', '## Como fazer sem estragar a acessibilidade', a11y, '', '## Checklist final (responda antes de entregar)', A.aiChecklist.map(function (c) { return '- [ ] ' + c; }).join('\n'), '',
       'Lista completa de critérios de acessibilidade: `ACCESSIBILITY.md` e `a11y.json`.'].join('\n') + '\n';
   }
   function a11yMd(d, A) {
@@ -303,13 +382,21 @@
       'Hoje são **' + n + '** componentes. Veja `components.json` (campo `level`) e `galeria.html`.', '',
       '## Nível 1 - Mudar a aparência (sem tocar em código)', 'Abra o editor em erickjesus.com/design-system, troque cor da marca, cor de destaque, arredondamento e fonte, e baixe o pacote de novo. O contraste AAA é recalculado sozinho. Todos os ' + n + ' componentes herdam a mudança porque só usam tokens.', '',
       '## Nível 2 - Mudar um componente que já existe', '1. Abra `components/<nome>.html`, copie e troque só o texto e os links.', '2. Precisa de outra variação? Use a classe de variante do `components.json` (ex.: `btn--secondary`).', '3. Precisa de um espaçamento diferente? Use `--space-*`. Nunca escreva valor solto (px, #hex).', '',
-      '## Nível 3 - Criar um componente novo', '1. **Reaproveite primeiro.** Procure em `components.json` se já existe algo parecido. Combine peças (organismo = moléculas + átomos).', '2. Copie `components/_template.html` e preencha. Dê um `id` único com prefixo (ex.: `ex-meu-bloco`).', '3. Use SOMENTE tokens `--color-*`, `--space-*`, `--radius-*`, `--font-base`.', '4. Garanta: nome acessível em todo controle, foco visível, alvo de toque de 44px ou mais, texto com contraste 7:1, nada que dependa só de cor.', '5. Se precisar de comportamento, use atributos `data-ds-*` e documente no HTML. Não crie JS solto por página.', '6. Registre no `components.json`: `name`, `title`, `level`, `category`, `purpose`, `whenToUse`, `whenNotToUse`, `a11y`, `classes`, `tokens`. Crie `schemas/<nome>.schema.json` com as props.', '7. Teste: teclado (Tab, Enter, Esc, setas), 320px de largura, zoom 400%, `prefers-reduced-motion`, e um leitor de tela.', '8. Anote a mudança em `CHANGELOG.md`.', '',
+      '## Nível 3 - Criar um componente novo', '1. **Reaproveite primeiro.** Procure em `components.json` se já existe algo parecido. Combine peças (organismo = moléculas + átomos).', '2. Copie `components/_template.html` e preencha. Dê um `id` único com prefixo (ex.: `ex-meu-bloco`).', '3. Use SOMENTE tokens `--color-*`, `--space-*`, `--radius-*`, `--font-base`.', '4. Garanta: nome acessível em todo controle, foco visível, alvo de toque de 44px ou mais, texto com contraste 7:1, nada que dependa só de cor.', '5. Se precisar de comportamento, use atributos `data-ds-*` e documente no HTML. Não crie JS solto por página.', '6. Registre no `components.json`: `name`, `title`, `level`, `category`, `purpose`, `whenToUse`, `whenNotToUse`, `a11y`, `classes`, `tokens`. Crie `schemas/<nome>.schema.json` com as props.', '7. Teste: teclado (Tab, Enter, Esc, setas), 320px de largura, zoom 400%, `prefers-reduced-motion`, e um leitor de tela.', '8. Confira no claro e no escuro (`data-theme="dark"`) e passe pelo crivo por componente do `DEFINICAO-DE-PRONTO.md` (seção 9).', '9. Anote a mudança em `CHANGELOG.md`.', '',
       '## Hover sempre dentro de @media (hover: hover)', 'Toda regra com `:hover` fica dentro de `@media (hover: hover) { ... }`. Em tela de toque o navegador "prende" o hover depois do toque e o item parece selecionado até o próximo toque. `:focus-visible` e `:active` (pressionado) ficam fora do @media e valem em todo aparelho. O `build_web.py` falha se encontrar `:hover` solto.', '', '## Checklist final (marque tudo)', '- [ ] Só tokens, nenhum valor solto', '- [ ] `:hover` só dentro de `@media (hover: hover)`', '- [ ] Funciona só com teclado', '- [ ] Contraste 7:1 em texto, 3:1 em bordas de controle', '- [ ] Funciona de 320px a 1440px sem rolagem lateral', '- [ ] Nenhum dark pattern (urgência falsa, botão de recusar escondido, caixa pré-marcada)', '- [ ] Dados sensíveis (cartão, senha) NUNCA passam pelo seu servidor: use o formulário seguro do provedor', '- [ ] Registrado em `components.json`, schema e `CHANGELOG.md`', '',
       '## Peça para a IA ajudar', 'Cole no seu assistente: "Leia AGENTS.md e COMO-EVOLUIR.md. Crie o componente X reaproveitando o que já existe e siga o checklist final."', ''].join('\n');
   }
   function changelogMd(d, A) {
     return ['# Histórico de mudanças', '', 'Formato: versão, data, o que mudou. Mantenha a mais nova no topo.', '',
-      '## ' + (A.catalog.version || '0.4.3') + ' - 2026-11-21',
+      '## ' + (A.catalog.version || '0.8.0') + ' - 2026-11-30',
+      '- Modo escuro oficial: mesmos nomes de token, só valores, calculados a partir da marca. Liga com data-theme="dark" ou segue o aparelho com data-theme="auto". Contraste AAA recalculado (texto 7:1, borda e foco 3:1) e medido no contrast-report.md.',
+      '- Token novo text.on-tint: texto de tag neutra, avatar e mídia sem foto (no escuro vira texto claro).',
+      '- Fonte de título com reserva: var(--font-display, var(--font-base)). Nova combinação "Leitura" (Atkinson Hyperlegible no texto, Archivo nos títulos).',
+      '- DEFINICAO-DE-PRONTO.md no pacote: crivo profissional para o projeto e para cada componente novo.',
+      '- Aprendizados vindos do app Rulekeeper, feito com o Prumo v0.5.', '',
+      '## 0.5 a 0.7 - 2026-11-24 a 2026-11-27',
+      '- Nome Prumo, camada Material (botões em pílula, camadas de estado, cards elevados), confete de conclusão, hover só com mouse e Atomic Design explícito.', '',
+      '## 0.4.3 - 2026-11-21',
       '- Assistente em 3 passos para quem não programa (criar-site.html): marca, logo, fonte, cores, cantos, fundo, modelo com prévia ao vivo, fotos e download do site pronto.',
       '- Pacote "site pronto": pasta site/ para publicar, guia COMO-PUBLICAR.md e PEDIDO-PARA-IA.md para entregar à sua IA.',
       '- Novo token surface.page (fundo da página: branco, creme ou gelo), sempre com contraste AAA para o texto por cima.',
@@ -328,7 +415,7 @@
   }
   var TEMPLATE_HTML = '<!-- Template de componente novo. Troque os textos entre [colchetes]. Use SOMENTE tokens. -->\n<section class="card" aria-labelledby="ex-novo-t">\n  <h2 id="ex-novo-t">[Título]</h2>\n  <p>[Texto curto e direto]</p>\n  <!-- Todo controle precisa de nome acessível, foco visível e alvo de 44px. -->\n  <a class="btn btn--primary" href="#">[Ação clara]</a>\n</section>\n';
   function usageMd(d, A) {
-    return ['# Como usar este pacote - ' + d.input.name, '', '## 1. Claude (app ou Projetos)', 'Crie um Projeto, cole o conteúdo de `CLAUDE.md` nas instruções do projeto e anexe `tokens.json`, `components.json`, `base.css`, `components.js` e a pasta `components/` nos arquivos do projeto.', '', '## 2. ChatGPT', 'Cole o conteúdo de `AGENTS.md` nas instruções personalizadas (ou em um GPT/Projeto) e anexe os mesmos arquivos.', '', '## 3. Cursor, Claude Code, Codex e outros agentes de código', 'Coloque `AGENTS.md` (ou `CLAUDE.md` / `.cursorrules`, conforme a ferramenta) na raiz do projeto, junto de `tokens.css`, `base.css`, `components.json` e `schemas/`.', '', '## 4. Prompt de partida (copie)', '```', 'Use o design system anexado. Antes de gerar, liste quais componentes do catálogo você vai usar. Se faltar uma peça, pare e me avise em vez de inventar. Entregue HTML semântico, usando apenas as classes de base.css e as variáveis de tokens.css, e termine com o checklist de acessibilidade.', '```', '', '## 5. Pediu algo fora do sistema?', 'Boa IA responde: "Não existe componente X no sistema. Posso montar com A + B, ou você quer adicionar X ao catálogo?" Se ela inventar uma peça, mande reler as regras.', '', '## Arquivos', '- `tokens.css` / `tokens.json`: cores, espaço, raio e fonte (use só estes)', '- `base.css`: estilos prontos dos componentes, com foco, pressed e preferencias de acessibilidade', '- `components.js`: teclado, foco e ARIA de abas, menu, modal, paleta etc. (inclua com `<script src="components.js" defer>`)', '- `galeria.html`: abra no navegador para ver todos os componentes com as suas cores', '- `components/<nome>.html`: HTML pronto de cada componente (a IA copia daqui)', '- `LICENSE`, `LICENSE-DOCS.txt`, `NOTICE.md`: licenças (MIT para código, CC BY 4.0 para documentação) e atribuição', '- `components.json` + `schemas/`: catálogo, quando usar e formato de cada peça', '- `AGENTS.md` / `CLAUDE.md` / `.cursorrules`: regras para a IA (mesmo conteúdo)', '- `AI_CONTEXT.md` e `llms.txt`: contexto em texto', '- `ACCESSIBILITY.md` / `a11y.json`: todos os critérios de acessibilidade', '- `contrast-report.md`: contraste medido de cada par', FONTS[d.input.font].link ? '' : '', FONTS[d.input.font].link ? 'Fonte escolhida: ' + FONTS[d.input.font].label + ' - baixe em ' + FONTS[d.input.font].link + ' (hospede você mesmo, com font-display: swap).' : 'Fonte do sistema: nenhum download necessario.', ''].join('\n');
+    return ['# Como usar este pacote - ' + d.input.name, '', '## 1. Claude (app ou Projetos)', 'Crie um Projeto, cole o conteúdo de `CLAUDE.md` nas instruções do projeto e anexe `tokens.json`, `components.json`, `base.css`, `components.js` e a pasta `components/` nos arquivos do projeto.', '', '## 2. ChatGPT', 'Cole o conteúdo de `AGENTS.md` nas instruções personalizadas (ou em um GPT/Projeto) e anexe os mesmos arquivos.', '', '## 3. Cursor, Claude Code, Codex e outros agentes de código', 'Coloque `AGENTS.md` (ou `CLAUDE.md` / `.cursorrules`, conforme a ferramenta) na raiz do projeto, junto de `tokens.css`, `base.css`, `components.json` e `schemas/`.', '', '## 4. Prompt de partida (copie)', '```', 'Use o design system anexado. Antes de gerar, liste quais componentes do catálogo você vai usar. Se faltar uma peça, pare e me avise em vez de inventar. Entregue HTML semântico, usando apenas as classes de base.css e as variáveis de tokens.css, e termine com o checklist de acessibilidade.', '```', '', '## 5. Pediu algo fora do sistema?', 'Boa IA responde: "Não existe componente X no sistema. Posso montar com A + B, ou você quer adicionar X ao catálogo?" Se ela inventar uma peça, mande reler as regras.', '', '## 6. Modo escuro', 'Já vem pronto e com contraste AAA. Coloque `data-theme="dark"` no `<html>` para ficar sempre escuro, ou `data-theme="auto"` para seguir o aparelho da pessoa. Sem o atributo, fica claro. Os nomes dos tokens não mudam, só os valores.', '', '## 7. Antes de dizer que está pronto', 'Passe pelo `DEFINICAO-DE-PRONTO.md` e marque cada item como feito, não se aplica ou sem verificar.', '', '## Arquivos', '- `tokens.css` / `tokens.json`: cores, espaço, raio e fonte (use só estes)', '- `base.css`: estilos prontos dos componentes, com foco, pressed e preferencias de acessibilidade', '- `components.js`: teclado, foco e ARIA de abas, menu, modal, paleta etc. (inclua com `<script src="components.js" defer>`)', '- `galeria.html`: abra no navegador para ver todos os componentes com as suas cores', '- `components/<nome>.html`: HTML pronto de cada componente (a IA copia daqui)', '- `LICENSE`, `LICENSE-DOCS.txt`, `NOTICE.md`: licenças (MIT para código, CC BY 4.0 para documentação) e atribuição', '- `components.json` + `schemas/`: catálogo, quando usar e formato de cada peça', '- `AGENTS.md` / `CLAUDE.md` / `.cursorrules`: regras para a IA (mesmo conteúdo)', '- `AI_CONTEXT.md` e `llms.txt`: contexto em texto', '- `ACCESSIBILITY.md` / `a11y.json`: todos os critérios de acessibilidade', '- `contrast-report.md`: contraste medido de cada par (claro e escuro)', '- `DEFINICAO-DE-PRONTO.md`: crivo mínimo profissional (projeto e componente)', FONTS[d.input.font].link ? '' : '', FONTS[d.input.font].link ? 'Fonte escolhida: ' + FONTS[d.input.font].label + ' - baixe em ' + FONTS[d.input.font].link + ' (hospede você mesmo, com font-display: swap).' : 'Fonte do sistema: nenhum download necessario.', ''].join('\n');
   }
 
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -344,6 +431,9 @@
   function licenseMd(A) {
     return A.licenseMit + '\n\n---\nAviso de atribuição: ao redistribuir o código deste pacote, mantenha o aviso de copyright acima e este arquivo.\nProjeto: Prumo de Érick Jesus — https://erickjesus.com/design-system\n';
   }
+  // v0.8: troca de tema na galeria (claro, escuro, do aparelho). Usa o grupo de botões do catálogo.
+  var THEME_SWITCH = '<div class="g-theme"><p id="g-theme-l"><strong>Tema</strong></p><div class="btn-group" role="group" aria-labelledby="g-theme-l" data-g-theme><button type="button" aria-pressed="true" data-v="light">Claro</button><button type="button" aria-pressed="false" data-v="dark">Escuro</button><button type="button" aria-pressed="false" data-v="auto">Do aparelho</button></div></div>' +
+    '<script>(function(){var h=document.documentElement,g=document.querySelector("[data-g-theme]"),v="light";try{v=localStorage.getItem("prumo-tema")||"light"}catch(e){}function set(x){h.setAttribute("data-theme",x);g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===x))});try{localStorage.setItem("prumo-tema",x)}catch(e){}}set(v);g.addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.v)})})();<\/script>';
   function galleryHtml(d, A) {
     var cats = A.categories, secs = Object.keys(cats).map(function (ck) {
       var rows = A.examples.filter(function (e) { return e.category === ck; });
@@ -364,7 +454,7 @@
         var n = A.examples.filter(function (e) { return e.level === l[0]; }).length;
         return '<li><h3>' + l[1] + ' <small>(' + n + ')</small></h3><p>' + l[2] + '</p><p class="g-purpose">Exemplos: ' + l[3] + '.</p></li>';
       }).join('') + '</ol><p>Cada componente abaixo mostra o seu nível ao lado do nome.</p></section>';
-    return '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galeria de componentes - ' + esc(d.input.name) + '</title>\n<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css">\n<style>.g-wrap{padding-block:var(--space-6)}.g-wrap h1{margin:0 0 var(--space-2)}.g-toc{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0 var(--space-6);padding:0;list-style:none}.g-toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border:2px solid var(--color-border-control);border-radius:var(--radius-pill);font-weight:600;text-decoration:none}section+section{margin-top:var(--space-8)}.g-item{margin-top:var(--space-6)}.g-item h3{margin:0 0 var(--space-1)}.g-purpose{margin:0 0 var(--space-3);color:var(--color-text-muted)}.g-demo{padding:var(--space-5);border:2px solid var(--color-border-decorative);border-radius:var(--radius-lg);min-height:5rem;overflow-x:auto}.g-demo{--cookie-position:static}.g-demo .toast-region{position:static;margin-top:var(--space-3);width:auto}.g-atomic{margin:var(--space-6) 0}.g-levels{display:grid;gap:var(--space-3);margin:var(--space-4) 0;padding:0;list-style:none}@media (min-width:768px){.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}.g-levels li{padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-muted)}.g-levels h3{margin:0 0 var(--space-1)}.g-levels p{margin:0}</style></head>\n<body><a class="skip-link" href="#main">Pular para o conteúdo</a><main id="main" class="container g-wrap"><h1>Galeria de componentes</h1><p>Todos os componentes de <strong>' + esc(d.input.name) + '</strong> com as suas cores. Copie o HTML de <code>components/&lt;nome&gt;.html</code>.</p><p><a href="templates/index.html">Ver os templates de página completos</a></p>' + atomic + '<nav aria-label="Categorias"><ul class="g-toc">' + toc + '</ul></nav>' + secs + '</main><script src="components.js" defer></script></body></html>\n';
+    return '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galeria de componentes - ' + esc(d.input.name) + '</title>\n<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css">\n<style>.g-wrap{padding-block:var(--space-6)}.g-wrap h1{margin:0 0 var(--space-2)}.g-toc{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0 var(--space-6);padding:0;list-style:none}.g-toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border:2px solid var(--color-border-control);border-radius:var(--radius-pill);font-weight:600;text-decoration:none}section+section{margin-top:var(--space-8)}.g-item{margin-top:var(--space-6)}.g-item h3{margin:0 0 var(--space-1)}.g-purpose{margin:0 0 var(--space-3);color:var(--color-text-muted)}.g-demo{padding:var(--space-5);border:2px solid var(--color-border-decorative);border-radius:var(--radius-lg);min-height:5rem;overflow-x:auto}.g-demo{--cookie-position:static}.g-demo .toast-region{position:static;margin-top:var(--space-3);width:auto}.g-atomic{margin:var(--space-6) 0}.g-theme{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin:var(--space-4) 0}.g-theme p{margin:0}.g-levels{display:grid;gap:var(--space-3);margin:var(--space-4) 0;padding:0;list-style:none}@media (min-width:768px){.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}.g-levels li{padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-muted)}.g-levels h3{margin:0 0 var(--space-1)}.g-levels p{margin:0}</style></head>\n<body><a class="skip-link" href="#main">Pular para o conteúdo</a><main id="main" class="container g-wrap"><h1>Galeria de componentes</h1><p>Todos os componentes de <strong>' + esc(d.input.name) + '</strong> com as suas cores. Copie o HTML de <code>components/&lt;nome&gt;.html</code>.</p><p><a href="templates/index.html">Ver os templates de página completos</a></p>' + THEME_SWITCH + atomic + '<nav aria-label="Categorias"><ul class="g-toc">' + toc + '</ul></nav>' + secs + '</main><script src="components.js" defer></script></body></html>\n';
   }
   function exportFiles(input, A) {
     var d = derive(input), files = {};
@@ -379,7 +469,7 @@
     files['components.json'] = JSON.stringify(A.catalog, null, 2) + '\n';
     Object.keys(A.schemas).forEach(function (k) { files['schemas/' + k + '.schema.json'] = JSON.stringify(A.schemas[k], null, 2) + '\n'; });
     files['AGENTS.md'] = rules; files['CLAUDE.md'] = rules; files['.cursorrules'] = rules; files['AI_CONTEXT.md'] = rules;
-    files['llms.txt'] = '# ' + d.input.name + '\n\n> Design system AI-ready (WCAG AAA). Leia AGENTS.md primeiro.\n\n- [AGENTS.md](AGENTS.md): regras\n- [tokens.json](tokens.json): tokens\n- [components.json](components.json): catálogo\n- [ACCESSIBILITY.md](ACCESSIBILITY.md): acessibilidade\n';
+    files['llms.txt'] = '# ' + d.input.name + '\n\n> Design system AI-ready (WCAG AAA), com modo claro e escuro (mesmos tokens; escuro com data-theme="dark" ou "auto"). Leia AGENTS.md primeiro.\n\n- [AGENTS.md](AGENTS.md): regras\n- [tokens.json](tokens.json): tokens (valores do escuro em $extensions.com.prumo.modes)\n- [components.json](components.json): catálogo\n- [ACCESSIBILITY.md](ACCESSIBILITY.md): acessibilidade\n- [DEFINICAO-DE-PRONTO.md](DEFINICAO-DE-PRONTO.md): crivo antes de dizer que está pronto\n';
     files['ACCESSIBILITY.md'] = a11yMd(d, A);
     files['a11y.json'] = JSON.stringify({ target: 'WCAG 2.2 AAA', items: A.a11y }, null, 2) + '\n';
     files['contrast-report.md'] = contrastMd(d);
@@ -387,6 +477,7 @@
     if (A.templates) { A.templates.forEach(function (t) { files['templates/' + t.id + '.html'] = templatePage(t, d); }); files['templates/index.html'] = templatesIndex(d, A); }
     files['COMO-EVOLUIR.md'] = evolveMd(d, A); files['ANTI-GENERICO.md'] = antiMd(d); files['CHANGELOG.md'] = changelogMd(d, A); files['components/_template.html'] = TEMPLATE_HTML;
     if (A.conceptsMd) files['CONCEITOS-DE-UX.md'] = A.conceptsMd;
+    if (A.dodMd) files['DEFINICAO-DE-PRONTO.md'] = A.dodMd;
     if (A.mcpServer) {
       files['mcp/servidor.cjs'] = A.mcpServer;
       files['mcp/LEIA-ME.md'] = ['# Servidor MCP (opcional, para quem usa Claude Desktop, Claude Code, Cursor ou VS Code)', '',
