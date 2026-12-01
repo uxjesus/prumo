@@ -199,7 +199,7 @@ const sair = (c) => { fs.rmSync(dir, { recursive: true, force: true }); process.
   // o próprio atualizador também se mantém em dia
   const novo = path.join(dir, 'ferramentas', 'atualizar-prumo.mjs');
   const eu = fileURLToPath(import.meta.url);
-  if (fs.existsSync(novo) && fs.readFileSync(novo, 'utf8') !== fs.readFileSync(eu, 'utf8')) { fs.copyFileSync(novo, eu); say('(O atualizador também foi atualizado.)'); }
+  if (alvo === ultima && fs.existsSync(novo) && fs.readFileSync(novo, 'utf8') !== fs.readFileSync(eu, 'utf8')) { fs.copyFileSync(novo, eu); say('(O atualizador também foi atualizado.)'); }
 
   say('\nPronto: Prumo ' + atual + ' -> ' + alvo + ' em ' + path.relative(root, pasta) + ' (' + n + ' arquivos). Backup em ' + path.relative(root, b) + '.');
   say('Para voltar: node ' + path.relative(root, eu) + ' --desfazer');
