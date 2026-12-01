@@ -1,0 +1,10 @@
+# Mudanças do Prumo
+
+Cada versão nova entra aqui, da mais nova para a mais antiga.
+Item que começa com **QUEBRA** muda algo que um projeto já usa: o atualizador não instala sozinho e pede o OK de uma pessoa.
+
+## 0.10.0 (2026-11-30)
+- Voltar com histórico funciona em app de página única (`DS.setBackDecider`, `DS.trackHistory()`).
+- Peça nova option-list (escolha única com radio).
+- Ranking com vários links por item (automático ou `.rank--multi-link`).
+- Nomes sem conflito `.ds-search` e `.ds-search--lg`. O nome antigo `.search` continua funcionando.

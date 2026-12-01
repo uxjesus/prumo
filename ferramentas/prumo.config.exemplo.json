@@ -1,0 +1,15 @@
+{
+  "repositorio": "https://github.com/uxjesus/prumo",
+  "pasta": "src/prumo",
+  "versao": "0.0.0",
+  "marca": {
+    "name": "Nome do projeto",
+    "brand": "#17352a",
+    "accent": "#c9a227",
+    "radius": 8,
+    "font": "system",
+    "bg": "branco"
+  },
+  "manter": [],
+  "fiscal": { "antes": "npm run build", "pasta": "dist" }
+}
