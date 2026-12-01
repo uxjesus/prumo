@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if("scrollRestoration" in history){history.scrollRestoration="manual"}if(!location.hash){scrollTo(0,0)}</script>
+<title>Auditor de acessibilidade · Design System · Érick Jesus</title>
+<meta name="description" content="Confira a acessibilidade do seu site no nível máximo (WCAG AAA), em português claro, sem enviar nada para servidor. Cada problema vem com o jeito de corrigir e um pedido pronto para a sua IA.">
+<meta name="theme-color" content="#102a21">
+<link rel="stylesheet" href="assets/css/ds-fonts.css">
+<link rel="stylesheet" href="assets/css/ds-tokens.css">
+<link rel="stylesheet" href="assets/css/ds-base.css">
+<link rel="stylesheet" href="assets/css/auditor.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header site-header--brand">
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="https://erickjesus.com/">Érick Jesus</a>
+    <nav class="site-nav" aria-label="Principal"><button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-principal" data-ds-nav-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+      <ul class="site-nav__list" id="nav-principal"><li><a href="https://erickjesus.com/#trabalhos">Trabalhos</a></li><li><a href="https://erickjesus.com/ideias/">Ideias</a></li><li><a href="design-system.html" aria-current="page">Design System</a></li><li><a href="https://erickjesus.com/sobre.html">Sobre</a></li><li><a href="https://erickjesus.com/?origem=ds-auditor#contato">Contato</a></li></ul></nav>
+  </div>
+  <div class="container au-hero">
+    <p class="au-hero__kicker"><a href="design-system.html">Prumo</a> · Auditor</p>
+    <h1>Seu site funciona para todo mundo?</h1>
+    <p class="au-hero__lead">Escolha a pasta do seu site ou cole o código de uma página. O auditor confere contraste, textos alternativos, teclado, tamanho dos botões e mais, no nível máximo (AAA), e explica cada problema em português claro. Com a pasta, ele também roda o fiscal do Prumo: reprova peça inventada, cor solta e o que mais sair do manual. Nada sai do seu navegador.</p>
+  </div>
+</header>
+
+<main id="conteudo" class="container au">
+  <section class="card au-input" aria-labelledby="au-t1">
+    <h2 id="au-t1">O que você quer verificar?</h2>
+    <div class="au-tabs" role="group" aria-label="Forma de enviar o site">
+      <button class="btn btn--secondary" type="button" data-src="pasta" aria-pressed="true">Pasta do site</button>
+      <button class="btn btn--secondary" type="button" data-src="codigo" aria-pressed="false">Colar código</button>
+      <button class="btn btn--secondary" type="button" data-src="exemplo" aria-pressed="false">Página de exemplo</button>
+    </div>
+
+    <div data-panel="pasta">
+      <p class="field-help" id="au-pasta-h">Escolha a pasta que tem o index.html (por exemplo, a pasta site/ que o assistente gera). Os arquivos são lidos só aqui, no seu navegador.</p>
+      <div class="au-file">
+        <label class="btn btn--secondary" for="au-pasta">Escolher pasta</label>
+        <input class="sr-only" id="au-pasta" type="file" webkitdirectory multiple aria-describedby="au-pasta-h">
+        <span id="au-pasta-nome" class="au-muted" aria-live="polite">Nenhuma pasta escolhida</span>
+      </div>
+      <div class="field" id="au-pagina-box" hidden>
+        <label for="au-pagina">Página</label>
+        <select id="au-pagina"></select>
+      </div>
+    </div>
+
+    <div data-panel="codigo" hidden>
+      <div class="field">
+        <label for="au-codigo">Código HTML da página</label>
+        <p class="field-help" id="au-codigo-h">Cole o HTML inteiro. Arquivos externos (CSS, imagens) que não estiverem no código não serão carregados; para verificar tudo, use a opção da pasta.</p>
+        <textarea id="au-codigo" rows="8" spellcheck="false" aria-describedby="au-codigo-h"></textarea>
+      </div>
+    </div>
+
+    <div data-panel="exemplo" hidden>
+      <p>Uma página pequena com problemas comuns de propósito (foto sem descrição, texto claro demais, botão sem nome, campo sem rótulo), para você ver como o relatório funciona.</p>
+    </div>
+
+    <div class="au-run">
+      <button class="btn btn--primary" type="button" id="au-verificar">Verificar acessibilidade</button>
+      <p class="au-status" id="au-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="au-report" id="au-relatorio" aria-labelledby="au-t2" hidden>
+    <div class="au-report__head">
+      <h2 id="au-t2" tabindex="-1">Resultado</h2>
+      <p id="au-resumo"></p>
+    </div>
+    <ul class="au-list" id="au-lista"></ul>
+    <section class="au-ai" id="au-ia" aria-labelledby="au-ia-t" hidden>
+      <h3 id="au-ia-t">Pedir a correção para a sua IA</h3>
+      <p>Cole este pedido na sua IA junto com os arquivos do site.</p>
+      <label class="sr-only" for="au-pedido">Pedido de correção</label>
+      <textarea id="au-pedido" rows="8" readonly></textarea>
+      <button class="btn btn--primary" type="button" id="au-copiar">Copiar pedido</button>
+    </section>
+    <p class="au-help">Prefere que alguém corrija com você? Quer ajuda para fazer isso? <a href="https://erickjesus.com/?origem=ds-auditor#contato">Me fala</a>.</p>
+    <p class="au-muted">O auditor encontra boa parte dos problemas, mas não todos. Um teste com leitor de tela (NVDA no Windows, VoiceOver no iPhone) e com pessoas reais continua importante. Verificado com axe-core (código aberto, licença MPL 2.0) e regras do design system: alvo de toque de 44 pixels e nada de rolagem para os lados em 320 pixels.</p>
+  </section>
+
+  <p class="au-muted"><a href="conceitos-ux.html">Entenda os conceitos por trás de cada item</a> · <a href="criar-site.html">Ainda não tem site? Crie o seu em 3 passos</a></p>
+  <iframe id="au-frame" class="au-frame" title="Página em verificação" tabindex="-1" aria-hidden="true" inert></iframe>
+</main>
+
+<footer class="site-footer"><div class="container"><ul class="site-footer__links"><li><a href="https://www.linkedin.com/in/erickjesus/">LinkedIn</a></li><li><a href="https://erickjesus.com/privacidade.html">Privacidade</a></li><li><a class="wcag-badge" href="https://erickjesus.com/acessibilidade.html"><svg class="icon wcag-badge__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14M12 8.5v5M9 21l3-7.5 3 7.5"/></svg>Acessibilidade: meta WCAG AAA</a></li></ul><p class="site-footer__legal">© 2026 Érick Jesus · São Paulo · BR. Código aberto (MIT) e documentação CC BY 4.0. axe-core: MPL 2.0.</p></div></footer>
+<script src="assets/js/ds-components.js" defer></script>
+<script src="assets/js/axe-pt_BR.js"></script>
+<script src="assets/js/ds-auditor.js"></script>
+</body>
+</html>

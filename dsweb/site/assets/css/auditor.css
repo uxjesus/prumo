@@ -1,0 +1,46 @@
+/* Auditor: só layout. Cores, fontes e raios vêm do design system. */
+.au-hero{padding-block:var(--space-5) var(--space-7)}
+.au-hero__kicker{margin:0 0 var(--space-3);font-weight:600}
+.au-hero h1{margin:0 0 var(--space-4);max-width:18ch;font-size:clamp(2.25rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;color:inherit}
+.au-hero__lead{margin:0;max-width:60ch;font-size:clamp(1.0625rem,2vw,1.25rem)}
+.au{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-7);padding-block:var(--space-7) var(--space-8);max-width:60rem}
+.au-input{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+.au-input h2,.au-report h2{margin:0;font-size:1.5rem}
+.au-tabs{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.au-tabs .btn[aria-pressed="true"]{background:var(--color-action-primary-default);color:var(--color-text-on-dark);border-color:var(--color-action-primary-default)}
+[data-panel]{display:grid;gap:var(--space-3)}
+[data-panel] p{margin:0}
+.au-file{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.au-file label.btn{cursor:pointer}
+.au-file:has(input:focus-visible) label.btn{outline:3px solid var(--color-action-primary-default);outline-offset:3px}
+.au-input textarea{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+.au-run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.au-status{margin:0;font-weight:600}
+.au-muted{margin:0;color:var(--color-text-muted)}
+.au-report{display:grid;gap:var(--space-5)}
+.au-report h2:focus{outline:0}
+.au-report h2:focus-visible{outline:3px solid var(--color-action-primary-default);outline-offset:4px}
+.au-report__head{display:grid;gap:var(--space-2)}
+.au-report__head p{margin:0}
+.au-list{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.au-list>li{max-width:none}
+.au-item{border:2px solid var(--color-border-decorative);border-radius:var(--radius-lg);background:var(--color-surface-default)}
+.au-item summary{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);min-height:56px;padding:var(--space-3) var(--space-4);font-weight:700;cursor:pointer}
+.au-badge{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--space-3);border-radius:var(--radius-pill);font-size:.8125rem;font-weight:800;background:var(--color-surface-muted);color:var(--color-text-default)}
+.au-item--critical .au-badge,.au-item--serious .au-badge{background:var(--color-feedback-error-surface);color:var(--color-feedback-error-text);box-shadow:inset 0 0 0 2px var(--color-feedback-error-border)}
+.au-item--moderate .au-badge{background:var(--color-feedback-warning-surface);color:var(--color-feedback-warning-text);box-shadow:inset 0 0 0 2px var(--color-feedback-warning-border)}
+.au-count{font-weight:600;color:var(--color-text-muted)}
+.au-body{display:grid;gap:var(--space-3);padding:0 var(--space-4) var(--space-4)}
+.au-body p{margin:0}
+.au-where-t{font-weight:700}
+.au-where{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.au-where li{display:grid;gap:var(--space-1);max-width:none;min-width:0}
+.au-where code{overflow-wrap:anywhere;font-size:.875rem}
+.au-where pre{margin:0;padding:var(--space-3);overflow-x:auto;border-radius:var(--radius-md);background:var(--color-surface-subtle);font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.au-ai{display:grid;gap:var(--space-3);padding:var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-subtle)}
+.au-ai h3{margin:0;font-size:1.25rem}.au-ai p{margin:0}
+.au-ai textarea{width:100%;font:inherit;font-size:.9375rem;padding:var(--space-3);border:1px solid var(--color-border-control);border-radius:var(--radius-md);background:var(--color-surface-default);color:var(--color-text-default)}
+.au-ai .btn{justify-self:start}
+.au-frame{position:absolute;left:-20000px;top:0;height:900px;border:0;visibility:visible}
+.au-hero__kicker a{color:inherit}
+.au-help{margin:0;font-weight:600}

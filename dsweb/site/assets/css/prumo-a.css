@@ -1,0 +1,179 @@
+/* Prumo · direção A (editorial sóbrio, fundo creme). Escolhida pelo Érick em 25/nov/2026.
+   Vale só para as páginas do próprio Prumo (início, modelos, criar site, auditor, conceitos).
+   Os sites de exemplo têm marca própria e não usam este arquivo. */
+:root{
+  --pa-bg:#f7f3ea; --pa-surface:#ffffff; --pa-ink:#17352a; --pa-muted:#3a544a; --pa-line:#dce3dd; --pa-control:#748f78;
+  --pa-sun:#ffd84d; --pa-mint:#cde6d3; --pa-clay:#f3c7a8; --pa-gold:#c9a227;
+  /* espaço: Fibonacci x 0,25rem (4, 8, 12, 20, 32, 52, 84, 136 px) */
+  --fib-1:.25rem; --fib-2:.5rem; --fib-3:.75rem; --fib-4:1.25rem; --fib-5:2rem; --fib-6:3.25rem; --fib-7:5.25rem; --fib-8:8.5rem;
+  /* raios: 8, 13, 21 e pílula */
+  --pa-r1:.5rem; --pa-r2:.8125rem; --pa-r3:1.3125rem; --pa-pill:999px;
+  --pa-display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pa-ease:cubic-bezier(.2,0,0,1);
+}
+body{background:var(--pa-bg)}
+main#conteudo{background:var(--pa-bg);color:var(--pa-ink)}
+main#conteudo .back-link-wrap{background:var(--pa-bg)}
+
+/* títulos largos (eixo de largura da Archivo) */
+.pa-display,.ds-h2,.g-sec__head h2,.prumo-hero h1,.pa-proof__n,.pa-claim{font-family:var(--pa-display);font-stretch:125%;font-weight:750;letter-spacing:-.01em}
+.ds-h2{font-size:clamp(2.0625rem,4vw,3rem);line-height:1.05;color:var(--pa-ink)}
+.ds-sub{color:var(--pa-muted)}
+.ds-section{padding-block:var(--fib-7);border-top:1px solid var(--pa-line)}
+
+/* ---------- capa ---------- */
+.pa-hero{position:relative;overflow:hidden;padding-block:var(--fib-5) var(--fib-7)}
+.pa-hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fib-6);align-items:center;max-width:1280px}
+@media(min-width:960px){.pa-hero__in{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}}
+.pa-hero__text{position:relative;z-index:1;padding-right:var(--fib-6)}
+@media(min-width:960px){.pa-hero__text{padding-right:0}}
+.pa-eyebrow{margin:0 0 var(--fib-4);font-size:.875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pa-muted)}
+.pa-logo{display:flex;align-items:center;gap:.16em;margin:0 0 var(--fib-4);font-family:var(--pa-display);font-stretch:125%;font-weight:800;font-size:clamp(3rem,max(min(15vw,4rem),12vw),8.5rem);line-height:.9;letter-spacing:-.035em;color:var(--pa-ink)}
+.pa-logo .pa-mark{width:.3em;height:.6em;flex:none}
+.pa-claim{margin:0 0 var(--fib-4);font-size:clamp(1.625rem,3.2vw,2.5625rem);line-height:1.08;color:var(--pa-ink);max-width:22ch}
+.pa-lead{margin:0 0 var(--fib-5);font-size:clamp(1.0625rem,1.8vw,1.3125rem);line-height:1.6;color:var(--pa-muted);max-width:52ch}
+.pa-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--fib-3) var(--fib-5)}
+.pa-link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--pa-ink);text-decoration:underline;text-underline-offset:.25em}
+@media (hover:hover){.pa-link:hover{text-decoration-thickness:3px}}
+/* pílulas */
+.pa-pills{display:flex;flex-wrap:wrap;gap:var(--fib-2);margin:var(--fib-5) 0 0;padding:0;list-style:none}
+.pa-pill{display:inline-flex;align-items:center;gap:var(--fib-2);min-height:2.25rem;padding:0 1rem;border-radius:var(--pa-pill);font-size:1rem;font-weight:600;color:var(--pa-ink);background:var(--pa-surface);border:2px solid var(--pa-ink)}
+.pa-pill--verde{background:var(--pa-ink);border-color:var(--pa-ink);color:#fff}
+.pa-pill--sol{background:var(--pa-sun);border-color:var(--pa-sun)}
+.pa-pill--menta{background:var(--pa-mint);border-color:var(--pa-mint)}
+.pa-pill--argila{background:var(--pa-clay);border-color:var(--pa-clay)}
+.pa-pill__n{display:grid;place-items:center;min-width:1.75rem;height:1.75rem;padding:0 .375rem;margin-left:-.5rem;border-radius:var(--pa-pill);background:var(--pa-ink);color:var(--pa-sun);font-size:.8125rem;font-weight:800}
+
+/* figura da capa: a tela real do assistente, desenhada em HTML */
+.pa-fig{position:relative;margin:0;padding:var(--fib-4);border-radius:var(--pa-r3);background:var(--pa-ink);color:#fff}
+.pa-fig__screen{display:grid;gap:var(--fib-3);padding:var(--fib-4);border-radius:var(--pa-r2);background:var(--pa-surface);color:var(--pa-ink)}
+.pa-fig__top{display:flex;justify-content:space-between;align-items:center;gap:var(--fib-3);font-size:.875rem;font-weight:700}
+.pa-fig__bars{display:flex;gap:4px}.pa-fig__bars i{width:20px;height:4px;border-radius:2px;background:var(--pa-line)}.pa-fig__bars i:first-child{background:var(--pa-ink)}
+.pa-fig__lbl{display:block;font-size:.8125rem;font-weight:600;margin-bottom:4px}
+.pa-fig__input{display:flex;align-items:center;min-height:40px;padding:0 var(--fib-3);border:1px solid var(--pa-control);border-radius:var(--pa-r1);font-size:.9375rem}
+.pa-fig__sw{display:flex;gap:var(--fib-2)}.pa-fig__sw i{width:28px;height:28px;border-radius:var(--pa-pill)}
+.pa-fig__sw i:first-child{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pa-ink)}
+.pa-fig__prev{border:1px solid var(--pa-line);border-radius:var(--pa-r1);overflow:hidden}
+.pa-fig__prev b{display:block;padding:var(--fib-2) var(--fib-3);background:#8a3b12;color:#fff;font-size:.8125rem}
+.pa-fig__prev span{display:block;padding:var(--fib-3);font-family:var(--pa-display);font-stretch:125%;font-weight:800;font-size:1rem}
+.pa-fig__prev small{display:block;padding:0 var(--fib-3) var(--fib-3);font-size:.8125rem;color:var(--pa-muted)}
+.pa-fig figcaption{margin-top:var(--fib-3);font-size:.875rem;color:#e8efea}
+/* selo redondo: no máximo um por tela */
+.pa-seal{position:absolute;top:-1.25rem;right:-.5rem;z-index:2;display:grid;place-items:center;width:6rem;height:6rem;border-radius:var(--pa-pill);background:var(--pa-sun);color:var(--pa-ink);text-align:center;font-family:var(--pa-display);font-stretch:112%;font-weight:800;font-size:.9375rem;line-height:1.05;transform:rotate(-10deg)}
+@media(min-width:960px){.pa-seal{right:-1.25rem}}
+
+/* assinatura: o fio de prumo */
+.pa-plumb{position:absolute;top:0;right:var(--fib-4);z-index:0;width:16px;height:min(300px,60%);display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:top center}
+.pa-plumb::before{content:"";width:2px;flex:1;background:var(--pa-ink)}
+.pa-plumb svg{flex:none;width:16px;height:24px}
+@media(min-width:960px){.pa-plumb{right:var(--fib-4);height:320px}}
+.pa-mark .pa-bob,.pa-plumb svg path{fill:var(--pa-gold)}
+
+/* ---------- provado, não prometido ---------- */
+.pa-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fib-4) var(--fib-5);margin:0;padding:0;list-style:none}
+@media(min-width:900px){.pa-proof{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pa-proof li{display:grid;gap:var(--fib-1);padding-top:var(--fib-4);border-top:2px solid var(--pa-ink)}
+.pa-proof__n{font-size:clamp(3.25rem,6vw,5.25rem);line-height:1;font-weight:800;color:var(--pa-ink)}
+.pa-proof__d{font-size:1rem;line-height:1.5;color:var(--pa-muted)}
+.pa-proof-note{margin:var(--fib-5) 0 0;font-size:.9375rem;color:var(--pa-muted)}
+
+/* ---------- cards e blocos do hub no estilo A ---------- */
+.ds-card{background:var(--pa-surface);border-radius:var(--pa-r2);border:0;box-shadow:var(--elevation-1)} /* v0.7: card elevado do Material */
+.pr-pillars .ds-card{border-top:0}
+.pr-pillars .ds-card h3::before{content:"";display:block;width:2rem;height:2px;margin-bottom:var(--fib-4);background:var(--pa-gold)}
+.pr-sheet{border:0;border-radius:var(--pa-r2);box-shadow:var(--elevation-1);background:var(--pa-surface)}
+.pr-sheet__head{background:var(--pa-ink)}
+.pr-sheet__logo{font-family:var(--pa-display);font-stretch:125%}
+.pr-sheet__foot{background:var(--pa-mint)}
+.pr-live li{border-radius:var(--pa-r2);border-color:transparent;box-shadow:var(--elevation-1)}
+.pr-refs li{border:0;border-top:1px solid var(--pa-line);border-radius:0;background:transparent;padding:var(--fib-4) 0 var(--fib-4) 1.75rem;position:relative}
+.pr-refs li::before{content:"";position:absolute;left:.25rem;top:1.5rem;width:10px;height:18px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 0v7' stroke='%2317352a' stroke-width='1.6'/%3E%3Cpath d='M5 6l4 5-4 7-4-7z' fill='%23c9a227' stroke='%2317352a'/%3E%3C/svg%3E")}
+.pr-table-wrap{border-radius:var(--pa-r2);border-color:var(--pa-line);background:var(--pa-surface)}
+.pr-table thead th{background:var(--pa-bg)}
+.pr-table thead th:nth-child(2),.pr-table td:nth-child(2){background:var(--pa-mint)}
+.ds-steps li::before{background:var(--pa-ink);color:var(--pa-sun);font-family:var(--pa-display);font-stretch:125%}
+.ds-code{border-radius:var(--pa-r2)}
+.ds-controls{background:var(--pa-surface);border-radius:var(--pa-r2);border:0;box-shadow:var(--elevation-1)}
+.ds-preview iframe,.ds-comp iframe{border-radius:var(--pa-r2);border-color:var(--pa-line)}
+.ds-item{border-radius:var(--pa-r2);border-color:var(--pa-line)}
+.ds-chip{border-radius:var(--pa-r1)}
+.ds-status{background:var(--pa-mint)}
+
+/* ---------- capa das páginas internas (modelos, criar site, auditor, conceitos) ---------- */
+.prumo-hero{position:relative;overflow:hidden;background:var(--pa-bg)!important;color:var(--pa-ink)!important;background-image:none!important}
+.prumo-hero *{color:inherit}
+.prumo-hero h1{font-size:clamp(2.5625rem,6vw,4.25rem)!important;line-height:1.02!important;color:var(--pa-ink)!important}
+.prumo-hero p{color:var(--pa-muted)!important}
+.prumo-hero p:first-child{font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.prumo-hero>:not(.pa-plumb){position:relative;z-index:1;padding-right:var(--fib-6)}
+.prumo-hero .pa-plumb{right:var(--fib-5);height:200px}
+@media(min-width:960px){.prumo-hero .pa-plumb{right:12%;height:260px}}
+
+/* galeria: cards brancos, a cor da marca só na moldura da miniatura */
+.g-sec__head h2{font-size:clamp(2.0625rem,4vw,3rem)}
+.howto li::before,.howto>li>span:first-child{background:var(--pa-ink)!important;color:var(--pa-sun)!important}
+.g-card{background:var(--pa-surface)!important;border:0;box-shadow:var(--elevation-1);border-radius:var(--pa-r2)!important;color:var(--pa-ink)}
+.g-card .g-card__title{color:var(--pa-ink)!important;font-family:var(--pa-display);font-stretch:125%;font-weight:750;font-size:clamp(1.625rem,2.2vw,2.0625rem)!important;overflow-wrap:anywhere}
+.g-item:first-child .g-card__title{font-size:clamp(2.0625rem,3vw,2.5625rem)!important}
+.g-card .work-card__eyebrow,.g-card .work-card__desc{color:var(--pa-muted)!important}
+.g-card .g-thumb{background:var(--g-bg);border-radius:var(--pa-r1);overflow:hidden}
+.g-card .tag{border-radius:var(--pa-r1)}
+.g-card .tag--sun{background:var(--pa-sun)}.g-card .tag--mint{background:var(--pa-mint)}.g-card .tag--sky{background:var(--pa-clay)}
+.g-card .g-card__cta{background:var(--pa-ink)!important;color:#fff!important;border-color:var(--pa-ink)!important}
+.g-card .g-card__cta *{color:#fff}
+
+/* ---------- microinterações discretas (somem com "reduzir movimento") ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .pa-plumb{animation:pa-swing 1.6s var(--pa-ease) .2s both}
+  .pa-logo .pa-mark{transform-origin:50% 0;animation:pa-swing 1.6s var(--pa-ease) .35s both}
+  .pa-shine{position:relative;overflow:hidden}
+  .pa-shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.35) 50%,transparent 65%);transform:translateX(-130%)}
+  @media (hover:hover){.pa-shine:hover::after{transition:transform 800ms var(--pa-ease);transform:translateX(130%)}}
+.ds-card,.pr-live li,.g-card{transition:box-shadow 250ms var(--ease)}
+  @media (hover:hover){.g-card:hover,.pr-live li:hover{box-shadow:var(--elevation-2)}}
+.pa-seal{transition:transform 400ms var(--pa-ease)}
+  @media (hover:hover){.pa-hero:hover .pa-seal{transform:rotate(-4deg) scale(1.04)}}
+}
+@keyframes pa-swing{0%{transform:rotate(3deg)}50%{transform:rotate(-2deg)}75%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+main#conteudo .btn:focus-visible,main#conteudo a:focus-visible{outline:3px solid var(--pa-ink);outline-offset:3px}
+.prumo-hero a{color:var(--pa-ink)!important;text-decoration-color:currentColor}
+/* cards menores da galeria: uma coluna, leitura de cima para baixo */
+.g-item:not(:first-child) .g-card{display:flex!important;flex-direction:column}
+.g-item:not(:first-child) .g-card>*{grid-column:auto}
+
+/* v0.7: em contraste alto, os cards elevados ganham borda */
+@media (prefers-contrast:more){.ds-card,.g-card,.pr-live li,.ds-controls,.pr-sheet{border:2px solid var(--pa-control)}}
+@media (forced-colors:active){.ds-card,.g-card,.pr-live li,.ds-controls,.pr-sheet{border:1px solid CanvasText}}
+
+/* v0.7 integração com o site: o styles.css do portfólio tem ".hero" (flex, padding-top 0) e ".hero h1" (branco, 64-76 px) para o hero escuro da home.
+   Nas páginas do Prumo o hero segue os tokens do DS. */
+.hero:has(>.container>.hero__title){display:block;padding-block:var(--space-9)}
+.hero h1.hero__title{color:var(--color-text-default);font-size:clamp(2.25rem,6vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+/* Na página Modelos o CSS do site vem antes do Prumo (o DS vence no conteúdo). O cabeçalho do site mantém as cores dele. */
+.nav-wrap .nav-name{color:#fff}
+.nav-wrap .nav-links a:not(.btn){color:#e6efe9}
+@media (hover:hover){.nav-wrap .nav-links a:not(.btn):hover{color:var(--tag-sun)}}
+/* PT/EN igual ao resto do site: opção ativa = texto verde sobre amarelo (AAA). O seletor repete .nav-links a para vencer a regra dos links acima. */
+.nav-wrap .lang-option,.nav-wrap .nav-links a.lang-option{color:#fff}
+.nav-wrap .lang-option.is-active,.nav-wrap .nav-links a.lang-option.is-active{color:var(--brand-green)}
+@media (hover:hover){.nav-wrap .nav-links a.lang-option.is-active:hover{color:var(--brand-green)}}
+.nav-wrap .nav-name,.nav-wrap .lang-option{text-decoration:none}
+
+/* Atomic Design no hub: escada de níveis, do token à página (lista ordenada, sem cards iguais) */
+.pr-atomic{margin:var(--fib-5) 0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--pa-line)}
+.pr-atomic li{display:grid;gap:var(--fib-1);padding:var(--fib-4) 0;border-bottom:1px solid var(--pa-line)}
+.pr-atomic__n{font-family:var(--pa-display);font-stretch:125%;font-weight:800;font-size:1.25rem;color:var(--pa-ink)}
+.pr-atomic__n small{margin-left:var(--fib-2);font-family:inherit;font-stretch:100%;font-size:.875rem;font-weight:700}
+.pr-atomic__ex{font-size:.9375rem}
+@media(min-width:768px){.pr-atomic li{grid-template-columns:12rem minmax(0,1fr) minmax(0,16rem);align-items:baseline;gap:var(--fib-4)}}
+
+/* v0.9.2: o prumo da hero vira um brinquedo (botão). A área de toque cobre o fio e o peso, com 44px de largura. */
+.pa-plumb--toy{pointer-events:auto;z-index:2;width:44px;margin:0;padding:0 0 10px;border:0;border-radius:22px;background:none;color:inherit;font:inherit;cursor:grab;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform;contain:layout style}
+.pa-plumb--toy:active{cursor:grabbing}
+.pa-plumb--toy svg{width:20px;height:30px;transform-origin:50% 0;transition:transform .2s}
+.pa-plumb--toy:focus-visible{outline:3px solid var(--pa-ink);outline-offset:2px}
+@media (hover:hover){.pa-plumb--toy:hover svg{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.pa-plumb--toy svg{transition:none}}
+.pa-plumb--toy.is-lit svg path{fill:var(--pa-sun)}
+@media (forced-colors:active){.pa-plumb--toy svg path{fill:ButtonText}}
+:root a.back-link,:root a.seq-nav__link{text-decoration:none}
