@@ -19,7 +19,7 @@ Depois, sempre que quiser conferir:
 node design-system/fiscal.cjs site
 ```
 
-`site` é a pasta com as páginas `.html`. Nada é enviado para a internet.
+`site` é a pasta com as páginas `.html`. Rode na pasta **inteira, do jeito que vai pro ar** (com todas as subpastas juntas): uma página pode depender do CSS de outra pasta. Nada é enviado para a internet.
 
 ## O ciclo de correção (para a IA)
 
@@ -50,6 +50,7 @@ Códigos de saída: 0 APROVADO, 1 REPROVADO (a IA corrige), 2 INCOMPLETO (falta 
 | Cor, fonte, espaço, raio, sombra e duração fora dos tokens; fonte em px | IA |
 | `:hover` fora de `@media (hover: hover)`, foco removido ou invisível no Tab | IA |
 | Contraste e acessibilidade (axe, WCAG AAA) em 390 e 1280 px, e no escuro se houver | IA |
+| Estilo quebrado: variável de estilo que não existe na página, ou texto caindo na fonte padrão do navegador | IA |
 | Área de toque de 44 px e rolagem lateral em 320, 390, 768 e 1280 px | IA |
 | Básico da página: idioma, título, descrição, um h1, `<main>`, "pular para o conteúdo", zoom liberado | IA |
 | Movimento sem `prefers-reduced-motion` | IA |

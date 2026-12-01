@@ -156,6 +156,9 @@ def main():
                '.btn--primary{background:var(--color-action-primary-default);color:var(--color-text-on-brand)}'
                '.btn--secondary{background:var(--color-surface-default);color:var(--foreground);border-color:var(--border)}'
                '@media (hover:hover){.btn--primary:hover{background:var(--color-action-primary-hover)}.btn--secondary:hover{background:var(--surface-muted)}}'
+               '.back-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-inline-start:calc(var(--space-3) * -1);'
+               'border-radius:var(--radius-md);color:var(--foreground)}@media (hover:hover){.back-link:hover{background:var(--surface-muted)}}'
+               '.wcag-badge{min-height:44px}'
                '.field-help{font-size:.8125rem;color:var(--foreground-muted);margin:0}</style>')
     if 'id="hub-pecas-site"' not in h:
         h = h.replace('</head>', hub_css + '\n</head>', 1)
@@ -165,7 +168,7 @@ def main():
     # variáveis do site antigo que design-system.css e prumo-a.css ainda usam (o portfólio novo usa os tokens do Prumo)
     compat = (':root{--font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--accent:#c9a227;--background-subtle:#f7f3ea;'
               '--border:#dce3dd;--foreground:#17352a;--foreground-muted:#3d5449;--surface-muted:#e8efea;--tag-lilac:#c9b3ff;'
-              '--tag-mint:#7de2a6;--tag-sky:#8ed2ff;--tag-sun:#ffd84d;--brand-green:#102a21}\n')
+              '--tag-mint:#7de2a6;--tag-sky:#8ed2ff;--tag-sun:#ffd84d;--brand-green:#102a21;--primary:#17352a;--primary-hover:#2f6b4f;--border-control:#3d5449}\n')
     if not c.startswith(':root{--font:'):
         c = compat + c
     c = re.sub(r'\.(nav-wrap|nav-name|nav-links|lang-option|lang-toggle|rodape[\w-]*|case-detail|back-link-wrap)(?![\w-])', r'.pf-\1', c)

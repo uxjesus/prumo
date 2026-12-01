@@ -102,6 +102,8 @@ function fiscalNucleo(E) {
     'sem-movimento-reduzido': ['Movimento sem opção de reduzir', 'Adicione @media (prefers-reduced-motion: reduce) desligando animações e transições.'],
     'contraste-e-a11y': ['Acessibilidade (axe, WCAG AAA)', 'Corrija o item apontado. Contraste: texto 7:1, texto grande 4,5:1.'],
     'alvo-pequeno': ['Área de toque menor que 44px', 'Use as peças do Prumo (têm 44px) ou aumente a área clicável.'],
+    'variavel-inexistente': ['Variável de estilo que não existe', 'Defina a variável (ou carregue o tokens.css antes) ou troque pelo token certo do Prumo. Teste o site inteiro como vai pro ar, com todas as pastas juntas.'],
+    'fonte-padrao': ['Texto na fonte padrão do navegador', 'Carregue a fonte (tokens.css e a pasta fonts) e use var(--font-base) ou var(--font-display).'],
     'rolagem-lateral': ['Rolagem lateral', 'Nada pode passar da largura da tela. Confira imagens, tabelas e textos longos (min-width: 0, overflow-wrap).'],
     'pagina-basica': ['Falta o básico da página', 'Veja o item apontado (idioma, título, descrição, h1 único, <main>, link "pular para o conteúdo", zoom liberado).'],
     'dark-pattern': ['Possível dark pattern', 'Não pré-marque consentimento e não use urgência falsa. Se a oferta for real, mostre a data verdadeira.'],
@@ -333,6 +335,27 @@ function cli() {
           await page.waitForTimeout(200);
           const rol = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
           if (rol > 0) add('rolagem-lateral', 'erro', f, null, largura + 'px', 'A página passa ' + rol + 'px da largura da tela em ' + largura + 'px.');
+          if (largura === LARGURAS[LARGURAS.length - 1]) {
+            // estilo quebrado: variável de estilo que não existe na página (sem valor reserva) e texto caindo na fonte padrão do navegador
+            const quebra = await page.evaluate(() => {
+              const faltam = new Map();
+              const ver = (regras) => { for (const r of regras) {
+                if (r.cssRules && !r.selectorText) { try { ver(r.cssRules); } catch (e) {} continue; }
+                if (!r.selectorText || !r.style) continue;
+                const usados = [...r.style.cssText.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map(m => m[1]);
+                if (!usados.length) continue;
+                let el; try { el = document.querySelector(r.selectorText.replace(/::?(before|after|placeholder|marker|selection|hover|focus-visible|focus-within|focus|active|visited)\b/g, '')); } catch (e) { continue; }
+                if (!el) continue;
+                const cs = getComputedStyle(el);
+                for (const v of usados) if (!cs.getPropertyValue(v).trim() && !faltam.has(v)) faltam.set(v, r.selectorText.slice(0, 80));
+              } };
+              for (const sh of document.styleSheets) { try { ver(sh.cssRules); } catch (e) {} }
+              const fontes = [...document.querySelectorAll('h1,h2,p,a,button,nav')].filter(e => e.getBoundingClientRect().width && /^"?(Times New Roman|Times|serif)"?$/i.test(getComputedStyle(e).fontFamily.split(',')[0].trim())).slice(0, 3).map(e => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : ''));
+              return { faltam: [...faltam].slice(0, 8), fontes };
+            });
+            for (const [v, sel] of quebra.faltam) add('variavel-inexistente', 'erro', f, null, v, 'A regra "' + sel + '" usa ' + v + ', que não existe nesta página. O estilo some (cor, fonte ou espaço caem no padrão do navegador).');
+            if (quebra.fontes.length) add('fonte-padrao', 'erro', f, null, 'fonte', 'Texto na fonte padrão do navegador (Times): ' + quebra.fontes.join(', ') + '. Falta carregar a fonte ou a variável dela.');
+          }
           const pequenos = await page.evaluate(() => {
             const sel = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=link],[tabindex]:not([tabindex="-1"])';
             return [...document.querySelectorAll(sel)].filter(e => {
