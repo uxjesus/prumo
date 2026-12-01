@@ -47,19 +47,21 @@ const cmp = (a, b) => { const x = parse(a), y = parse(b); for (let i = 0; i < 3;
 
 function git(a, opts = {}) { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }); }
 
-function versoesPublicadas() {
-  try {
-    const out = git(['ls-remote', '--tags', '--refs', repo]);
-    return out.split('\n').map((l) => (l.match(/refs\/tags\/v(\d+\.\d+\.\d+)$/) || [])[1]).filter(Boolean).sort(cmp);
-  } catch (e) {
-    fail('não consegui ler ' + repo + ' (sem rede ou sem acesso ao GitHub). Nada foi alterado.\n' + (e.stderr || e.message));
-  }
-}
-
-function baixar(versao) {
+// A versão mais nova é sempre a do ramo main (prumo.json). Versões antigas ficam em versoes.json (versão -> commit).
+function clonarMain() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prumo-'));
-  try { git(['clone', '--quiet', '--depth', '1', '--branch', 'v' + versao, repo, tmp]); }
-  catch (e) { fail('não consegui baixar a versão ' + versao + ' de ' + repo + '.\n' + (e.stderr || e.message)); }
+  try { git(['clone', '--quiet', '--depth', '1', repo, tmp]); }
+  catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); fail('não consegui ler ' + repo + ' (sem rede ou sem acesso ao GitHub). Nada foi alterado.\n' + (e.stderr || e.message)); }
+  return tmp;
+}
+function lerJson(dir, nome, padrao) { const f = path.join(dir, nome); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : padrao; }
+function baixarCommit(sha) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prumo-'));
+  try {
+    git(['init', '--quiet', tmp]);
+    git(['-C', tmp, 'fetch', '--quiet', '--depth', '1', repo, sha]);
+    git(['-C', tmp, 'checkout', '--quiet', 'FETCH_HEAD']);
+  } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); fail('não consegui baixar o commit ' + sha + ' de ' + repo + '.\n' + (e.stderr || e.message)); }
   return tmp;
 }
 
@@ -135,17 +137,23 @@ function rodarFiscal() {
 // ---------- fluxo ----------
 if (has('--desfazer')) desfazer();
 
-const publicadas = versoesPublicadas();
-if (!publicadas.length) fail('o repositório ' + repo + ' ainda não tem versões publicadas.');
-const alvo = val('--versao') || publicadas[publicadas.length - 1];
-if (!publicadas.includes(alvo)) fail('a versão ' + alvo + ' não existe. Publicadas: ' + publicadas.join(', '));
-
+let dir = clonarMain();
+const ultima = lerJson(dir, 'prumo.json', {}).versao;
+const historico = lerJson(dir, 'versoes.json', {});
+if (!ultima) { fs.rmSync(dir, { recursive: true, force: true }); fail('o repositório ' + repo + ' ainda não tem versão publicada (falta prumo.json).'); }
+const alvo = val('--versao') || ultima;
+if (alvo !== ultima) {
+  const sha = historico[alvo];
+  if (!sha) { fs.rmSync(dir, { recursive: true, force: true }); fail('a versão ' + alvo + ' não existe. Publicadas: ' + Object.keys(historico).concat(ultima).sort(cmp).join(', ')); }
+  fs.rmSync(dir, { recursive: true, force: true });
+  dir = baixarCommit(sha);
+}
 if (cmp(alvo, atual) <= 0 && !val('--versao')) {
+  fs.rmSync(dir, { recursive: true, force: true });
   say('Prumo em dia (versão ' + atual + ').');
   process.exit(0);
 }
 
-const dir = baixar(alvo);
 const sair = (c) => { fs.rmSync(dir, { recursive: true, force: true }); process.exit(c); };
 {
   const lista = mudancas(dir, atual, alvo);

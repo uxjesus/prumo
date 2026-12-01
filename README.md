@@ -17,7 +17,7 @@ Design system aberto de **Érick Jesus**, feito para trabalhar com IA: acessibil
 
 ## Como as versões chegam nos projetos
 
-1. Sai uma versão nova do Prumo: ela é publicada aqui com uma etiqueta (`v0.12.4`, por exemplo) e a lista do que mudou.
+1. Sai uma versão nova do Prumo: ela entra no ramo `main` (versão em `prumo.json`) com a lista do que mudou. As versões antigas ficam anotadas em `versoes.json`.
 2. Cada projeto tem o `atualizar-prumo.mjs` e um `prumo.config.json` com a marca dele.
 3. Ao começar o trabalho, a IA do projeto roda `node atualizar-prumo.mjs --verificar`. Se a versão nova for segura, atualiza, roda o fiscal e avisa. Se tiver QUEBRA, mostra a lista e pede OK.
 4. Sempre dá para voltar: `node atualizar-prumo.mjs --desfazer`.
