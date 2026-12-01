@@ -566,7 +566,8 @@ function cli() {
       L.push('', 'Próximo passo: ' + PROXIMO[status], '');
       console.log(L.join('\n'));
     }
-    process.exit({ 'APROVADO': 0, 'REPROVADO': 1, 'INCOMPLETO': 2, 'PRECISA DE HUMANO': 3 }[status]);
+    // exitCode em vez de exit: deixa o Node terminar de escrever a saída (num pipe, o JSON grande chegava cortado)
+    process.exitCode = { 'APROVADO': 0, 'REPROVADO': 1, 'INCOMPLETO': 2, 'PRECISA DE HUMANO': 3 }[status];
   })();
 
 }

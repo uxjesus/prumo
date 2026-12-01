@@ -1,0 +1,15 @@
+{
+  "erros": {
+    "peca-alterada": 16,
+    "fonte-solta": 59,
+    "foco-removido": 2,
+    "espaco-solto": 127,
+    "fonte-em-px": 43,
+    "cor-solta": 221,
+    "raio-solto": 14,
+    "sem-movimento-reduzido": 1,
+    "peca-propria-sem-declarar": 133,
+    "peca-inventada": 215
+  },
+  "total": 831
+}

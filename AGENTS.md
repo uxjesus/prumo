@@ -41,6 +41,8 @@ node test_engine.js                   # precisa terminar com: TUDO OK
 cd .. && node ferramentas/fiscal-trava.mjs   # o fiscal não pode piorar
 ```
 
+A montagem também atualiza cópias em `dsweb/site/assets/js/` (`ds-assets.js`, `ds-engine.js`, `ds-fiscal.js`): inclua essas mudanças no commit.
+
 O robô do GitHub roda exatamente isso em todo PR. Se falhar lá, corrija e envie de novo.
 
 ## 5. Onde fica cada coisa

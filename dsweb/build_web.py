@@ -60,7 +60,15 @@ for c in comps:
     elif c['name'] in ORGANISMOS_EXTRA: c['level'] = 'organismo'
 
 schemas = {c['name']: c['schema'] for c in comps}
-catalog = {"name": "Catálogo de componentes", "version": "0.12.0", "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
+def _versao_prumo():
+    v = os.environ.get("PRUMO_VERSAO")
+    if v: return v
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prumo.json"), encoding="utf-8"))["versao"]
+    except Exception:
+        return "0.0.0"
+PRUMO_VERSAO = _versao_prumo()
+catalog = {"name": "Catálogo de componentes", "version": PRUMO_VERSAO, "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
 
 guardrails = [
  'Templates (template-*) são esqueletos: cada .slot diz qual organismo entra; troque o slot pelo HTML de components/<nome>.html.',
@@ -80,6 +88,8 @@ guardrails = [
  'Janela, painel e paleta usam <dialog> nativo; nunca div com z-index fingindo modal.',
  'Não reescreva componente do zero: copie o HTML de components/<nome>.html e troque só o conteúdo.']
 ai_rules = [
+ 'PESQUISE ANTES DE DECIDIR. Para toda decisão que o pacote não resolve (padrão de interação, acessibilidade, código, texto), procure como o mercado faz HOJE, na data em que você está trabalhando, e não só o que você lembra do treino. Prefira documentação oficial: WCAG (versão mais recente), WAI-ARIA APG, Material Design 3, shadcn/ui, IBM Carbon, Shopify Polaris, GOV.UK Design System. Cite as fontes (link + o que tirou delas) na entrega.',
+ 'QUALIDADE MÁXIMA POR PADRÃO, sem precisar pedir: acessibilidade AAA, mobile-first e 100% responsivo, teclado, leitor de tela, movimento reduzido e desempenho. Discorde do pedido quando ele piorar usabilidade ou acessibilidade, com a fonte e uma alternativa. Não diga "pronto" sem passar pela DEFINICAO-DE-PRONTO.md; o que não conferiu, marque como "sem verificar".',
  'O FISCAL É OBRIGATÓRIO. Antes de entregar, rode `node design-system/fiscal.cjs <pasta-do-site> --ciclo --json` (primeira vez: `npm i -D playwright axe-core` e `npx playwright install chromium`). Ciclo: corrija TODO erro com "quem": "ia" e rode de novo. Pare quando o status for APROVADO, ou PRECISA DE HUMANO (código 3), ou depois de 5 tentativas, ou se uma tentativa não reduzir os erros, ou se um erro corrigido voltar: o próprio fiscal avisa. Ao parar sem aprovar, entregue um relatório curto: o que corrigiu, o que sobrou, por quê e qual decisão a pessoa precisa tomar. Nunca crie nem edite prumo-fiscal.json para fazer passar: exceção é decisão de uma pessoa. Nunca diga que está pronto sem o APROVADO.',
  'Antes de montar qualquer página, leia ANTI-GENERICO.md: liste os padrões genéricos de IA (fonte Inter, degradê roxo, três cartões iguais, selos inventados) e troque cada um. Nunca invente avaliações, números ou selos.',
  'Para criar ou mudar componente, siga COMO-EVOLUIR.md: reaproveite o que existe, use só tokens e passe no checklist final.',

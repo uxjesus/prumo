@@ -42,10 +42,14 @@ jobs:
         run: |
           node test_engine.js | tee ../teste.log
           grep -q "TUDO OK" ../teste.log
+      - name: Cópias do site atualizadas no commit
+        run: |
+          git diff --exit-code -- dsweb/site || { echo "::error::Rode a montagem (AGENTS.md, seção 4) e inclua no commit os arquivos de dsweb/site que ela atualiza."; exit 1; }
       - name: Fiscal não pode piorar
         run: node ferramentas/fiscal-trava.mjs
       - name: Motor publicado bate com a fonte
-        if: github.event_name == 'push'
+        # só quando não há versão para lançar (com notas pendentes, o lançamento ainda vai atualizar o motor)
+        if: github.event_name == 'push' && hashFiles('mudancas/*.md') == hashFiles('mudancas/README.md')
         run: |
           cmp dsweb/dist/site-prumo/prumo/assets/js/ds-engine.js motor/ds-engine.js
           cmp dsweb/dist/site-prumo/prumo/assets/js/ds-assets.js motor/ds-assets.js
