@@ -32,7 +32,7 @@
       '<div style="display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:var(--space-5)">' +
       '<div class="metric-card"><p class="metric-card__value">18%</p><p class="metric-card__label">menos chamados</p></div>' +
       '<div class="metric-card metric-card--mint"><p class="metric-card__value">3 meses</p><p class="metric-card__label">do kickoff à loja</p></div></div>' +
-      '<article class="work-card" style="margin-bottom:var(--space-5)"><p class="work-card__eyebrow">Case · Saúde · 2019</p><p class="work-card__metric">3 meses</p><p class="work-card__desc">Liderei o design de um app de educação continuada, do primeiro workshop ao envio à loja.</p><ul class="work-card__tags"><li class="tag tag--teal">Saúde</li><li class="tag tag--lilac">Mobile</li></ul><p style="margin:0"><a class="btn btn--cta" href="#">Ver o case</a></p></article>' +
+      '<article class="work-card" style="margin-bottom:var(--space-5)"><p class="work-card__eyebrow">Case · Saúde · 2019</p><p class="work-card__metric">3 meses</p><p class="work-card__desc">Liderei o design de um app de educação continuada, do primeiro workshop ao envio à loja.</p><ul class="work-card__tags"><li class="tag tag--teal">Saúde</li><li class="tag tag--lilac">Mobile</li></ul><p style="margin:0"><a class="btn btn--cta work-card__link" href="#">Ver o case</a></p></article>' +
       '<figure class="testimonial"><blockquote class="testimonial__quote" style="margin:0 0 var(--space-3)">Aprende rápido, é dedicado e mantém a conexão com a liderança.</blockquote><figcaption class="testimonial__author">Nome Sobrenome, Cargo · ex-gestor</figcaption></figure>' +
       '</main>';
   }

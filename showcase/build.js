@@ -68,7 +68,7 @@ const cards=ORDER.map((id,i)=>{const c=CFG[id];return `<li><article class="card"
 <h3 class="card__title">${esc(c.marca)}</h3>
 <p class="card__text">${esc(DESC[id])}</p>
 <ul class="cluster" aria-label="Destaques">${c.tags.map((x,j)=>`<li><span class="tag tag--${TAGC[(i+j)%TAGC.length]}">${esc(x)}</span></li>`).join('')}</ul>
-<div class="card__actions"><a class="btn btn--primary" href="${id}.html">Abrir o modelo<span class="sr-only">: ${esc(TITLES[id])} ${esc(c.marca)}</span></a></div>
+<div class="card__actions"><a class="btn btn--primary" data-card-main href="${id}.html">Abrir o modelo<span class="sr-only">: ${esc(TITLES[id])} ${esc(c.marca)}</span></a></div>
 </article></li>`}).join('\n');
 fs.writeFileSync(OUT+'/index.html',`<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17352a">

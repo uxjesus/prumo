@@ -919,3 +919,15 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .option-list__item:has(input:disabled){cursor:not-allowed;opacity:.6}
 @media (hover:hover){.option-list__item:hover{background:var(--color-surface-muted)}.option-list__item:has(input:checked):hover{background:var(--color-surface-accent-subtle)}}
 @media (forced-colors:active){.option-list__item:has(input:checked){outline:2px solid Highlight}}
+/* cta-banner--soft: faixa clara, para quando já há um bloco escuro por perto */
+.cta-banner--soft{background:var(--color-surface-muted);color:var(--color-text-default);border:2px solid var(--color-border-decorative)}
+.cta-banner--soft .btn--secondary{border-color:var(--color-border-control)}
+/* Card inteiro clicável (padrão do Prumo, v0.12.7): se o card leva a um destino, o link principal cobre o card todo.
+   Link principal = .card__link, o link do título, ou [data-card-main]. Outras ações do card ficam por cima (z-index 2). */
+:is(.card,.work-card,.idea-card,.pcard){position:relative}
+:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]){position:static;overflow:visible;isolation:auto}
+:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])::after{content:"";position:absolute;inset:0;z-index:1}
+:is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])) :is(a,button,input,select,textarea,summary,label):not(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])){position:relative;z-index:2}
+:is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])):focus-within{outline:3px solid var(--color-action-primary-default);outline-offset:3px}
+:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.idea-card__title a,.pcard__name a):focus-visible{outline:0;box-shadow:none}
+@media (hover:hover){:is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])):hover{box-shadow:var(--elevation-2)}}

@@ -71,6 +71,7 @@ Todo componente novo (ou alterado) só entra no catálogo quando passa nestes po
 - [ ] Funciona em app de página única (React, Preact, Vue): o comportamento não depende de `document.referrer` nem de rodar `DS.init` de novo quando o app desenha a peça depois
 - [ ] Combina com o CSS de outro projeto: nome de classe genérico tem versão sem conflito ou aviso no COMO-USAR
 - [ ] Documentado em `components.json`: para que serve, quando usar, **quando não usar**, acessibilidade, classes e tokens
+- [ ] Todo card que leva a um destino é clicável inteiro (um link principal, foco no card todo)
 - [ ] Nota no `CHANGELOG.md`
 
 ## De onde veio

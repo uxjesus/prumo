@@ -456,7 +456,7 @@ function cli() {
               document.querySelectorAll('article,li,div').forEach(c => {
                 const cls = String(c.className || ''); if (!/(^|\s)[\w-]*card(\s|$)/.test(cls) || c.closest('a')) return;
                 const links = [...new Set([...c.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))];
-                if (links.length !== 1 || c.querySelector('button,input,select,textarea,iframe')) return;
+                if (links.length !== 1 || c.querySelector('button,input,select,textarea,form,[role=status],[role=alert]')) return;
                 const r = c.getBoundingClientRect(); if (r.width < 120 || r.height < 80 || r.bottom < 0) return;
                 c.scrollIntoView({ block: 'center' }); const b = c.getBoundingClientRect();
                 const T = Math.max(b.top, 0) + 14, B = Math.min(b.bottom, innerHeight) - 14;
@@ -466,7 +466,7 @@ function cli() {
               });
               return [...new Set(out)].slice(0, 10);
             });
-            for (const sel of cardsMeio) add('card-so-no-botao', 'atencao', f, null, sel, 'O card ' + sel + ' leva a um conteúdo, mas só o link/botão é clicável. Deixe o card inteiro clicável (card--link do Prumo: link principal com ::after esticado).');
+            for (const sel of cardsMeio) add('card-so-no-botao', 'erro', f, null, sel, 'O card ' + sel + ' leva a um conteúdo, mas só o link/botão é clicável. Deixe o card inteiro clicável (card--link do Prumo: link principal com ::after esticado).');
             // "clica e nada acontece": peças que prometem reagir (menu, abas, alternar, avatar, data-ds-*) precisam mudar algo na página
             const alvos = await page.evaluate(() => {
               const sel = '[aria-expanded],[aria-pressed],[role=tab],summary,.avatar-toy,button[data-ds-password],[data-ds-copy],[data-ds-nav-toggle],.icon-btn[aria-controls]';
