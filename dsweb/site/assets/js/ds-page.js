@@ -159,7 +159,19 @@
     var js = (ex.behavior || /data-ds-|class="(avatar-toy|prototype-frame)/.test(ex.example)) ? '<script>' + A.componentsJs.replace(/<\/script/g, '<\\/script') + '<\/script>' : '';
     return themed('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(ex.title) + '</title><style>' + out.files['tokens.css'].replace(/url\("fonts\//g, 'url("' + FONT_BASE) + A.baseCss + 'body{padding:var(--space-5);--cookie-position:static}.toast-region{position:fixed}</style></head><body>' + ex.example + js + STAY + '</body></html>');
   }
+  /* Exemplos com animação sem fim (carregando, esqueleto, faixa de logos) só animam quando estão na tela.
+     Fora dela, pausam: a página não fica redesenhando o tempo todo e o resto (como o prumo) não engasga. */
+  var offIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.__on = e.isIntersecting; setOff(e.target); });
+  }, { rootMargin: '100px' }) : null;
+  function setOff(f) {
+    try { var d = f.contentDocument; if (!d || !d.documentElement) return;
+      if (!d.getElementById('ds-off-css')) { var st = d.createElement('style'); st.id = 'ds-off-css'; st.textContent = 'html.ds-off *,html.ds-off *::before,html.ds-off *::after{animation-play-state:paused!important}'; (d.head || d.documentElement).appendChild(st); }
+      d.documentElement.classList.toggle('ds-off', !f.__on);
+    } catch (e) {}
+  }
   function fit(f, id) {
+    if (offIO) { f.__on = false; offIO.observe(f); f.addEventListener('load', function () { setOff(f); }); }
     f.addEventListener('load', function () { try { var h = f.contentDocument.documentElement.scrollHeight; f.style.height = Math.max(MINH[id] || 0, h + 4) + 'px'; } catch (e) { f.style.height = (MINH[id] || 320) + 'px'; } });
   }
   var compFrames = [];
@@ -204,22 +216,21 @@
 
 /* Prumo que balança (hub). Brincadeira opcional: cada toque empurra o prumo no sentido em que ele já vai,
    então tocar seguido faz balançar mais e mais (com teto). Para sozinho em poucos segundos.
-   Só transform (sem reflow); o laço roda apenas enquanto há movimento.
+   Leve: o balanço é calculado uma vez por toque e entregue ao navegador como uma animação de transform
+   (Web Animations). Quem anima é o compositor; não há laço em JS nem mudança de estilo a cada quadro.
    "Reduzir movimento": não gira; o peso só acende por um instante. */
 (function () {
   var b = document.querySelector('[data-plumb]');
   if (!b) return;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var th = 0, om = 0, raf = 0, last = 0, streak = 0, lastTap = 0;
-  var K = 15.4, C = 1.0, MAX = 38;
-  function step(t) {
-    var dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
-    om += (-K * th - C * om) * dt; th += om * dt;
-    var amp = Math.sqrt(th * th + om * om / K);
-    if (amp > MAX) { var s = MAX / amp; th *= s; om *= s; }
-    b.style.transform = 'rotate(' + th.toFixed(2) + 'deg)';
-    if (Math.abs(th) < 0.3 && Math.abs(om) < 1) { th = om = 0; b.style.transform = ''; raf = 0; return; }
-    raf = requestAnimationFrame(step);
+  var K = 15.4, A = 0.5, WD = Math.sqrt(K - A * A), MAX = 38, STEP = 1 / 30;
+  var anim = null, t0 = 0, th0 = 0, om0 = 0, streak = 0, lastTap = 0;
+  /* posição (graus) e velocidade no instante t de um pêndulo amortecido que partiu de th0/om0 */
+  function at(t) {
+    var e = Math.exp(-A * t), c = Math.cos(WD * t), s = Math.sin(WD * t), B = (om0 + A * th0) / WD;
+    var th = e * (th0 * c + B * s);
+    var om = e * ((-th0 * WD + B * (-A)) * s + (B * WD - A * th0) * c);
+    return [th, om];
   }
   b.addEventListener('click', function () {
     if (reduce.matches) {
@@ -227,11 +238,19 @@
       setTimeout(function () { b.classList.remove('is-lit'); }, 700);
       return;
     }
-    var now = Date.now();
+    var now = performance.now();
     streak = now - lastTap < 1500 ? Math.min(streak + 1, 6) : 0; lastTap = now;
-    b.style.animation = 'none';
-    var dir = om !== 0 ? (om > 0 ? 1 : -1) : (th > 0 ? -1 : 1);
+    var cur = anim && anim.playState === 'running' ? at((now - t0) / 1000) : [0, 0];
+    var th = cur[0], om = cur[1];
+    var dir = Math.abs(om) > 1 ? (om > 0 ? 1 : -1) : (th > 0 ? -1 : 1);
     om += dir * (70 + streak * 20);
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    var amp = Math.sqrt(th * th + om * om / K);
+    if (amp > MAX) { th *= MAX / amp; om *= MAX / amp; amp = MAX; }
+    th0 = th; om0 = om; t0 = now;
+    var dur = Math.max(0.5, Math.log(amp / 0.3) / A), frames = [], n = Math.ceil(dur / STEP);
+    for (var i = 0; i <= n; i++) frames.push({ transform: 'rotate(' + at(i * STEP)[0].toFixed(2) + 'deg)' });
+    frames[n] = { transform: 'rotate(0deg)' };
+    if (anim) anim.cancel();
+    anim = b.animate(frames, { duration: dur * 1000, easing: 'linear' });
   });
 })();

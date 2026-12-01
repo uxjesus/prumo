@@ -14,6 +14,9 @@ h1,h2,.hero__title{font-family:var(--font-display, var(--font-base));font-weight
 p,li{max-width:70ch}
 a:not(.btn){color:var(--color-action-primary-default);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em}
 @media (hover:hover){a:not(.btn):hover{color:var(--color-text-link-hover)}}
+/* Sublinhado é para link dentro de texto corrido. Link que é um bloco (cartão, linha de navegação, aba)
+   já se mostra clicável pela forma; sublinhar ali riscaria o texto todo do bloco. */
+a:is(.card,.card--link,.work-card,.idea-card,.pcard,.back-link,.seq-nav__link,.list-item,.list-row),.tabbar a,.sidebar__list a,:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]):not(.btn){text-decoration:none}
 :focus-visible{outline:3px solid var(--color-action-primary-default);outline-offset:2px;box-shadow:0 0 0 2px var(--color-surface-default);border-radius:var(--radius-sm)}
 .container{width:min(100% - 2*var(--space-4),72rem);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -842,7 +845,7 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .back-link{display:inline-flex;justify-self:start;align-self:start;width:fit-content;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3) 0 var(--space-2);margin-inline-start:calc(-1 * var(--space-2));border-radius:var(--radius-button,var(--radius-pill));color:var(--color-text-default);font-weight:700;text-decoration:none}
 .back-link .icon{width:24px;height:24px;flex:none}
 .back-link:active{transform:scale(.97)}
-@media (hover:hover){.back-link:hover{background:var(--color-surface-muted);text-decoration:underline}}
+@media (hover:hover){.back-link:hover{background:var(--color-surface-muted)}}
 .back-link--overlay{position:absolute;z-index:2;top:var(--space-3);left:var(--space-3);margin:0;padding-inline:var(--space-3) var(--space-4);background:var(--color-surface-default);box-shadow:var(--elevation-2,var(--shadow-md))}
 @media (hover:hover){.back-link--overlay:hover{background:var(--color-surface-default)}}
 .back-host{position:relative}
@@ -856,7 +859,7 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .seq-nav__dir .icon{width:20px;height:20px}
 .seq-nav__title{font-weight:800}
 .seq-nav__link:active{transform:scale(.98)}
-@media (hover:hover){.seq-nav__link:hover{background:var(--color-surface-muted)}.seq-nav__link:hover .seq-nav__title{text-decoration:underline}}
+@media (hover:hover){.seq-nav__link:hover{background:var(--color-surface-muted)}}
 /* Busca grande + sugestões quando a busca está vazia */
 .search--lg input[type="search"],.ds-search--lg input[type="search"]{min-height:56px;font-size:1.125rem;padding-inline:var(--space-4)}
 .search--lg .btn,.ds-search--lg .btn{min-height:56px}
@@ -925,9 +928,16 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 /* Card inteiro clicável (padrão do Prumo, v0.12.7): se o card leva a um destino, o link principal cobre o card todo.
    Link principal = .card__link, o link do título, ou [data-card-main]. Outras ações do card ficam por cima (z-index 2). */
 :is(.card,.work-card,.idea-card,.pcard){position:relative}
-:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]){position:static;overflow:visible;isolation:auto}
+:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]),:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]):is(:active,:focus-visible){position:static!important;overflow:visible!important;isolation:auto!important;transform:none!important;filter:none!important;contain:none!important;will-change:auto!important}
+@media (hover:hover){:is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main]):hover{position:static!important;overflow:visible!important;isolation:auto!important;transform:none!important;filter:none!important;contain:none!important;will-change:auto!important}}
+/* (o link principal nunca pode ter transform: transform faria o ::after encolher para o tamanho do botão no clique, e o clique na borda do card se perderia) */
 :is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])::after{content:"";position:absolute;inset:0;z-index:1}
 :is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])) :is(a,button,input,select,textarea,summary,label):not(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])){position:relative;z-index:2}
 :is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])):focus-within{outline:3px solid var(--color-action-primary-default);outline-offset:3px}
 :is(.card,.work-card,.idea-card,.pcard) :is(.card__link,.card__title a,.work-card__title a,.idea-card__title a,.pcard__name a):focus-visible{outline:0;box-shadow:none}
 @media (hover:hover){:is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])):hover{box-shadow:var(--elevation-2)}}
+
+/* O card sobe 3-4px no hover e encolhia ao apertar: a área de clique ia junto e a borda deixava de funcionar.
+   Agora a camada de clique cobre o lugar original no hover e o card não muda de tamanho ao apertar. */
+@media (hover:hover){:is(.card,.work-card,.idea-card,.pcard):hover :is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])::after{inset:-2px -2px -8px -2px}}
+:is(.card,.work-card,.idea-card,.pcard):has(:is(.card__link,.card__title a,.work-card__title a,.work-card__link,.idea-card__title a,.pcard__name a,[data-card-main])):active,.card--link:active,.work-card--link:active{transform:none!important}
