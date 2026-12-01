@@ -120,6 +120,7 @@ function desfazer() {
 
 function rodarFiscal() {
   const f = cfg.fiscal; if (!f) return null;
+  if (!fs.existsSync(path.join(pasta, 'fiscal.cjs'))) { say('\n(Esta versão do Prumo ainda não tem o fiscal; pulei.)'); return null; }
   if (f.antes) {
     say('\nPreparando para o fiscal: ' + f.antes);
     const r = spawnSync(f.antes, { cwd: root, shell: true, stdio: 'inherit' });
@@ -201,6 +202,6 @@ const sair = (c) => { fs.rmSync(dir, { recursive: true, force: true }); process.
     sair(12);
   }
   if (fis) say('\nFiscal APROVADO.');
-  else say('\nAgora: rode os testes do projeto e o fiscal (node ' + path.relative(root, path.join(pasta, 'fiscal.cjs')) + ' <pasta do site>).');
+  else if (!cfg.fiscal) say('\nAgora: rode os testes do projeto e o fiscal (node ' + path.relative(root, path.join(pasta, 'fiscal.cjs')) + ' <pasta do site>).');
   sair(0);
 }

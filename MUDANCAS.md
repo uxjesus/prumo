@@ -3,6 +3,12 @@
 Cada versão nova entra aqui, da mais nova para a mais antiga.
 Item que começa com **QUEBRA** muda algo que um projeto já usa: o atualizador não instala sozinho e pede o OK de uma pessoa.
 
+## 0.12.4 (2026-12-01)
+- Menu inferior e lateral com a pílula de seleção no estilo do Material 3.
+- avatar-toy ganhou comportamento (rostos, balão e balanço; respeita movimento reduzido).
+- Fiscal: regras novas `clique-sem-reacao`, `variavel-inexistente` e `fonte-padrao`.
+- Prévias do catálogo carregam o components.js e avisam quando o botão é só de exemplo.
+
 ## 0.12.0 (2026-12-01)
 - 8 peças novas: case-hero, case-narrative, video-embed, case-summary, next-case, prototype-frame, profile-bio e avatar-toy (106 no catálogo).
 - Fiscal ignora `:has` e `:not` ao achar o alvo de uma regra.
