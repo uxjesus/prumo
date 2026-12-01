@@ -3,7 +3,7 @@
   'use strict';
   // Prévias são vitrines: links e envios de formulário dentro delas não navegam
   // (senão a página inteira abre dentro da caixinha). Âncoras (#) continuam funcionando.
-  var STAY = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;e.preventDefault();var h=a.getAttribute("href")||"";if(h.length>1&&h.charAt(0)==="#"){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView();}},true);document.addEventListener("submit",function(e){e.preventDefault();},true);<\/script>';
+  var STAY = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;e.preventDefault();var h=a.getAttribute("href")||"";if(h.length>1&&h.charAt(0)==="#"){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView();}},true);document.addEventListener("submit",function(e){e.preventDefault();},true);(function(){var n=document.createElement("p");n.setAttribute("role","status");n.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;margin:0;padding:8px 12px;border-radius:8px;background:#17352a;color:#fff;font:500 13px/1.4 system-ui,sans-serif;z-index:99;text-align:center";n.hidden=true;document.body.appendChild(n);var t;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,[role=button]");if(!b||b.disabled)return;var m=0,o=new MutationObserver(function(r){m+=r.length;});o.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});setTimeout(function(){o.disconnect();if(m)return;n.textContent="Exemplo: no seu site, este botão faz a ação dele.";n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true;},2200);},180);});})();<\/script>';
   var A = window.DS_ASSETS, E = window.DSEngine;
   var root = document.getElementById('ds-editor');
   if (!A || !E || !root) return;
@@ -156,7 +156,7 @@
   $('ds-cq').addEventListener('input', function (e) { cq = e.target.value.trim().toLowerCase(); renderComps(); });
   function frameDoc(ex) {
     var out = lastDerived || E.exportFiles(state, A);
-    var js = ex.behavior ? '<script>' + A.componentsJs.replace(/<\/script/g, '<\\/script') + '<\/script>' : '';
+    var js = (ex.behavior || /data-ds-|class="(avatar-toy|prototype-frame)/.test(ex.example)) ? '<script>' + A.componentsJs.replace(/<\/script/g, '<\\/script') + '<\/script>' : '';
     return themed('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(ex.title) + '</title><style>' + out.files['tokens.css'].replace(/url\("fonts\//g, 'url("' + FONT_BASE) + A.baseCss + 'body{padding:var(--space-5);--cookie-position:static}.toast-region{position:fixed}</style></head><body>' + ex.example + js + STAY + '</body></html>');
   }
   function fit(f, id) {

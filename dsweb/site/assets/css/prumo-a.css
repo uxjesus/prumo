@@ -42,7 +42,7 @@ main#conteudo .back-link-wrap{background:var(--pa-bg)}
 .pa-pill--sol{background:var(--pa-sun);border-color:var(--pa-sun)}
 .pa-pill--menta{background:var(--pa-mint);border-color:var(--pa-mint)}
 .pa-pill--argila{background:var(--pa-clay);border-color:var(--pa-clay)}
-.pa-pill__n{display:grid;place-items:center;width:1.5rem;height:1.5rem;margin-left:-.625rem;border-radius:var(--pa-pill);background:var(--pa-ink);color:var(--pa-sun);font-size:.8125rem;font-weight:800}
+.pa-pill__n{display:grid;place-items:center;min-width:1.75rem;height:1.75rem;padding:0 .375rem;margin-left:-.5rem;border-radius:var(--pa-pill);background:var(--pa-ink);color:var(--pa-sun);font-size:.8125rem;font-weight:800}
 
 /* figura da capa: a tela real do assistente, desenhada em HTML */
 .pa-fig{position:relative;margin:0;padding:var(--fib-4);border-radius:var(--pa-r3);background:var(--pa-ink);color:#fff}

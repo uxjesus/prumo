@@ -109,3 +109,8 @@
 .avatar-toy:active{transform:translateY(1px) scale(.97);transition-duration:var(--duration-press)}
 @media (hover:hover){.avatar-toy:hover .avatar-toy__img{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.avatar-toy,.avatar-toy__img{transition:none}.avatar-toy:active{transform:none}@media (hover:hover){.avatar-toy:hover .avatar-toy__img{transform:none}}}
+
+.avatar-toy__say{position:absolute;z-index:2;left:calc(100% + var(--space-2));top:50%;transform:translateY(-50%);padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);background:var(--color-text-default);color:var(--color-surface-default);font:600 .875rem/1.3 var(--font-base);white-space:nowrap;pointer-events:none}
+.avatar-toy.is-reacting .avatar-toy__img{animation:avatar-toy-bounce var(--duration-release) var(--ease-out)}
+@keyframes avatar-toy-bounce{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-6deg)}70%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.avatar-toy.is-reacting .avatar-toy__img{animation:none}}

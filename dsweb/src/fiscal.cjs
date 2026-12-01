@@ -102,6 +102,7 @@ function fiscalNucleo(E) {
     'sem-movimento-reduzido': ['Movimento sem opção de reduzir', 'Adicione @media (prefers-reduced-motion: reduce) desligando animações e transições.'],
     'contraste-e-a11y': ['Acessibilidade (axe, WCAG AAA)', 'Corrija o item apontado. Contraste: texto 7:1, texto grande 4,5:1.'],
     'alvo-pequeno': ['Área de toque menor que 44px', 'Use as peças do Prumo (têm 44px) ou aumente a área clicável.'],
+    'clique-sem-reacao': ['Clica e nada acontece', 'Carregue o components.js do Prumo (ou o script do site) e confira se a peça tem o atributo certo. Menu, abas, alternar, copiar e avatar precisam responder ao clique e ao teclado.'],
     'variavel-inexistente': ['Variável de estilo que não existe', 'Defina a variável (ou carregue o tokens.css antes) ou troque pelo token certo do Prumo. Teste o site inteiro como vai pro ar, com todas as pastas juntas.'],
     'fonte-padrao': ['Texto na fonte padrão do navegador', 'Carregue a fonte (tokens.css e a pasta fonts) e use var(--font-base) ou var(--font-display).'],
     'rolagem-lateral': ['Rolagem lateral', 'Nada pode passar da largura da tela. Confira imagens, tabelas e textos longos (min-width: 0, overflow-wrap).'],
@@ -444,6 +445,24 @@ function cli() {
               await marcados[k].focus();
               const depois = await marcados[k].evaluate(e => document.activeElement !== e ? null : window.__fiscalSig(e));
               if (depois !== null && depois === semFoco[k].antes) add('foco-invisivel', 'erro', f, null, semFoco[k].sel, 'Nada muda ao chegar com Tab.');
+            }
+          }
+          if (largura === LARGURAS[LARGURAS.length - 1]) {
+            // "clica e nada acontece": peças que prometem reagir (menu, abas, alternar, avatar, data-ds-*) precisam mudar algo na página
+            const alvos = await page.evaluate(() => {
+              const sel = '[aria-expanded],[aria-pressed],[role=tab],summary,.avatar-toy,button[data-ds-password],[data-ds-copy],[data-ds-nav-toggle],.icon-btn[aria-controls]';
+              let i = 0; return [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.disabled && !e.closest('[aria-hidden="true"],[inert]'); }).slice(0, 40).map(e => { e.setAttribute('data-fiscal-clique', i); return { i: i++, sel: e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).trim().split(/\s+/)[0] : '') + ' "' + (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '"' }; });
+            });
+            for (const a of alvos) {
+              const el = await page.$('[data-fiscal-clique="' + a.i + '"]'); if (!el) continue;
+              await page.evaluate(() => { window.__fm = 0; window.__fo && window.__fo.disconnect(); window.__fo = new MutationObserver(r => { window.__fm += r.filter(x => !(x.type === 'attributes' && /^data-fiscal/.test(x.attributeName))).length; }); window.__fo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }); });
+              const url = page.url();
+              try { await el.click({ timeout: 1500 }); } catch (e) { continue; }
+              await page.waitForTimeout(250);
+              if (page.url() !== url) break;
+              const m = await page.evaluate(() => window.__fm).catch(() => 1);
+              if (!m) add('clique-sem-reacao', 'erro', f, null, a.sel, 'Clicar em ' + a.sel + ' não muda nada na página. Falta o comportamento (components.js do Prumo ou o script do site).');
+              await page.keyboard.press('Escape').catch(() => {});
             }
           }
           await page.close();
