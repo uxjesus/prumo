@@ -50,7 +50,17 @@ function git(a, opts = {}) { return execFileSync('git', a, { encoding: 'utf8', s
 // A versão mais nova é sempre a do ramo main (prumo.json). Versões antigas ficam em versoes.json (versão -> commit).
 function clonarMain() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prumo-'));
-  try { git(['clone', '--quiet', '--depth', '1', repo, tmp]); }
+  // O repositório também guarda a fonte do Prumo (fotos, site). O projeto só precisa do motor:
+  // baixa só motor/, ferramentas/ e os arquivos da raiz. Git antigo sem esse recurso cai no clone normal.
+  try {
+    try {
+      git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', repo, tmp]);
+      git(['-C', tmp, 'sparse-checkout', 'set', 'motor', 'ferramentas']);
+    } catch (e1) {
+      fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+      git(['clone', '--quiet', '--depth', '1', repo, tmp]);
+    }
+  }
   catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); fail('não consegui ler ' + repo + ' (sem rede ou sem acesso ao GitHub). Nada foi alterado.\n' + (e.stderr || e.message)); }
   return tmp;
 }

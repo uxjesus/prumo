@@ -3,6 +3,23 @@
 Cada versão nova entra aqui, da mais nova para a mais antiga.
 Item que começa com **QUEBRA** muda algo que um projeto já usa: o atualizador não instala sozinho e pede o OK de uma pessoa.
 
+## 0.12.8 (2026-12-01)
+- Card inteiro clicável de verdade: o link principal não se move, e a área de clique fica estável no hover e ao apertar.
+- Sublinhado só em link dentro de texto corrido.
+- Prumo animado mais leve (Web Animations), e exemplos animados pausam quando saem da tela.
+
+## 0.12.7 (2026-12-01)
+- Card inteiro clicável passa a ser o padrão (CSS, manual e Definição de Pronto). O fiscal agora dá erro quando o card leva a um destino mas só o botão é clicável.
+- Variante nova `cta-banner--soft`.
+
+## 0.12.6 (2026-12-01)
+- Peças novas vindas do portfólio: page-header, doc-section e contact-section.
+- scope-compare: rótulo AAA no bloco "minha parte".
+
+## 0.12.5 (2026-12-01)
+- 12 peças novas vindas dos cases (gráficos, telas e números).
+- card__title em negrito também quando não é um título h3.
+
 ## 0.12.4 (2026-12-01)
 - Menu inferior e lateral com a pílula de seleção no estilo do Material 3.
 - avatar-toy ganhou comportamento (rostos, balão e balanço; respeita movimento reduzido).

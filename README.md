@@ -7,13 +7,24 @@ Design system aberto de **Érick Jesus**, feito para trabalhar com IA: acessibil
 
 ## O que tem aqui
 
+Este repositório é a **fonte única** do Prumo: tudo nasce e volta para cá.
+
 | Pasta / arquivo | Para quê |
 |---|---|
-| `motor/` | O motor do Prumo. Gera o pacote com a marca de cada projeto (cores, fonte, cantos), sempre AAA. |
-| `ferramentas/atualizar-prumo.mjs` | O atualizador que cada projeto usa para receber versões novas sozinho. |
-| `ferramentas/prumo.config.exemplo.json` | Modelo da configuração de um projeto. |
+| `AGENTS.md` | **Leia primeiro se for mudar o Prumo.** Como começar, montar, testar e devolver o trabalho (vale para qualquer IA). |
+| `dsweb/` | Fonte: motor, CSS, catálogo de peças, regras para IA, fiscal, site do Prumo e testes. |
+| `showcase/` | Galeria de modelos (sites de exemplo). |
+| `motor/` | O motor que os projetos baixam. Gerado no lançamento de cada versão. |
+| `mudancas/` | Notas de mudança dos PRs; viram a versão nova e o `MUDANCAS.md`. |
+| `ferramentas/` | Atualizador dos projetos, lançamento de versão, trava do fiscal e regras do PR. |
 | `MUDANCAS.md` | O que mudou em cada versão. Item com **QUEBRA** pede OK de uma pessoa antes de instalar. |
 | `PARA-PROJETOS.md` | Como ligar um projeto ao Prumo (e o texto para colar no CLAUDE.md dele). |
+
+## Como o Prumo muda
+
+1. Cada tarefa (de uma pessoa ou de uma IA) trabalha no seu ramo e devolve um PR com uma nota em `mudancas/`.
+2. O robô do GitHub monta o Prumo, roda os testes (TUDO OK), confere que o fiscal não piorou e checa as regras do PR (fontes pesquisadas, Definição de Pronto, mudança que quebra só com OK do Érick).
+3. Passou e entrou no `main`: o robô lança a versão sozinho (motor, `prumo.json`, `versoes.json`, `MUDANCAS.md`).
 
 ## Como as versões chegam nos projetos
 

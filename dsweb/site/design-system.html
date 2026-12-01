@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script data-mo="head">(function(d){var h=d.documentElement;h.classList.add("mo-js");try{if(sessionStorage.getItem("mo-lang")){sessionStorage.removeItem("mo-lang");h.classList.add("mo-lang-in");}}catch(e){}setTimeout(function(){if(!h.classList.contains("mo-ready")){h.classList.remove("mo-js");}},2500);})(document);</script>
+  <!-- Garante o topo da página em QUALQUER navegação (pedido do Érick: nenhuma
+       página pode carregar deslocada). Fica aqui, inline e bem no início do
+       <head>, de propósito: se isso rodasse só no main.js (com defer), o
+       navegador já teria tido a chance de restaurar uma posição de rolagem
+       antiga (ex. voltar/avançar) antes do script rodar, causando um "pulo"
+       visível. Rodando síncrono e cedo, cancela essa restauração automática
+       antes dela acontecer. Não mexe em links com âncora de verdade (ex. nav
+       para #contato) — só garante o topo quando não há uma âncora na URL. -->
+  <script>
+    if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
+    if (!window.location.hash) { window.scrollTo(0, 0); }
+  </script>
+  <title>Prumo: design system aberto e AI Ready (WCAG AAA) · Érick Jesus</title>
+  <link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#102a21" />
+  <link rel="canonical" href="https://erickjesus.com/design-system" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Érick Jesus" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Prumo: design system aberto e AI Ready (WCAG AAA) · Érick Jesus" />
+  <meta property="og:description" content="Prumo é um design system gratuito e aberto, feito por um designer para a IA seguir: tokens, 106 componentes, regras para Claude, ChatGPT e Cursor, servidor MCP e acessibilidade WCAG 2.2 AAA no centro." />
+  <meta property="og:url" content="https://erickjesus.com/prumo/" />
+  <meta property="og:image" content="https://erickjesus.com/assets/img/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="description" content="Prumo é um design system gratuito e aberto, feito por um designer para a IA seguir: tokens, 106 componentes, regras para Claude, ChatGPT e Cursor, servidor MCP e acessibilidade WCAG 2.2 AAA no centro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/prumo-a.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" />
+  <link rel="canonical" href="https://erickjesus.com/prumo/" />
+  <link rel="alternate" type="text/plain" href="https://erickjesus.com/prumo/llms.txt" title="Prumo para IAs (llms.txt)" />
+  <meta name="keywords" content="Prumo, design system, AI Ready, WCAG AAA, acessibilidade, design tokens, DTCG, componentes, MCP, Claude, ChatGPT, Cursor, Érick Jesus" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://erickjesus.com/prumo/#prumo","name":"Prumo","alternateName":"Prumo Design System","description":"Design system gratuito e aberto, feito por designer para a IA seguir. Tokens no formato DTCG, 106 componentes em HTML com schema, regras para IA (AGENTS.md, CLAUDE.md, .cursorrules), servidor MCP e acessibilidade WCAG 2.2 AAA.","url":"https://erickjesus.com/prumo/","author":{"@type":"Person","name":"Érick Jesus","url":"https://erickjesus.com/","jobTitle":"Designer de UX e Produto"},"creator":{"@id":"https://erickjesus.com/#erick"},"license":"https://opensource.org/licenses/MIT","inLanguage":"pt-BR","isAccessibleForFree":true,"programmingLanguage":["HTML","CSS","JavaScript"],"keywords":"design system, AI Ready, WCAG AAA, design tokens, MCP, acessibilidade","version":"0.5.2","accessibilityFeature":["highContrastDisplay","structuralNavigation","readingOrder","alternativeText"],"accessibilityHazard":"none"},{"@type":"WebPage","@id":"https://erickjesus.com/prumo/","name":"Prumo: design system aberto e AI Ready (WCAG AAA) · Érick Jesus","about":{"@id":"https://erickjesus.com/prumo/#prumo"},"inLanguage":"pt-BR"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav-wrap case-nav">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav-name" href="index.html" aria-label="Érick Jesus, página inicial"><img class="nav-face" src="assets/img/logo-rosto.webp" alt="" width="44" height="44" decoding="async" /><span class="nav-wordmark" aria-hidden="true"><span class="nav-wm-a">Érick</span> <span class="nav-wm-b">Jesus</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-txt nav-toggle-txt--closed">Menu</span><span class="nav-toggle-txt nav-toggle-txt--open">Fechar</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#trabalhos">Trabalhos</a>
+        <a href="/ideias/" data-ideias-nav>Ideias</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="index.html?origem=ds-hub#contato">Contato</a>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <a href="design-system.html" class="lang-option is-active" aria-current="true" lang="pt" hreflang="pt">PT</a>
+          <a href="en/" class="lang-option" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="back-link-wrap">
+      <a class="back-link" href="index.html" aria-label="Voltar para a Home">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      </a>
+    </div>
+
+    <section class="case-detail pa-hero" aria-labelledby="ds-titulo">
+      <button type="button" class="pa-plumb pa-plumb--toy" data-plumb aria-label="Balançar o prumo" title="Toque para balançar"><svg viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 0l7 9-7 15-7-15z" stroke="#17352a" stroke-width="1.5"/></svg></button>
+      <div class="pa-hero__in">
+        <div class="pa-hero__text">
+          <p class="pa-eyebrow">Design system aberto · por Érick Jesus</p>
+          <h1 class="pa-logo" id="ds-titulo"><svg class="pa-mark" viewBox="0 0 16 32" aria-hidden="true" focusable="false"><path d="M8 0v14" stroke="currentColor" stroke-width="2"/><path class="pa-bob" d="M8 13l7 8-7 11-7-11z" stroke="currentColor" stroke-width="1.5"/></svg><span>Prumo</span></h1>
+          <p class="pa-claim">O sistema que já decide por você.</p>
+          <p class="pa-lead">Feito por um designer, pensado para a IA seguir, com boas práticas de design e acessibilidade AAA no centro. Escolha a marca e o modelo, baixe um .zip e a sua IA monta telas sem inventar peça nem quebrar contraste.</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary pa-shine" href="criar-site.html">Criar meu site em 3 passos</a>
+            <a class="pa-link" href="modelos.html">Ver os 5 sites de exemplo</a>
+          </div>
+          <ul class="pa-pills" aria-label="Resumo">
+            <li><span class="pa-pill pa-pill--verde">Aberto e grátis</span></li>
+            <li><span class="pa-pill pa-pill--sol">WCAG 2.2 AAA</span></li>
+            <li><span class="pa-pill">Pronto para IA</span></li>
+            <li><span class="pa-pill pa-pill--menta"><span class="pa-pill__n">106</span>componentes</span></li>
+          </ul>
+        </div>
+        <figure class="pa-fig">
+          <span class="pa-seal" aria-hidden="true">Grátis<br>e aberto</span>
+          <div class="pa-fig__screen" role="img" aria-label="Tela do assistente do Prumo: passo 1 de 3, nome Padaria Sol, cor principal terracota e a prévia ao vivo com contraste 7,7 para 1.">
+            <div class="pa-fig__top"><span>Passo 1 de 3 · Sua marca</span><span class="pa-fig__bars"><i></i><i></i><i></i></span></div>
+            <div><span class="pa-fig__lbl">Nome do negócio</span><span class="pa-fig__input">Padaria Sol</span></div>
+            <div><span class="pa-fig__lbl">Cor principal</span><span class="pa-fig__sw"><i style="background:#8a3b12"></i><i style="background:#17352a"></i><i style="background:#1d3a6e"></i><i style="background:#5a2a6b"></i></span></div>
+            <div class="pa-fig__prev"><b>Padaria Sol</b><span>Pão quentinho às 6h</span><small>Prévia ao vivo · contraste 7,7:1</small></div>
+          </div>
+          <figcaption>A tela de verdade do assistente, não uma foto de banco de imagem.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pa-provado">
+      <h2 class="ds-h2" id="pa-provado">Provado, não prometido.</h2>
+      <p class="ds-sub">Números que você pode conferir: o fiscal, o auditor e o relatório de contraste vêm no pacote.</p>
+      <ul class="pa-proof">
+        <li><span class="pa-proof__n">7:1</span><span class="pa-proof__d">de contraste mínimo em todo texto, o nível AAA</span></li>
+        <li><span class="pa-proof__n">106</span><span class="pa-proof__d">componentes prontos, do botão à página inteira</span></li>
+        <li><span class="pa-proof__n">0</span><span class="pa-proof__d">erros do verificador axe em 19 páginas, no celular e no computador</span></li>
+        <li><span class="pa-proof__n">1</span><span class="pa-proof__d">comando para o fiscal aprovar ou reprovar o site inteiro</span></li>
+      </ul>
+      <p class="pa-proof-note">Verificador automático acha só parte dos problemas. Por isso o Prumo também é testado só com teclado e com leitor de tela.</p>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-oque">
+      <h2 class="ds-h2" id="pr-oque">O que é o Prumo</h2>
+      <p class="ds-sub">Na obra, o prumo é o peso na ponta de um fio que mostra se a parede está reta. Aqui ele faz o mesmo com as telas que a IA gera: dá a régua para tudo sair alinhado, legível e acessível.</p>
+      <ul class="ds-grid ds-grid--3 pr-pillars">
+        <li><div class="ds-card"><h3>Decisões de design já tomadas</h3><p>Hierarquia, linguagem simples, uma ação principal por tela e formulários que não travam a pessoa já vêm decididos. Você escolhe marca e modelo; o resto segue regra, não palpite.</p></div></li>
+        <li><div class="ds-card"><h3>Pensado para a IA</h3><p>Cada peça tem “quando usar” e “quando não usar”, HTML pronto e um schema. As regras dizem à IA para avisar quando falta uma peça, em vez de inventar. Funciona no Claude, ChatGPT, Gemini e Cursor, e também por MCP.</p></div></li>
+        <li><div class="ds-card"><h3>Acessibilidade no centro</h3><p>O alvo é WCAG 2.2 AAA, o nível mais alto. O editor só aceita cores que passam em contraste 7:1, e foco, teclado e áreas de toque de 44px já vêm prontos.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-tela">
+      <h2 class="ds-h2" id="pr-tela">O Prumo em uma tela</h2>
+      <p class="ds-sub">A ficha para entender tudo em um minuto, ou para mostrar a quem decide.</p>
+      <article class="pr-sheet" aria-labelledby="pr-tela">
+        <header class="pr-sheet__head"><span class="pr-sheet__logo"><svg class="pr-mark" viewBox="0 0 40 56" aria-hidden="true" focusable="false"><g class="pr-bob"><line x1="20" y1="0" x2="20" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="3.2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 26.5c0-2 1.6-3.3 3.6-3.3h14.8c2 0 3.6 1.3 3.6 3.3 0 1-.2 1.9-.6 2.8L20 54 9.6 29.3c-.4-.9-.6-1.8-.6-2.8z" fill="var(--pr-bob,#c9a227)"/></g></svg><span class="pr-word">Prumo</span></span><span class="pr-sheet__ver">versão 0.5 · pt-BR</span></header>
+        <dl class="pr-sheet__grid">
+          <div><dt>O que é</dt><dd>Design system aberto que a IA consegue seguir: tokens, componentes, regras e exemplos de sites.</dd></div>
+          <div><dt>Para quem</dt><dd>Quem faz site com IA sem programar, designers que querem consistência e times que usam Claude, ChatGPT ou Cursor.</dd></div>
+          <div><dt>O que vem no .zip</dt><dd>Tokens DTCG, CSS base, 106 componentes com schema, 5 sites de exemplo, regras para IA, guia de acessibilidade e licença.</dd></div>
+          <div><dt>Como usar</dt><dd>1. Escolha marca e modelo. 2. Baixe o .zip. 3. Entregue à sua IA com o pedido pronto.</dd></div>
+          <div><dt>Garantias</dt><dd>Contraste AAA, foco visível, teclado, toque de 44px, sem dark patterns.</dd></div>
+          <div><dt>Base</dt><dd>Material 3, shadcn/ui, Atomic Design, WCAG 2.2 e heurísticas de Nielsen.</dd></div>
+        </dl>
+        <footer class="pr-sheet__foot">Grátis · código MIT · documentação CC BY 4.0 · por Érick Jesus</footer>
+      </article>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-atomic">
+      <h2 class="ds-h2" id="pr-atomic">Como as peças se organizam: Atomic Design</h2>
+      <p class="ds-sub">O Prumo segue o Atomic Design de Brad Frost: peças pequenas se juntam para formar peças maiores. Assim a IA monta uma tela juntando o que já existe, em vez de inventar.</p>
+      <ol class="pr-atomic">
+        <li><span class="pr-atomic__n">Tokens</span><span class="pr-atomic__d">As decisões de base: cor, fonte, espaço e raio. É o que você escolhe no editor.</span><span class="pr-atomic__ex">Ex.: cor da marca, raio dos cantos</span></li>
+        <li><span class="pr-atomic__n">Átomos <small>10</small></span><span class="pr-atomic__d">A menor peça, que não dá para dividir.</span><span class="pr-atomic__ex">Ex.: botão, rótulo, selo, avatar</span></li>
+        <li><span class="pr-atomic__n">Moléculas <small>33</small></span><span class="pr-atomic__d">Poucos átomos juntos com uma função.</span><span class="pr-atomic__ex">Ex.: campo com rótulo, abas, paginação</span></li>
+        <li><span class="pr-atomic__n">Organismos <small>42</small></span><span class="pr-atomic__d">Uma seção inteira da tela.</span><span class="pr-atomic__ex">Ex.: cabeçalho, login, carrinho, rodapé</span></li>
+        <li><span class="pr-atomic__n">Templates <small>7</small></span><span class="pr-atomic__d">O esqueleto de uma página, sem o conteúdo final.</span><span class="pr-atomic__ex">Ex.: landing, checkout, painel</span></li>
+        <li><span class="pr-atomic__n">Páginas <small>14</small></span><span class="pr-atomic__d">Os templates com conteúdo de verdade.</span><span class="pr-atomic__ex">Ex.: os <a href="modelos.html">5 sites de exemplo</a></span></li>
+      </ol>
+      <p>No pacote, a <code>galeria.html</code> mostra o nível de cada peça, e o <code>components.json</code> traz o campo <code>level</code> para a IA saber o que combina com o quê.</p>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-vivo">
+      <h2 class="ds-h2" id="pr-vivo">Alguns componentes, ao vivo</h2>
+      <p class="ds-sub">Não é imagem: são as peças de verdade, com teclado e leitor de tela funcionando. Use, clique e navegue com Tab.</p>
+      <ul class="pr-live" id="ds-live" data-ids="button,form-field,radio-group,alert,tabs,steps"></ul>
+      <p><a class="btn btn--secondary" href="#componentes">Ver os 106 componentes</a></p>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-base">
+      <h2 class="ds-h2" id="pr-base">No que ele se baseia</h2>
+      <p class="ds-sub">Nada aqui foi inventado do zero. O Prumo junta o que já funciona no mercado e corta o excesso.</p>
+      <ul class="pr-refs">
+        <li><strong>Material Design 3 (Google)</strong><span>Estrutura de componentes, estados e tokens por intenção. O Prumo é uma versão enxuta: duas cores e uma fonte em vez de paletas inteiras.</span></li>
+        <li><strong>shadcn/ui</strong><span>A ideia de copiar o código do componente e ser dono dele, sem depender de biblioteca.</span></li>
+        <li><strong>Atomic Design (Brad Frost)</strong><span>A organização em átomos, moléculas, organismos e templates.</span></li>
+        <li><strong>WCAG 2.2 nível AAA (W3C)</strong><span>A régua de acessibilidade, com contraste de 7:1 para texto.</span></li>
+        <li><strong>Design Tokens, formato DTCG (W3C)</strong><span>O formato padrão de tokens, lido por Figma, Style Dictionary e outras ferramentas.</span></li>
+        <li><strong>Heurísticas de Nielsen e Laws of UX</strong><span>As regras de uso por trás de cada “quando usar”.</span></li>
+        <li><strong>Linguagem simples (GOV.UK)</strong><span>Textos curtos, diretos e sem jargão.</span></li>
+        <li><strong>Carbon (IBM) e Polaris (Shopify)</strong><span>A régua de qualidade da documentação: cada peça explica quando usar e quando não usar.</span></li>
+      </ul>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="pr-porque">
+      <h2 class="ds-h2" id="pr-porque">Por que o Prumo e não Material, Carbon ou shadcn/ui?</h2>
+      <p class="ds-sub">Eles são ótimos e muito maiores. O Prumo não compete em tamanho: ele resolve um caso específico, que é a IA montar telas certas para quem não programa.</p>
+      <div class="pr-table-wrap" role="region" aria-label="Tabela de comparação, role para os lados" tabindex="0">
+        <table class="pr-table">
+          <caption class="sr-only">Comparação entre Prumo, Material 3, Carbon e shadcn/ui</caption>
+          <thead><tr><th scope="col">Critério</th><th scope="col">Prumo</th><th scope="col">Material 3</th><th scope="col">Carbon</th><th scope="col">shadcn/ui</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Regras prontas para a IA</th><td>Vêm no pacote (AGENTS.md, CLAUDE.md, schemas, MCP)</td><td>Você escreve</td><td>Você escreve</td><td>Registro e ferramentas para IA, focados em código</td></tr>
+            <tr><th scope="row">Acessibilidade padrão</th><td>Alvo AAA, contraste 7:1 forçado</td><td>Alvo AA</td><td>Alvo AA</td><td>Herda do Radix, alvo AA</td></tr>
+            <tr><th scope="row">Escolhas de cor</th><td>2 cores, o resto é calculado</td><td>Paletas completas (primária, secundária, terciária...)</td><td>Temas completos</td><td>Variáveis livres</td></tr>
+            <tr><th scope="row">Precisa programar?</th><td>Não: editor no navegador e site pronto</td><td>Sim, por plataforma</td><td>Sim (React ou Web Components)</td><td>Sim (React e Tailwind)</td></tr>
+            <tr><th scope="row">Padrões do Brasil</th><td>Pix, boleto, CPF e CEP na interface</td><td>Genérico</td><td>Genérico</td><td>Genérico</td></tr>
+            <tr><th scope="row">Maturidade e comunidade</th><td>Projeto novo, de uma pessoa</td><td>Enorme</td><td>Enorme</td><td>Enorme</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pr-when">
+        <div class="ds-card"><h3>Use o Prumo quando</h3><ul><li>Você quer um site ou protótipo feito com IA, sem programar.</li><li>Acessibilidade alta é obrigatória desde o início.</li><li>Você quer poucas escolhas e um resultado consistente.</li></ul></div>
+        <div class="ds-card"><h3>Prefira outro quando</h3><ul><li>Seu time já trabalha em React com um produto grande: shadcn/ui ou Carbon.</li><li>É um app Android nativo: Material 3.</li><li>Você precisa de suporte corporativo ou de um time dedicado mantendo o sistema.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="ds-jeito">
+      <h2 class="ds-h2" id="ds-jeito">Como funciona</h2>
+      <ol class="ds-steps">
+        <li><div><strong>Escolha</strong><span>Nome, logo, cores, fonte e o tipo de site. Você vê o resultado na hora, no celular e no computador.</span></div></li>
+        <li><div><strong>Baixe</strong><span>Um único .zip com a pasta do site pronta para publicar e a pasta do design system com as regras para a IA. Serve para quem quer um site pronto e para quem só quer o design system.</span></div></li>
+        <li><div><strong>Entregue à sua IA</strong><span>Copie o pedido que o assistente prepara, abra a sua IA, anexe o .zip e cole. Ela troca os textos de exemplo pelos do seu negócio. Para colocar no ar sem programar, o guia vem dentro.</span></div></li>
+      </ol>
+      <p class="ds-note">Já tem um site? <a href="auditor.html">Confira no auditor, com o fiscal do Prumo</a>. Quer entender o porquê de cada escolha? <a href="conceitos-ux.html">Leia os conceitos de UX</a>.</p>
+    </section>
+
+    <section class="case-detail ds-section" aria-labelledby="ds-como-usar">
+      <h2 class="ds-h2" id="ds-como-usar">Para quem desenvolve: como usar com a sua IA</h2>
+      <ol class="ds-steps">
+        <li><div><strong>Ajuste no editor</strong><span>Escolha a cor da marca, o destaque, o raio e a fonte. O sistema calcula o resto e só aceita o que passa em contraste AAA.</span></div></li>
+        <li><div><strong>Baixe o pacote</strong><span>Um .zip com tokens, CSS base, 106 componentes em HTML, 5 sites de exemplo (14 páginas), as fontes escolhidas, comportamento (teclado e foco), galeria, regras para IA, lista de acessibilidade, relatório de contraste e licença.</span></div></li>
+        <li><div><strong>Entregue à IA</strong><span>No Claude, crie um Projeto e cole o CLAUDE.md nas instruções. No ChatGPT, use o AGENTS.md. No Cursor ou em agentes de código, coloque o arquivo na raiz do projeto. Se a sua ferramenta aceita MCP, rode o servidor que vem no pacote (mcp/servidor.cjs): a IA consulta tokens, componentes e regras sem você colar nada. O COMO-USAR.md dentro do pacote explica cada caso.</span></div></li>
+      </ol>
+      <p class="ds-note">Prompt de partida (vem pronto dentro do pacote):</p>
+      <div class="ds-code" id="ds-prompt" tabindex="0" role="region" aria-label="Prompt de partida">Use o design system anexado. Antes de gerar, liste quais componentes do catálogo você vai usar. Se faltar uma peça, pare e me avise em vez de inventar. Entregue HTML semântico, usando apenas as classes de base.css e as variáveis de tokens.css, e termine com o checklist de acessibilidade.</div>
+      <button class="btn btn--secondary" type="button" data-copy="#ds-prompt">Copiar prompt</button>
+      <p class="ds-toast" role="status" aria-live="polite" id="ds-toast-prompt"></p>
+    </section>
+
+    <section class="case-detail ds-section" id="editor" aria-labelledby="ds-editor-titulo">
+      <h2 class="ds-h2" id="ds-editor-titulo">Editor avançado</h2>
+      <p class="ds-sub">Para quem desenvolve ou tem um time: ajuste fino de raio e fonte, prévia de todas as peças e download só do design system. Tudo roda no seu navegador.</p>
+      <noscript><p class="ds-status">O editor precisa de JavaScript. Sem ele, você ainda pode ler tudo nesta página.</p></noscript>
+      <div class="ds-editor" id="ds-editor" hidden>
+        <form class="ds-controls" id="ds-form" aria-label="Escolhas do design system" novalidate>
+          <fieldset>
+            <legend>Identidade</legend>
+            <div class="field"><label for="f-name">Nome do sistema</label><input type="text" id="f-name" maxlength="60" autocomplete="off" /></div>
+            <div class="field"><label for="f-brand">Cor da marca</label>
+              <div class="ds-pair"><input type="color" id="f-brand-c" aria-label="Escolher a cor da marca" /><input type="text" id="f-brand" inputmode="text" spellcheck="false" autocomplete="off" aria-describedby="f-brand-h" /></div>
+              <p class="field-help" id="f-brand-h">Vira botões, textos e fundos escuros. Se não passar em contraste, o sistema escurece para o valor mais próximo que passa e avisa.</p></div>
+            <div class="field"><label for="f-accent">Cor de destaque</label>
+              <div class="ds-pair"><input type="color" id="f-accent-c" aria-label="Escolher a cor de destaque" /><input type="text" id="f-accent" inputmode="text" spellcheck="false" autocomplete="off" aria-describedby="f-accent-h" /></div>
+              <p class="field-help" id="f-accent-h">Só decoração: nunca vira texto nem fundo de texto.</p></div>
+            <div class="field"><label for="f-radius">Arredondamento dos cantos</label>
+              <div class="ds-range"><input type="range" id="f-radius" min="0" max="24" step="1" /><output id="f-radius-o" for="f-radius"></output></div></div>
+            <div class="field"><label for="f-font">Fonte</label><select id="f-font"></select></div>
+          </fieldset>
+          <div class="ds-status" id="ds-status" role="status" aria-live="polite"></div>
+          <div class="ds-btnrow">
+            <button class="btn btn--primary" type="button" id="ds-download">Baixar pacote (.zip)</button>
+            <button class="btn btn--secondary" type="button" id="ds-copy-rules">Copiar regras para IA</button>
+            <button class="btn btn--secondary" type="button" id="ds-reset">Voltar ao padrão</button>
+          </div>
+          <p class="ds-toast" role="status" aria-live="polite" id="ds-toast"></p>
+        </form>
+        <div class="ds-preview">
+          <h3 class="ds-h3" style="margin:0;font-size:20px">Prévia dos componentes</h3>
+          <div class="ds-theme" role="group" aria-label="Tema da prévia"><button class="btn btn--secondary" type="button" data-theme-pick="light" aria-pressed="true">Claro</button><button class="btn btn--secondary" type="button" data-theme-pick="dark" aria-pressed="false">Escuro</button></div>
+          <iframe id="ds-frame" title="Prévia dos componentes com as suas escolhas"></iframe>
+          <p class="ds-note">A prévia usa a fonte do sistema. A fonte escolhida entra no seu projeto: o COMO-USAR.md explica como hospedá-la.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-detail ds-section" id="componentes" aria-labelledby="ds-comp-titulo">
+      <h2 class="ds-h2" id="ds-comp-titulo">106 componentes prontos: do botão ao checkout</h2>
+      <p class="ds-sub">Do botão à paleta de comandos. Cada um já vem com teclado, foco e ARIA certos, e aparece aqui com as cores que você escolheu no editor. Copie o HTML ou baixe o pacote inteiro.</p>
+      <div role="group" aria-label="Filtrar por categoria"><ul class="ds-filters" id="ds-cats"></ul></div>
+      <div class="ds-search field"><label for="ds-cq">Buscar componente</label><input type="search" id="ds-cq" placeholder="menu, formulário, modal..." autocomplete="off" /></div>
+      <p class="ds-count" id="ds-ccount" role="status" aria-live="polite"></p>
+      <ul class="ds-comps" id="ds-comp-list"></ul>
+      <p class="ds-toast" role="status" aria-live="polite" id="ds-toast-comp"></p>
+    </section>
+
+    <section class="case-detail ds-section" id="acessibilidade" aria-labelledby="ds-a11y-titulo">
+      <h2 class="ds-h2" id="ds-a11y-titulo">Acessibilidade: tudo o que o sistema cobre</h2>
+      <p class="ds-sub">Alvo WCAG 2.2 nível AAA. A lista abaixo separa o que os tokens e o CSS garantem do que depende de quem monta a tela, e é isso que a IA recebe no pacote para não estragar nada.</p>
+      <p class="ds-note">Ferramenta automática encontra só parte dos problemas. Sempre teste com teclado e leitor de tela.</p>
+      <div role="group" aria-label="Filtrar por quem é responsável">
+        <ul class="ds-filters" id="ds-filters"></ul>
+      </div>
+      <div class="ds-search field"><label for="ds-q">Buscar na lista</label><input type="search" id="ds-q" placeholder="foco, contraste, teclado, formulário..." autocomplete="off" /></div>
+      <p class="ds-count" id="ds-count" role="status" aria-live="polite"></p>
+      <ul class="ds-a11y" id="ds-a11y-list"></ul>
+    </section>
+
+    <section class="case-detail ds-section" id="licenca" aria-labelledby="ds-lic-titulo">
+      <h2 class="ds-h2" id="ds-lic-titulo">Licença: use à vontade, mantenha o crédito</h2>
+      <p class="ds-sub">Gratuito para projetos pessoais e comerciais, inclusive para clientes. Só peço que o aviso de autoria continue junto do código.</p>
+      <ul class="ds-grid ds-grid--3">
+        <li><div class="ds-card"><h3>Código: MIT</h3><p>CSS, JavaScript e HTML dos componentes. Você pode usar, copiar, modificar e vender. Mantenha o aviso “Copyright (c) 2026 Érick Jesus” (já está no cabeçalho dos arquivos).</p></div></li>
+        <li><div class="ds-card"><h3>Documentação e regras para IA: CC BY 4.0</h3><p>Textos, catálogo e regras. Pode adaptar e republicar dando crédito: “Baseado no Prumo de Érick Jesus”.</p></div></li>
+        <li><div class="ds-card"><h3>O que é seu</h3><p>Suas escolhas (nome, cores, raio, fonte) e tudo o que você construir com o sistema. O pacote inclui LICENSE e NOTICE.md em linguagem simples.</p></div></li>
+      </ul>
+      <p class="ds-note">Resumo informativo, não é aconselhamento jurídico. Para contrato com cliente, peça revisão jurídica.</p>
+    </section>
+
+    <section class="case-detail ds-section" id="dia-a-dia" aria-labelledby="ds-dia">
+      <h2 class="ds-h2" id="ds-dia">O que muda no seu dia a dia</h2>
+      <p class="ds-sub">Serve para quem nunca fez um site e para quem desenha telas há anos. A diferença é a mesma: menos decisão repetida, menos retrabalho com a IA.</p>
+      <ul class="ds-diff" role="list">
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>Você escolhe uma cor e torce para o texto ficar legível em cima dela.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>Você escolhe a cor da sua marca. O contraste AAA é calculado sozinho, no tema claro e no escuro.</p></li>
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>A IA inventa um botão diferente em cada tela, e você passa o dia corrigindo.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>A IA recebe 106 peças prontas e regras claras. Quando falta uma peça, ela avisa em vez de inventar.</p></li>
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>Você confia que a IA seguiu o manual e descobre o erro depois de publicar.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>O fiscal confere o site e reprova o que saiu do manual. A IA corrige e roda de novo até passar, ou para e chama você quando a decisão é sua.</p></li>
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>Começar um site é uma pilha de decisões pequenas: fonte, espaço, raio, sombra.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>Essas decisões já vêm tomadas. Em 3 passos você vê o site com a sua marca e baixa.</p></li>
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>Acessibilidade fica para depois, e o depois não chega.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>Teclado, foco e leitor de tela já funcionam em cada peça, desde a primeira tela.</p></li>
+        <li class="ds-diff__row"><p class="ds-diff__before"><span class="ds-diff__label">Sem o Prumo</span>“Pronto” é quando parece pronto.</p><p class="ds-diff__after"><span class="ds-diff__label">Com o Prumo</span>O pacote traz uma Definição de pronto: uma lista curta para conferir antes de publicar.</p></li>
+      </ul>
+      <h3 class="ds-h3" id="ds-limites">O que o Prumo não faz</h3>
+      <ul class="ds-list">
+        <li>Não escreve o seu conteúdo nem cria a sua marca. Ele cuida do visual e da usabilidade; texto, logo e fotos são seus.</li>
+        <li>Não processa pagamento. Ele entrega só a tela; os dados do cartão vão para o formulário seguro do seu provedor.</li>
+        <li>Não substitui testar com gente. O fiscal confere se o site segue o manual, mas não sabe se o texto está bom nem como é usar com leitor de tela. Isso continua sendo com pessoas.</li>
+        <li>Ainda não tem gráficos. A IA avisa quando faltar uma peça, e o guia COMO-EVOLUIR.md ensina a criar a sua.</li>
+        <li>Esta página ainda está só em português.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-contours" aria-hidden="true"><img src="assets/img/rodape-contornos.svg" alt="" width="1440" height="400" loading="lazy" decoding="async" /></div>
+    <p>© <span id="rodape-ano">2026</span> Érick Jesus - São Paulo - BR</p>
+    <p class="rodape-legal">Marcas, logotipos e imagens de produtos pertencem aos respectivos titulares. Projetos realizados por mim como designer; este site não representa posição oficial das empresas citadas.</p>
+    <div class="rodape-links">
+      <a class="rodape-credit rodape-linkedin" href="https://www.linkedin.com/in/erickjesus/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="rodape-credit rodape-privacy" href="privacidade.html">Privacidade</a>
+      <a class="wcag-badge" href="acessibilidade.html">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Acessibilidade: meta WCAG AAA
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/a.js" defer></script>
+  <script src="assets/js/ds-assets.js" defer></script>
+  <script src="assets/js/ds-engine.js" defer></script>
+  <script src="assets/js/ds-page.js" defer></script>
+</body>
+</html>

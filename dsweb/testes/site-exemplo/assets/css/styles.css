@@ -1,0 +1,23 @@
+/* fixture: Tokens extraídos do Figma. Mobile-first. */
+:root{
+  --primary: #17352a;
+  --primary-hover: #2f6b4f;
+  --primary-foreground: #ffffff;
+  --foreground: #17352a;
+  --foreground-muted: #3d5449;
+  --background: #ffffff;
+  --background-subtle: #f7f3ea;
+  --surface-muted: #e8efea;
+  --accent: #c9a227;
+  --border: #dce3dd;
+  --error: #b3261e;
+  --space-4: 16px;
+  --radius-md: 8px;
+}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--foreground);background:var(--background)}
+.hero{background:var(--background-subtle);padding:var(--space-4)}
+.btn{display:inline-block;padding:12px 20px;background:var(--primary);color:var(--primary-foreground);border-radius:var(--radius-md)}
+.btn:hover{background:var(--primary-hover)}
+.muted{color:var(--foreground-muted)}
+.card{border:1px solid var(--border);background:var(--surface-muted);padding:var(--space-4);border-radius:var(--radius-md)}
+.err{color:var(--error, red)}

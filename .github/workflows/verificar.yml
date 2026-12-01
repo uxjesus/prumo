@@ -1,0 +1,74 @@
+# Robô que confere todo PR do Prumo. Só entra no main o que passar aqui.
+name: Verificar
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  montar-e-testar:
+    name: Montar, testar e fiscal
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Montar o catálogo
+        working-directory: dsweb
+        run: python3 build_web.py
+      - name: Montar a galeria de modelos
+        working-directory: showcase
+        run: node build.js
+      - name: Montar o site do Prumo
+        working-directory: dsweb
+        run: python3 montar_prumo.py
+      - name: Testes (precisa dar TUDO OK)
+        working-directory: dsweb
+        run: |
+          node test_engine.js | tee ../teste.log
+          grep -q "TUDO OK" ../teste.log
+      - name: Cópias do site atualizadas no commit
+        run: |
+          git diff --exit-code -- dsweb/site || { echo "::error::Rode a montagem (AGENTS.md, seção 4) e inclua no commit os arquivos de dsweb/site que ela atualiza."; exit 1; }
+      - name: Fiscal não pode piorar
+        run: node ferramentas/fiscal-trava.mjs
+      - name: Motor publicado bate com a fonte
+        # só quando não há versão para lançar (com notas pendentes, o lançamento ainda vai atualizar o motor)
+        if: github.event_name == 'push' && hashFiles('mudancas/*.md') == hashFiles('mudancas/README.md')
+        run: |
+          cmp dsweb/dist/site-prumo/prumo/assets/js/ds-engine.js motor/ds-engine.js
+          cmp dsweb/dist/site-prumo/prumo/assets/js/ds-assets.js motor/ds-assets.js
+
+  regras-do-pr:
+    name: Regras do PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Nota de mudança, fontes, Definição de Pronto e quebra
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          BASE_REF: origin/${{ github.base_ref }}
+        run: node ferramentas/verificar-pr.mjs
