@@ -153,8 +153,10 @@ main#conteudo .btn:focus-visible,main#conteudo a:focus-visible{outline:3px solid
 .nav-wrap .nav-name{color:#fff}
 .nav-wrap .nav-links a:not(.btn){color:#e6efe9}
 @media (hover:hover){.nav-wrap .nav-links a:not(.btn):hover{color:var(--tag-sun)}}
-.nav-wrap .lang-option{color:#fff}
-.nav-wrap .lang-option.is-active{color:var(--brand-green)}
+/* PT/EN igual ao resto do site: opção ativa = texto verde sobre amarelo (AAA). O seletor repete .nav-links a para vencer a regra dos links acima. */
+.nav-wrap .lang-option,.nav-wrap .nav-links a.lang-option{color:#fff}
+.nav-wrap .lang-option.is-active,.nav-wrap .nav-links a.lang-option.is-active{color:var(--brand-green)}
+@media (hover:hover){.nav-wrap .nav-links a.lang-option.is-active:hover{color:var(--brand-green)}}
 .nav-wrap .nav-name,.nav-wrap .lang-option{text-decoration:none}
 
 /* Atomic Design no hub: escada de níveis, do token à página (lista ordenada, sem cards iguais) */
