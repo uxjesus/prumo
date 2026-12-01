@@ -14,8 +14,8 @@ def S(props, req, extra=None):
     return s
 TAGS = ['sun', 'lilac', 'mint', 'sky', 'amber', 'lime', 'peach', 'lemon', 'aqua', 'coral', 'rose', 'teal', 'outline']
 comps = [
- dict(name='button', purpose='Ação clicável ou link com aparencia de botão.', whenToUse=['Chamada principal (primary)', 'Ação de apoio (secondary)', 'Ir para um case a partir de card escuro (cta)'],
-  whenNotToUse=['Mais de um primary na mesma vista', 'cta fora de work-card', 'Navegar entre secoes (use link de texto)'], variants=['primary', 'secondary', 'cta'], states=['default', 'hover', 'focus-visible', 'pressed'],
+ dict(name='button', purpose='Ação clicável ou link com aparencia de botão.', whenToUse=['Chamada principal (primary)', 'Ação de apoio (secondary)', 'Ação de conversão em destaque, como comprar ou pagar, ou sobre fundo escuro (cta, amarelo)'],
+  whenNotToUse=['Mais de um primary na mesma seção', 'Mais de um cta na mesma seção (o destaque perde a força)', 'Navegar entre secoes (use link de texto)'], variants=['primary', 'secondary', 'cta'], states=['default', 'hover', 'focus-visible', 'pressed'],
   classes=['btn', 'btn--primary', 'btn--secondary', 'btn--cta'], tokens=['action.primary.default', 'action.primary.hover', 'text.on-dark', 'highlight.sun'],
   a11y='48px mínimo, foco visível, rótulo em sentenca, icone com aria-hidden. Use <button> para ação e <a> para navegação.',
   schema=S({"variant": {"enum": ["primary", "secondary", "cta"]}, "label": {**txt, "maxLength": 32}, "href": {"type": "string"}, "action": {"enum": ["submit", "button"]}}, ["variant", "label"],
@@ -60,7 +60,7 @@ for c in comps:
     elif c['name'] in ORGANISMOS_EXTRA: c['level'] = 'organismo'
 
 schemas = {c['name']: c['schema'] for c in comps}
-catalog = {"name": "Catálogo de componentes", "version": "0.10.0", "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
+catalog = {"name": "Catálogo de componentes", "version": "0.11.0", "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
 
 guardrails = [
  'Templates (template-*) são esqueletos: cada .slot diz qual organismo entra; troque o slot pelo HTML de components/<nome>.html.',
@@ -80,6 +80,7 @@ guardrails = [
  'Janela, painel e paleta usam <dialog> nativo; nunca div com z-index fingindo modal.',
  'Não reescreva componente do zero: copie o HTML de components/<nome>.html e troque só o conteúdo.']
 ai_rules = [
+ 'O FISCAL É OBRIGATÓRIO. Antes de entregar, rode `node design-system/fiscal.cjs <pasta-do-site> --ciclo --json` (primeira vez: `npm i -D playwright axe-core` e `npx playwright install chromium`). Ciclo: corrija TODO erro com "quem": "ia" e rode de novo. Pare quando o status for APROVADO, ou PRECISA DE HUMANO (código 3), ou depois de 5 tentativas, ou se uma tentativa não reduzir os erros, ou se um erro corrigido voltar: o próprio fiscal avisa. Ao parar sem aprovar, entregue um relatório curto: o que corrigiu, o que sobrou, por quê e qual decisão a pessoa precisa tomar. Nunca crie nem edite prumo-fiscal.json para fazer passar: exceção é decisão de uma pessoa. Nunca diga que está pronto sem o APROVADO.',
  'Antes de montar qualquer página, leia ANTI-GENERICO.md: liste os padrões genéricos de IA (fonte Inter, degradê roxo, três cartões iguais, selos inventados) e troque cada um. Nunca invente avaliações, números ou selos.',
  'Para criar ou mudar componente, siga COMO-EVOLUIR.md: reaproveite o que existe, use só tokens e passe no checklist final.',
  'Nunca peça, guarde ou envie dados de cartão ao servidor do projeto: o componente payment é só interface; em produção use os campos seguros do provedor de pagamento.',
@@ -112,7 +113,7 @@ ai_a11y = [
  dict(title='App de página única', rule='Em React, Preact ou Vue: estado do app fica no estado do app (não use data-ds-remember para isso). Para o Voltar, chame DS.setBackDecider ou DS.trackHistory() uma vez. Se o projeto já tem uma classe com nome igual ao do Prumo (.search, .card, .tag), não misture: use .ds-search na busca e renomeie a classe do app nos outros casos.', good='<form class="ds-search" role="search">', bad='<form class="search"> num app que já tem .search própria'),
  dict(title='Fonte de título', rule='Títulos usam var(--font-display, var(--font-base)): se a marca não definir uma fonte de título, cai na fonte do texto. Use no máximo duas famílias.', good='h2 { font-family: var(--font-display, var(--font-base)); }', bad='h2 { font-family: "Minha Fonte"; }'),
  dict(title='Movimento', rule='Animação nova respeita prefers-reduced-motion e nunca e a única forma de entender algo.', good='@media (prefers-reduced-motion: reduce) { .minha-animação { animation: none; } }', bad='.minha-animação { animation: pulo 1s infinite; }')]
-ai_check = ['Usei só componentes do catálogo? Liste quais.', 'Nenhuma cor, px ou fonte solta? Só tokens.', 'Um h1, títulos em ordem, landmarks e lang?', 'Todo campo com label, ajuda e erro ligados?', 'Todo controle com 44px+, foco visível e funciona só com teclado?',
+ai_check = ['O fiscal (fiscal.cjs) deu APROVADO? Cole o resumo. Se não, entregue o relatório do que sobrou.', 'Usei só componentes do catálogo? Liste quais.', 'Nenhuma cor, px ou fonte solta? Só tokens.', 'Um h1, títulos em ordem, landmarks e lang?', 'Todo campo com label, ajuda e erro ligados?', 'Todo controle com 44px+, foco visível e funciona só com teclado?',
  'Imagens com alt certo? Links com destino claro?', 'Cor nunca é a única informação?', 'Funciona em 320px e com zoom de 200%?', 'Movimento respeita prefers-reduced-motion?', 'Ficou legível também com data-theme="dark"?', 'Passa na Definição de pronto (DEFINICAO-DE-PRONTO.md)? Marque cada item como feito, não se aplica ou sem verificar.', 'O que ficou sem verificar? Liste.']
 intent_desc = {
  'text.default': 'Texto padrão e títulos sobre superfícies claras.', 'text.on-highlight': 'Texto sobre tags, metric-card colorido e botão cta (fundos coloridos). Sempre 7:1 ou mais.', 'text.on-tint': 'Texto sobre fundos tingidos da própria marca (tag neutra, avatar, mídia sem foto). No claro é igual a text.on-highlight; no escuro vira o texto claro.', 'text.muted': 'Texto de apoio (ajuda, notas); nunca para informação critica.', 'text.on-dark': 'Texto sobre o fundo da ação (primary). Nome histórico: no modo escuro a ação fica clara e este texto fica escuro.',
@@ -131,7 +132,7 @@ for _f in (f'{SRC}/base.css', f'{SRC}/modelos.css', f'{SRC}/material.css', os.pa
     _n = _hs.unscoped(_hs.parse(open(_f, encoding='utf-8').read())[0])
     if _n: raise SystemExit(f'{_f}: {_n} regra(s) com :hover fora de @media (hover: hover). Rode: python3 src/hover_scope.py {_f}')
 BASE = open(f'{SRC}/base.css', encoding='utf-8').read() + open(f'{SRC}/modelos.css', encoding='utf-8').read() + open(f'{SRC}/material.css', encoding='utf-8').read(); JS = open(f'{SRC}/ds-components.js', encoding='utf-8').read()
-assets = dict(dodMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','definicao-de-pronto.md'),encoding='utf-8').read(), mcpServer=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','mcp-servidor.cjs'),encoding='utf-8').read(), conceptsMd=concepts_data.to_markdown(), templates=[dict({k: t[k] for k in ('id','title','desc','body')}, group=t.get('group', t['id'])) for t in templates_pages.TEMPLATES], lang='pt', componentsJs=JS, licenseMit=MIT, licenseCc=CC, categories=CD.CAT, examples=[{"id": c['name'], "title": c['title'], "category": c['category'], "example": c['example'], "behavior": c.get('behavior'), "level": c.get('level'), "purpose": c['purpose']} for c in comps], baseCss=BASE, catalog=catalog, schemas=schemas, guardrails=guardrails, aiRules=ai_rules, aiA11y=ai_a11y, aiChecklist=ai_check, intentDescriptions=intent_desc, a11y=A11Y)
+assets = dict(dodMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','definicao-de-pronto.md'),encoding='utf-8').read(), mcpServer=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','mcp-servidor.cjs'),encoding='utf-8').read(), fiscalJs=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.cjs'),encoding='utf-8').read(), fiscalMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.md'),encoding='utf-8').read(), conceptsMd=concepts_data.to_markdown(), templates=[dict({k: t[k] for k in ('id','title','desc','body')}, group=t.get('group', t['id'])) for t in templates_pages.TEMPLATES], lang='pt', componentsJs=JS, licenseMit=MIT, licenseCc=CC, categories=CD.CAT, examples=[{"id": c['name'], "title": c['title'], "category": c['category'], "example": c['example'], "behavior": c.get('behavior'), "level": c.get('level'), "purpose": c['purpose']} for c in comps], baseCss=BASE, catalog=catalog, schemas=schemas, guardrails=guardrails, aiRules=ai_rules, aiA11y=ai_a11y, aiChecklist=ai_check, intentDescriptions=intent_desc, a11y=A11Y)
 json.dump(assets, open(f'{OUT}/ds-assets.json', 'w', encoding='utf-8'), ensure_ascii=False)
 open(f'{OUT}/ds-assets.js', 'w', encoding='utf-8').write('window.DS_ASSETS=' + json.dumps(assets, ensure_ascii=False) + ';\n')
 print('assets ok | a11y itens:', len(A11Y), '| componentes:', len(comps))
@@ -171,3 +172,6 @@ print('site/conceitos-ux.html gerado')
 for _f in ('axe.min.js', 'axe-pt_BR.js', 'LICENSE-axe-core-MPL-2.0.txt'):
     shutil.copy(os.path.join(AQUI, 'src', 'vendor', _f), os.path.join(AQUI, 'site', 'assets', 'js', _f))
 print('axe-core copiado para site/assets/js')
+# v0.11: o fiscal também roda no navegador, na página do Auditor (mesmo arquivo do pacote)
+shutil.copy(os.path.join(AQUI, 'src', 'fiscal.cjs'), os.path.join(AQUI, 'site', 'assets', 'js', 'ds-fiscal.js'))
+print('fiscal copiado para site/assets/js/ds-fiscal.js')

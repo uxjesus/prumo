@@ -122,5 +122,5 @@ ${cards}
 // v0.4.3: as ferramentas para leigos (assistente, conceitos, auditor) vão junto da galeria
 const SITE=path.join(__dirname,'../dsweb/site');
 for(const pg of ['criar-site.html','conceitos-ux.html','auditor.html']){let h=fs.readFileSync(path.join(SITE,pg),'utf8');h=h.split('href="design-system.html"').join('href="./"');fs.writeFileSync(path.join(OUT,pg),h)}
-for(const [d,files] of [['css',['auditor.css','criar-site.css','ds-base.css','ds-fonts.css','ds-tokens.css']],['js',['ds-components.js','axe-pt_BR.js','axe.min.js','ds-assets.js','ds-auditor.js','ds-engine.js','ds-wizard.js','LICENSE-axe-core-MPL-2.0.txt']],['fonts',fs.readdirSync(path.join(SITE,'assets/fonts'))]]){fs.mkdirSync(path.join(OUT,'assets',d),{recursive:true});for(const f of files)fs.copyFileSync(path.join(SITE,'assets',d,f),path.join(OUT,'assets',d,f))}
+for(const [d,files] of [['css',['auditor.css','criar-site.css','ds-base.css','ds-fonts.css','ds-tokens.css']],['js',['ds-components.js','axe-pt_BR.js','axe.min.js','ds-assets.js','ds-auditor.js','ds-fiscal.js','ds-engine.js','ds-wizard.js','LICENSE-axe-core-MPL-2.0.txt']],['fonts',fs.readdirSync(path.join(SITE,'assets/fonts'))]]){fs.mkdirSync(path.join(OUT,'assets',d),{recursive:true});for(const f of files)fs.copyFileSync(path.join(SITE,'assets',d,f),path.join(OUT,'assets',d,f))}
 console.log('ok',fs.readdirSync(OUT).length);

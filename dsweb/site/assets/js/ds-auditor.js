@@ -110,6 +110,33 @@
     '<header><b>Padaria Exemplo</b> <a href="#" class="mini">Menu</a></header><div><h3>Pães do dia</h3><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22100%22%3E%3Crect width=%22200%22 height=%22100%22 fill=%22%23d9a066%22/%3E%3C/svg%3E" width="200" height="100">' +
     '<p class="claro">Pão de fermentação natural, assado todo dia às 6h.</p><div class="largo">Tabela de preços com largura fixa</div><input type="email" placeholder="Seu e-mail"> <button><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></button></div></body></html>';
 
+  // ---------- v0.11: fiscal do Prumo (regras do design system nos arquivos da pasta) ----------
+  var lastVerdict = null;
+  function loadScript(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
+  function runFiscal() {
+    if (src !== 'pasta' || !Object.keys(files).length) return Promise.resolve(null);
+    var need = [];
+    if (!window.DS_ASSETS) need.push(loadScript(new URL('assets/js/ds-assets.js', location.href).href));
+    if (!window.PrumoFiscal) need.push(loadScript(new URL('assets/js/ds-fiscal.js', location.href).href));
+    var texts = {};
+    var paths = Object.keys(files).filter(function (p) { return /\.(html?|css|json)$/i.test(p) && !/^design-system\//.test(p); });
+    return Promise.all(need.concat(paths.map(function (p) { return files[p].file.text().then(function (t) { texts[p] = t; }); }))).then(function () {
+      var cfg = {}; try { if (texts['prumo-fiscal.json']) cfg = JSON.parse(texts['prumo-fiscal.json']); } catch (e) {}
+      var tok = Object.keys(texts).find(function (p) { return /token/.test(p) && /\.css$/.test(p); });
+      var A = window.DS_ASSETS;
+      var N = window.PrumoFiscal.fiscalNucleo({ baseCss: A.baseCss, tokensCss: tok ? texts[tok] : '', catalogo: A.catalog, componentsJs: A.componentsJs, cfg: cfg,
+        arquivos: paths.filter(function (p) { return !/\.json$/i.test(p); }), ler: function (p) { return texts[p]; } });
+      var groups = {};
+      N.PROBLEMAS.forEach(function (pr) {
+        var id = 'fiscal-' + pr.regra, g = groups[id];
+        if (!g) { var r = N.REGRAS[pr.regra] || [pr.regra, '']; PLAIN[id] = [r[0] + ' (regra do Prumo)', pr.quem === 'humano' ? 'Pede decisão de uma pessoa: a IA não deve resolver sozinha.' : 'A IA consegue corrigir sozinha.', r[1]];
+          g = groups[id] = { id: id, impact: pr.nivel === 'erro' ? 'serious' : 'moderate', count: 0, widths: [], nodes: [], erro: pr.nivel === 'erro' }; }
+        g.count++; g.nodes.push({ key: pr.arquivo + (pr.linha ? ':' + pr.linha : '') + (pr.onde ? ' [' + pr.onde + ']' : '') + ': ' + pr.msg });
+      });
+      return Object.keys(groups).map(function (k) { return groups[k]; });
+    }).catch(function () { return null; });
+  }
+
   // ---------- montar a página no iframe ----------
   var frame = $('au-frame');
   function loadInFrame(html, width) {
@@ -185,15 +212,16 @@
     var total = issues.reduce(function (s, i) { return s + i.count; }, 0);
     $('au-resumo').textContent = issues.length ? total + (total === 1 ? ' ocorrência' : ' ocorrências') + ' em ' + issues.length + (issues.length === 1 ? ' tipo de problema' : ' tipos de problema') + ', em ordem de gravidade. Verificado em 320, 390 e 1280 pixels.'
       : 'Nenhum problema encontrado pelo auditor em 320, 390 e 1280 pixels. Ótimo sinal. Ainda vale testar com leitor de tela e com pessoas reais.';
+    if (lastVerdict) $('au-resumo').textContent = 'Fiscal do Prumo: ' + lastVerdict + '. ' + $('au-resumo').textContent + ' As regras do Prumo valem para todos os arquivos da pasta; a acessibilidade, para a página escolhida. Para o ciclo completo com a sua IA, use o fiscal.cjs do pacote (FISCAL.md).';
     $('au-lista').innerHTML = issues.map(function (i, n) {
       var p = PLAIN[i.id], title = p ? p[0] : (i.help || i.id), what = p ? p[1] : (i.description || ''), fix = p ? p[2] : 'Veja a regra "' + i.id + '" na documentação do axe-core.';
       var where = i.nodes.slice(0, 3).map(function (x) { return '<li><code>' + esc(x.key) + '</code>' + (x.html ? '<pre>' + esc(x.html) + '</pre>' : '') + '</li>'; }).join('');
       return '<li><details class="au-item au-item--' + i.impact + '"' + (n < 3 ? ' open' : '') + '><summary><span class="au-badge">' + IMPACT[i.impact] + '</span> ' + esc(title) + ' <span class="au-count">(' + i.count + ')</span></summary>' +
-        '<div class="au-body"><p>' + esc(what) + '</p><p><strong>Como corrigir:</strong> ' + esc(fix) + '</p><p class="au-muted">Aparece em: ' + i.widths.sort(function (a, b) { return a - b; }).map(function (w) { return w + ' px'; }).join(', ') + '</p>' +
+        '<div class="au-body"><p>' + esc(what) + '</p><p><strong>Como corrigir:</strong> ' + esc(fix) + '</p><p class="au-muted">Aparece em: ' + (i.widths.length ? i.widths.sort(function (a, b) { return a - b; }).map(function (w) { return w + ' px'; }).join(', ') : 'arquivos do site (HTML e CSS)') + '</p>' +
         '<p class="au-where-t">Onde' + (i.nodes.length > 3 ? ' (3 primeiros de ' + i.nodes.length + ')' : '') + ':</p><ul class="au-where">' + where + '</ul></div></details></li>';
     }).join('');
     $('au-ia').hidden = !issues.length;
-    $('au-pedido').value = issues.length ? ['Verifiquei a acessibilidade do meu site e apareceram estes problemas. Corrija todos, usando só as peças e as cores do design system (leia design-system/AGENTS.md antes).', '']
+    $('au-pedido').value = issues.length ? ['Verifiquei o meu site e apareceram estes problemas. Corrija todos os que você consegue, usando só as peças e as cores do design system (leia design-system/AGENTS.md antes). Os marcados como "pede decisão de uma pessoa", me pergunte antes. Se você consegue rodar comandos, rode o fiscal (design-system/FISCAL.md) até passar.', '']
       .concat(issues.map(function (i, n) { var p = PLAIN[i.id]; return (n + 1) + '. ' + (p ? p[0] : i.help) + ' (' + i.count + 'x). ' + (p ? 'Como corrigir: ' + p[2] : '') + ' Exemplos: ' + i.nodes.slice(0, 3).map(function (x) { return x.key; }).join(' | '); }))
       .concat(['', 'Depois, me diga em passos simples o que você mudou.']).join('\n') : '';
     $('au-t2').focus();
@@ -207,7 +235,12 @@
       var res = [];
       return runAt(html, 320).then(function (l) { res.push({ w: 320, list: l }); return runAt(html, 390); })
         .then(function (l) { res.push({ w: 390, list: l }); return runAt(html, 1280); })
-        .then(function (l) { res.push({ w: 1280, list: l }); var issues = merge(res); status('Verificação concluída.'); render(issues); })
+        .then(function (l) { res.push({ w: 1280, list: l }); var issues = merge(res);
+          return runFiscal().then(function (fx) {
+            lastVerdict = fx ? (issues.concat(fx).some(function (i) { return i.impact === 'critical' || i.impact === 'serious'; }) ? 'REPROVADO' : 'APROVADO') : null;
+            if (fx) issues = issues.concat(fx).sort(function (a, b) { return ORDER[a.impact] - ORDER[b.impact] || b.count - a.count; });
+            status('Verificação concluída.'); render(issues);
+          }); })
         .catch(function () { status('Não consegui verificar esta página. Se abriu o arquivo direto do computador, tente pelo site publicado ou por um servidor local.'); })
         .then(function () { btn.removeAttribute('aria-disabled'); });
     });
