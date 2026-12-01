@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A motor prumo.json versoes.json MUDANCAS.md mudancas
+          git add -A motor prumo.json versoes.json MUDANCAS.md mudancas dsweb/site
           git commit -m "Prumo ${{ steps.lancar.outputs.versao }}"
           git push origin HEAD:main

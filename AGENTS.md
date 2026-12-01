@@ -54,7 +54,7 @@ O robô do GitHub roda exatamente isso em todo PR. Se falhar lá, corrija e envi
 | `dsweb/*.py`, `dsweb/test_engine.js` | Montagem e testes | Sim, com cuidado |
 | `showcase/` | Galeria de modelos (sites de exemplo) e fotos | Sim |
 | `motor/` | Motor que os projetos baixam pelo atualizador | **Não.** É gerado no lançamento da versão |
-| `prumo.json`, `versoes.json`, `MUDANCAS.md` | Versão atual, histórico e lista de mudanças | **Não.** São gerados no lançamento |
+| `prumo.json`, `versoes.json`, `MUDANCAS.md` | Versão atual, histórico e lista de mudanças | **Não.** São gerados no lançamento (ele também atualiza a versão em `dsweb/site/assets/js/ds-assets.js`) |
 | `mudancas/` | Notas de mudança de cada PR | Sim, uma nota por PR |
 | `ferramentas/` | Atualizador, lançamento de versão, trava do fiscal | Sim, com cuidado |
 
