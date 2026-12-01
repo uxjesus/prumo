@@ -1165,6 +1165,7 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .metric-card--compact .metric-card__value{font-size:clamp(1.75rem,16cqi,2.5rem)}
 .metric-row{display:flex;flex-wrap:wrap;gap:var(--space-4)}
 .metric-row>*{flex:1 1 180px}
+.scope-compare__card--mine .scope-compare__label{color:var(--color-text-default) !important}
 /* ==========================================================================
    v0.7 Camada Material (Material 3 Expressive adaptado ao Prumo)
    Mesmas decisões do Material: camada de estado (8% hover, 10% foco e toque),

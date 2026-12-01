@@ -128,3 +128,4 @@
 .metric-card--compact .metric-card__value{font-size:clamp(1.75rem,16cqi,2.5rem)}
 .metric-row{display:flex;flex-wrap:wrap;gap:var(--space-4)}
 .metric-row>*{flex:1 1 180px}
+.scope-compare__card--mine .scope-compare__label{color:var(--color-text-default) !important}
