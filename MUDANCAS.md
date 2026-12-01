@@ -3,6 +3,11 @@
 Cada versão nova entra aqui, da mais nova para a mais antiga.
 Item que começa com **QUEBRA** muda algo que um projeto já usa: o atualizador não instala sozinho e pede o OK de uma pessoa.
 
+## 0.12.9 (2026-12-01)
+- Regras novas no manual que a IA lê (AGENTS.md, CLAUDE.md e .cursorrules do pacote): pesquisar como o mercado faz hoje antes de decidir, citar as fontes e entregar com qualidade máxima por padrão.
+- Fiscal: com `--json`, o relatório grande não chega mais cortado quando outro programa lê a saída.
+- A versão do catálogo (`components.json`) agora acompanha a versão do Prumo.
+
 ## 0.12.8 (2026-12-01)
 - Card inteiro clicável de verdade: o link principal não se move, e a área de clique fica estável no hover e ao apertar.
 - Sublinhado só em link dentro de texto corrido.
