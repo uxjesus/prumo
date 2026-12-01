@@ -1,0 +1,45 @@
+# Quando um PR com nota de mudança entra no main, lança a versão nova do Prumo:
+# atualiza motor/, prumo.json, versoes.json e MUDANCAS.md e faz o commit "Prumo X.Y.Z".
+name: Lançar versão
+
+on:
+  push:
+    branches: [main]
+    paths: ['mudancas/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lancar-versao
+  cancel-in-progress: false
+
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lançar
+        id: lancar
+        run: node ferramentas/lancar-versao.mjs
+      - name: Conferir o fiscal
+        if: steps.lancar.outputs.versao != ''
+        run: node ferramentas/fiscal-trava.mjs
+      - name: Commit e push
+        if: steps.lancar.outputs.versao != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A motor prumo.json versoes.json MUDANCAS.md mudancas
+          git commit -m "Prumo ${{ steps.lancar.outputs.versao }}"
+          git push origin HEAD:main

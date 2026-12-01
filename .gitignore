@@ -1,2 +1,9 @@
 node_modules/
 .prumo-backup/
+# gerados pela montagem (veja AGENTS.md)
+dsweb/dist/
+showcase/out/
+__pycache__/
+*.pyc
+*.orig
+teste.log
