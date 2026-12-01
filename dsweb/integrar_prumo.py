@@ -125,7 +125,7 @@ def main():
             print('7. llms.txt já tem o Prumo')
         else:
             sec = ('## Design System\n- [Prumo](https://erickjesus.com/prumo/): design system gratuito e aberto, criado por Érick Jesus para a IA seguir. '
-                   'Tokens DTCG, 97 componentes com schema, regras para IA, servidor MCP e acessibilidade WCAG 2.2 AAA. Detalhes para IAs: https://erickjesus.com/prumo/llms.txt\n\n')
+                   'Tokens DTCG, 98 componentes com schema, regras para IA, servidor MCP e acessibilidade WCAG 2.2 AAA. Detalhes para IAs: https://erickjesus.com/prumo/llms.txt\n\n')
             t = t.replace('## Sobre / About', sec + '## Sobre / About', 1) if '## Sobre / About' in t else t + '\n' + sec
             print('7. Seção do Prumo no llms.txt')
             if not DRY:

@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>SPA</title></head><body>
+<div id="app"></div>
+<script src="components.js"></script>
+<script>
+var screens=['home','lista','ficha'];
+function render(name){document.getElementById('app').innerHTML='<h1 id="t">'+name+'</h1>'+(name!=='home'?'<a class="back-link" href="/reserva.html" data-ds-back>Voltar</a>':'')+'<button id="go-lista">lista</button><button id="go-ficha">ficha</button>';
+ document.getElementById('go-lista').onclick=function(){history.pushState({s:'lista'},'','/lista');render('lista')};
+ document.getElementById('go-ficha').onclick=function(){history.pushState({s:'ficha'},'','/ficha');render('ficha')};}
+addEventListener('popstate',function(){render((history.state&&history.state.s)||location.pathname.slice(1)||'home')});
+var p=location.pathname.slice(1); render(p&&p!=='index.html'?p:'home');
+if(location.search.indexOf('track')>-1) DS.trackHistory();
+if(location.search.indexOf('decider')>-1) DS.setBackDecider(function(){return window.__ok===true});
+</script></body></html>

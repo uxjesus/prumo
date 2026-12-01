@@ -545,14 +545,39 @@
   // ---------- v0.9: Voltar com histórico (Rulekeeper) ----------
   // Se a pessoa veio de outra página deste site, volta no histórico (mantém rolagem e busca digitada).
   // Se abriu o link direto (ou veio de outro site), segue o href: o destino de reserva.
-  function initBack(a) {
-    a.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var ref = document.referrer, same = false;
-      try { same = !!ref && new URL(ref).origin === location.origin && ref !== location.href; } catch (err) { same = false; }
-      if (same && history.length > 1) { e.preventDefault(); history.back(); }
-    });
-  }
+  // ---------- v0.10: voltar com histórico (sites e apps de página única) ----------
+  // Ordem da decisão: 1) função do app (DS.setBackDecider); 2) profundidade marcada por DS.trackHistory();
+  // 3) navigation.canGoBack (navegadores com a Navigation API); 4) referrer do mesmo site (sites de várias páginas).
+  // Se nada disser que dá para voltar, o link segue o href (destino de reserva).
+  var backDecider = null;
+  DS.setBackDecider = function (fn) { backDecider = typeof fn === 'function' ? fn : null; };
+  function histDepth() { var st = history.state; return st && typeof st === 'object' && typeof st.dsDepth === 'number' ? st.dsDepth : null; }
+  DS.canGoBack = function (a) {
+    if (backDecider) { try { return !!backDecider(a); } catch (err) { /* segue para as outras regras */ } }
+    var d = histDepth(); if (d !== null) return d > 0;
+    var nav = window.navigation; if (nav && typeof nav.canGoBack === 'boolean') return nav.canGoBack;
+    var ref = document.referrer;
+    try { return !!ref && new URL(ref).origin === location.origin && ref !== location.href && history.length > 1; } catch (err) { return false; }
+  };
+  // Opcional, para apps de página única sem a Navigation API: conta as telas abertas com history.pushState.
+  // Só marca estados que são objetos (ou vazios); o estado do app continua igual, só ganha a chave dsDepth.
+  DS.trackHistory = function () {
+    if (DS.__trackHistory) return; DS.__trackHistory = 1;
+    var st0 = history.state;
+    if (st0 == null || typeof st0 === 'object') { if (histDepth() === null) history.replaceState(Object.assign({}, st0 || {}, { dsDepth: 0 }), ''); }
+    var push = history.pushState;
+    history.pushState = function (state, title, url) {
+      var d = histDepth();
+      if ((state == null || typeof state === 'object') && d !== null) state = Object.assign({}, state || {}, { dsDepth: d + 1 });
+      return push.call(history, state, title, url);
+    };
+  };
+  // Um único ouvinte no documento: funciona também para links que o app (Preact, React, Vue) desenha depois.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-ds-back]') : null;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (DS.canGoBack(a)) { e.preventDefault(); history.back(); }
+  });
   // ---------- v0.9: sugestões de busca ----------
   // A lista aparece só com a busca vazia; tocar numa sugestão preenche o campo e (com data-submit) já busca.
   function initSuggest(box) {
@@ -597,7 +622,7 @@
 
   DS.init = function (root) {
     root = root || document;
-    var map = { '[data-ds-reveal]': initReveal, '[data-ds-marquee]': initMarquee, '[data-ds-tabs]': initTabs, '[data-ds-segmented]': initSegmented, '[data-ds-menu]': initMenu, '[data-ds-nav-toggle]': initNav, '[data-ds-range]': initRange, '[data-ds-copy]': initCopy, '[data-ds-compare]': initCompare, '[data-ds-spotlight]': initSpotlight, 'dialog[data-ds-cmdk]': initCmdk, '[data-ds-password]': initPassword, '[data-ds-otp]': initOtp, '[data-ds-qty]': initQty, '[data-ds-dropzone]': initDropzone, '[data-ds-calendar]': initCalendar, 'form[data-ds-validate]': initValidate, '[data-ds-cookie]': initCookie, '[data-ds-chat]': initChat, '[data-ds-table]': initTable, '[data-ds-notifs]': initNotifs, '[data-ds-celebrate]': initCelebrate, 'a[data-ds-back]': initBack, '[data-ds-suggest]': initSuggest, '[data-ds-remember]': initRemember };
+    var map = { '[data-ds-reveal]': initReveal, '[data-ds-marquee]': initMarquee, '[data-ds-tabs]': initTabs, '[data-ds-segmented]': initSegmented, '[data-ds-menu]': initMenu, '[data-ds-nav-toggle]': initNav, '[data-ds-range]': initRange, '[data-ds-copy]': initCopy, '[data-ds-compare]': initCompare, '[data-ds-spotlight]': initSpotlight, 'dialog[data-ds-cmdk]': initCmdk, '[data-ds-password]': initPassword, '[data-ds-otp]': initOtp, '[data-ds-qty]': initQty, '[data-ds-dropzone]': initDropzone, '[data-ds-calendar]': initCalendar, 'form[data-ds-validate]': initValidate, '[data-ds-cookie]': initCookie, '[data-ds-chat]': initChat, '[data-ds-table]': initTable, '[data-ds-notifs]': initNotifs, '[data-ds-celebrate]': initCelebrate, '[data-ds-suggest]': initSuggest, '[data-ds-remember]': initRemember };
     Object.keys(map).forEach(function (sel) { $$(sel, root).forEach(function (el) { if (el.__ds) return; el.__ds = 1; map[sel](el); }); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { DS.init(); }); else DS.init();

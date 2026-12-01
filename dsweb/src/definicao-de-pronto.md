@@ -68,6 +68,8 @@ Todo componente novo (ou alterado) só entra no catálogo quando passa nestes po
 - [ ] Verificador (axe + alvo 44 px + rolagem) sem problemas em 320, 390, 768 e 1280 px
 - [ ] Texto longo não estoura (palavras e links compridos quebram; filhos de grid e flex com `min-width: 0`)
 - [ ] Movimento reduzido respeitado
+- [ ] Funciona em app de página única (React, Preact, Vue): o comportamento não depende de `document.referrer` nem de rodar `DS.init` de novo quando o app desenha a peça depois
+- [ ] Combina com o CSS de outro projeto: nome de classe genérico tem versão sem conflito ou aviso no COMO-USAR
 - [ ] Documentado em `components.json`: para que serve, quando usar, **quando não usar**, acessibilidade, classes e tokens
 - [ ] Nota no `CHANGELOG.md`
 
