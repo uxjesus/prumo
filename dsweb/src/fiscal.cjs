@@ -102,6 +102,8 @@ function fiscalNucleo(E) {
     'sem-movimento-reduzido': ['Movimento sem opção de reduzir', 'Adicione @media (prefers-reduced-motion: reduce) desligando animações e transições.'],
     'contraste-e-a11y': ['Acessibilidade (axe, WCAG AAA)', 'Corrija o item apontado. Contraste: texto 7:1, texto grande 4,5:1.'],
     'alvo-pequeno': ['Área de toque menor que 44px', 'Use as peças do Prumo (têm 44px) ou aumente a área clicável.'],
+    'card-so-no-botao': ['Card que leva a conteúdo, mas só o botão é clicável', 'Use card--link: um único link por card (no título ou no botão) com ::after esticado sobre o card inteiro, card com position:relative, foco visível no card (:focus-within).'],
+    'card-so-no-botao': ['Card que leva a conteúdo, mas só o botão é clicável', 'Use card--link: um único link por card (no título ou no botão) com ::after esticado sobre o card inteiro, card com position:relative e foco visível no card (:focus-within).'],
     'clique-sem-reacao': ['Clica e nada acontece', 'Carregue o components.js do Prumo (ou o script do site) e confira se a peça tem o atributo certo. Menu, abas, alternar, copiar e avatar precisam responder ao clique e ao teclado.'],
     'variavel-inexistente': ['Variável de estilo que não existe', 'Defina a variável (ou carregue o tokens.css antes) ou troque pelo token certo do Prumo. Teste o site inteiro como vai pro ar, com todas as pastas juntas.'],
     'fonte-padrao': ['Texto na fonte padrão do navegador', 'Carregue a fonte (tokens.css e a pasta fonts) e use var(--font-base) ou var(--font-display).'],
@@ -448,6 +450,23 @@ function cli() {
             }
           }
           if (largura === LARGURAS[LARGURAS.length - 1]) {
+            // card que leva a um conteúdo: o card inteiro deve ser clicável (um link só, esticado com ::after), não só o botão
+            const cardsMeio = await page.evaluate(() => {
+              const out = [];
+              document.querySelectorAll('article,li,div').forEach(c => {
+                const cls = String(c.className || ''); if (!/(^|\s)[\w-]*card(\s|$)/.test(cls) || c.closest('a')) return;
+                const links = [...new Set([...c.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))];
+                if (links.length !== 1 || c.querySelector('button,input,select,textarea,iframe')) return;
+                const r = c.getBoundingClientRect(); if (r.width < 120 || r.height < 80 || r.bottom < 0) return;
+                c.scrollIntoView({ block: 'center' }); const b = c.getBoundingClientRect();
+                const T = Math.max(b.top, 0) + 14, B = Math.min(b.bottom, innerHeight) - 14;
+                const pts = [[b.left + 14, T], [b.right - 14, B]];
+                const ok = pts.every(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e.closest('a[href]') || (c.contains(e) === false)); });
+                if (!ok) out.push(c.tagName.toLowerCase() + '.' + cls.trim().split(/\s+/)[0]);
+              });
+              return [...new Set(out)].slice(0, 10);
+            });
+            for (const sel of cardsMeio) add('card-so-no-botao', 'atencao', f, null, sel, 'O card ' + sel + ' leva a um conteúdo, mas só o link/botão é clicável. Deixe o card inteiro clicável (card--link do Prumo: link principal com ::after esticado).');
             // "clica e nada acontece": peças que prometem reagir (menu, abas, alternar, avatar, data-ds-*) precisam mudar algo na página
             const alvos = await page.evaluate(() => {
               const sel = '[aria-expanded],[aria-pressed],[role=tab],summary,.avatar-toy,button[data-ds-password],[data-ds-copy],[data-ds-nav-toggle],.icon-btn[aria-controls]';

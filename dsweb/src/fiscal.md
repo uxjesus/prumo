@@ -50,6 +50,7 @@ Códigos de saída: 0 APROVADO, 1 REPROVADO (a IA corrige), 2 INCOMPLETO (falta 
 | Cor, fonte, espaço, raio, sombra e duração fora dos tokens; fonte em px | IA |
 | `:hover` fora de `@media (hover: hover)`, foco removido ou invisível no Tab | IA |
 | Contraste e acessibilidade (axe, WCAG AAA) em 390 e 1280 px, e no escuro se houver | IA |
+| Card que leva a conteúdo deve ser clicável inteiro, não só no botão (aviso) | IA |
 | Clica e nada acontece: menu, abas, alternar, copiar, mostrar senha e avatar precisam responder | IA |
 | Estilo quebrado: variável de estilo que não existe na página, ou texto caindo na fonte padrão do navegador | IA |
 | Área de toque de 44 px e rolagem lateral em 320, 390, 768 e 1280 px | IA |
