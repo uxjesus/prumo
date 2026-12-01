@@ -201,3 +201,37 @@
   })();
   setControls(); render(); renderA11y(); renderComps();
 })();
+
+/* Prumo que balança (hub). Brincadeira opcional: cada toque empurra o prumo no sentido em que ele já vai,
+   então tocar seguido faz balançar mais e mais (com teto). Para sozinho em poucos segundos.
+   Só transform (sem reflow); o laço roda apenas enquanto há movimento.
+   "Reduzir movimento": não gira; o peso só acende por um instante. */
+(function () {
+  var b = document.querySelector('[data-plumb]');
+  if (!b) return;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var th = 0, om = 0, raf = 0, last = 0, streak = 0, lastTap = 0;
+  var K = 15.4, C = 1.0, MAX = 38;
+  function step(t) {
+    var dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    om += (-K * th - C * om) * dt; th += om * dt;
+    var amp = Math.sqrt(th * th + om * om / K);
+    if (amp > MAX) { var s = MAX / amp; th *= s; om *= s; }
+    b.style.transform = 'rotate(' + th.toFixed(2) + 'deg)';
+    if (Math.abs(th) < 0.3 && Math.abs(om) < 1) { th = om = 0; b.style.transform = ''; raf = 0; return; }
+    raf = requestAnimationFrame(step);
+  }
+  b.addEventListener('click', function () {
+    if (reduce.matches) {
+      b.classList.add('is-lit');
+      setTimeout(function () { b.classList.remove('is-lit'); }, 700);
+      return;
+    }
+    var now = Date.now();
+    streak = now - lastTap < 1500 ? Math.min(streak + 1, 6) : 0; lastTap = now;
+    b.style.animation = 'none';
+    var dir = om !== 0 ? (om > 0 ? 1 : -1) : (th > 0 ? -1 : 1);
+    om += dir * (70 + streak * 20);
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  });
+})();
