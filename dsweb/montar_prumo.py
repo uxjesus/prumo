@@ -131,6 +131,46 @@ def main():
             h = open(fp, encoding='utf-8').read().replace('class="demo-bar__back" href="./"', 'class="demo-bar__back" href="modelos.html"')
             open(fp, 'w', encoding='utf-8').write(h)
 
+    # 5) o portfólio agora roda no Prumo e as classes do cabeçalho/rodapé dele ganharam o prefixo pf-:
+    #    sem isso o menu e o rodapé ficam sem estilo e o menu do celular não abre (01/12/2026)
+    casca = re.compile(r'(?<![\w-])(nav|nav-[\w-]+|lang-toggle|lang-option|rodape|rodape-[\w-]+|case-nav|case-detail|back-link-wrap)(?![\w-])')
+    for n in os.listdir(P):
+        if not n.endswith('.html'):
+            continue
+        fp = os.path.join(P, n)
+        h = open(fp, encoding='utf-8').read()
+        if '/assets/css/styles.css' not in h:
+            continue
+        if '/assets/prumo/tokens.css' not in h:
+            h = re.sub(r'(<link rel="stylesheet" href="/assets/css/styles.css"\s*/?>)', r'<link rel="stylesheet" href="/assets/prumo/tokens.css">\n\1', h, count=1)
+        h = re.sub(r'(\sclass=")([^"]*)(")', lambda m: m.group(1) + casca.sub(r'pf-\1', m.group(2)) + m.group(3), h)
+        open(fp, 'w', encoding='utf-8').write(h)
+    # o hub não carrega o base.css do Prumo: estas peças vinham do styles.css antigo do site
+    fp = os.path.join(P, 'index.html')
+    h = open(fp, encoding='utf-8').read()
+    hub_css = ('<style id="hub-pecas-site">.skip-link{position:absolute;left:var(--space-4);top:-48px;background:var(--color-action-primary-default);'
+               'color:var(--color-text-on-brand);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);z-index:100;transition:top .15s ease}'
+               '.skip-link:focus{top:var(--space-4)}'
+               '.btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);'
+               'font-family:var(--font);font-weight:500;font-size:.875rem;text-decoration:none;border:1px solid transparent;cursor:pointer}'
+               '.btn--primary{background:var(--color-action-primary-default);color:var(--color-text-on-brand)}'
+               '.btn--secondary{background:var(--color-surface-default);color:var(--foreground);border-color:var(--border)}'
+               '@media (hover:hover){.btn--primary:hover{background:var(--color-action-primary-hover)}.btn--secondary:hover{background:var(--surface-muted)}}'
+               '.field-help{font-size:.8125rem;color:var(--foreground-muted);margin:0}</style>')
+    if 'id="hub-pecas-site"' not in h:
+        h = h.replace('</head>', hub_css + '\n</head>', 1)
+        open(fp, 'w', encoding='utf-8').write(h)
+    fp = os.path.join(P, 'assets/css/prumo-a.css')
+    c = open(fp, encoding='utf-8').read()
+    # variáveis do site antigo que design-system.css e prumo-a.css ainda usam (o portfólio novo usa os tokens do Prumo)
+    compat = (':root{--font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--accent:#c9a227;--background-subtle:#f7f3ea;'
+              '--border:#dce3dd;--foreground:#17352a;--foreground-muted:#3d5449;--surface-muted:#e8efea;--tag-lilac:#c9b3ff;'
+              '--tag-mint:#7de2a6;--tag-sky:#8ed2ff;--tag-sun:#ffd84d;--brand-green:#102a21}\n')
+    if not c.startswith(':root{--font:'):
+        c = compat + c
+    c = re.sub(r'\.(nav-wrap|nav-name|nav-links|lang-option|lang-toggle|rodape[\w-]*|case-detail|back-link-wrap)(?![\w-])', r'.pf-\1', c)
+    open(fp, 'w', encoding='utf-8').write(c)
+
     open(os.path.join(OUT, '_redirects-prumo.txt'), 'w', encoding='utf-8').write(
         '/design-system /prumo/ 301\n/design-system.html /prumo/ 301\n')
     open(os.path.join(P, 'llms.txt'), 'w', encoding='utf-8').write(LLMS)
