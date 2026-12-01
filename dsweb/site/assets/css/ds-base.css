@@ -913,6 +913,117 @@ a.lang-switch__opt:active{transform:scale(.96);transition-duration:var(--duratio
 .option-list__item:has(input:disabled){cursor:not-allowed;opacity:.6}
 @media (hover:hover){.option-list__item:hover{background:var(--color-surface-muted)}.option-list__item:has(input:checked):hover{background:var(--color-surface-accent-subtle)}}
 @media (forced-colors:active){.option-list__item:has(input:checked){outline:2px solid Highlight}}
+/* ---------- v0.12: 8 peças vindas do portfólio do Érick (cases, protótipo, perfil) ----------
+   Personalização por marca SEM mexer na peça: troque só as variáveis num escopo seu, por exemplo
+   .minha-marca { --next-case-bg: ...; --next-case-accent: ...; --next-case-btn-bg: ...; --next-case-btn-fg: ...; --next-case-media-bg: ... } */
+
+/* case-hero: abertura de um case (cliente, tipo, título, resumo e o que o case mostra) */
+.case-hero{display:flex;flex-direction:column;gap:var(--space-5);padding-block:var(--space-4) var(--space-7)}
+.case-hero__brand{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.case-hero__client{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 var(--space-4);border:2px solid var(--color-text-default);border-radius:var(--radius-pill);background:var(--color-surface-default)}
+.case-hero__client img{display:block;height:40px;width:auto;max-width:160px;object-fit:contain}
+.case-hero__logo{height:36px;width:auto;align-self:flex-start}
+.case-hero__eyebrow{display:inline-flex;align-self:flex-start;align-items:center;background:var(--color-action-primary-default);color:var(--color-text-on-dark);font-weight:500;font-size:.75rem;letter-spacing:.6px;text-transform:uppercase;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill)}
+.case-hero__brand .case-hero__eyebrow{align-self:center;min-height:56px;padding:0 var(--space-4);font-size:.8125rem}
+.case-hero__title{font-weight:900;font-size:2.25rem;line-height:1.12;letter-spacing:-.5px;color:var(--color-action-primary-default);margin:0}
+.case-hero__sub{font-size:1.125rem;line-height:1.4;color:var(--color-text-muted);margin:0;max-width:66ch}
+.case-hero__lead{margin:0;font-weight:700;font-size:1.375rem;line-height:1.3;color:var(--color-text-default);max-width:34ch}
+.case-hero__anchor{margin:0;display:flex;flex-direction:column;gap:2px;padding-inline-start:var(--space-4);border-inline-start:4px solid var(--color-accent-decoration);font-size:1.0625rem;line-height:1.45;color:var(--color-text-default);max-width:60ch}
+.case-hero__anchor-label{font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-muted)}
+.case-hero__tags{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2);padding:0;margin:0}
+@media (min-width:768px){
+  .case-hero__title{font-size:4rem;line-height:1.06;letter-spacing:-1.5px}
+  .case-hero__sub{font-size:1.25rem;line-height:1.5}
+  .case-hero__lead{font-size:1.75rem;line-height:1.25}
+}
+
+/* case-narrative: as etapas do case em blocos (situação, tarefa, ação, resultado...) */
+.case-narrative{display:flex;flex-direction:column;gap:var(--space-5)}
+.case-narrative__section{display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-6) var(--space-5);border:1px solid var(--color-border-decorative);border-radius:var(--radius-2xl);background:var(--color-surface-default);min-width:0}
+.case-narrative--top .case-narrative__section:nth-child(even),.case-narrative--bottom .case-narrative__section:nth-child(odd){background:var(--color-surface-muted)}
+.case-narrative__eyebrow{font-weight:500;font-size:.75rem;letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-muted);margin:0}
+.case-narrative__title{font-weight:600;font-size:1.625rem;line-height:1.25;color:var(--color-action-primary-default);margin:0}
+.case-narrative__body{font-size:1.0625rem;line-height:1.55;color:var(--color-text-muted);margin:0}
+@media (min-width:768px){
+  .case-narrative__section{padding:var(--space-7)}
+  .case-narrative__title{font-size:2rem;line-height:1.25}
+  .case-narrative__body{font-size:1.125rem;line-height:1.55}
+}
+@media (min-width:1100px){.case-narrative--top{grid-area:top}.case-narrative--bottom{grid-area:bottom}}
+
+/* video-embed: vídeo incorporado com título, introdução e link alternativo */
+.video-embed{min-width:0}
+.video-embed__eyebrow{font-weight:500;font-size:.75rem;letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 var(--space-2)}
+.video-embed__intro{font-size:1rem;line-height:1.5;color:var(--color-text-muted);margin:0 0 var(--space-4)}
+.video-embed__frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;background:var(--video-embed-bg,var(--color-text-default))}
+.video-embed__frame iframe,.video-embed__frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-embed__fallback{margin-top:var(--space-3);font-size:.875rem}
+.video-embed__fallback a{color:var(--color-action-primary-default);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* case-summary: faixa de fechamento do case (resultado em uma frase e a fonte) */
+.case-summary{background:var(--color-action-primary-default);color:var(--color-text-on-dark);padding-block:var(--space-7);display:flex;flex-direction:column;gap:var(--space-5)}
+.case-summary__eyebrow{font-weight:500;font-size:.8125rem;letter-spacing:.6px;text-transform:uppercase;color:var(--case-summary-accent,var(--color-tag-mint));margin:0}
+.case-summary__title{font-weight:900;font-size:2rem;line-height:1.1;margin:0;color:var(--color-text-on-dark)}
+.case-summary__closing{font-size:1.1875rem;line-height:1.4;color:var(--color-text-on-dark);margin:0;max-width:72ch}
+.case-summary__source{font-size:.8125rem;color:var(--color-text-on-dark);opacity:.8;margin:0}
+@media (min-width:768px){.case-summary{padding-block:var(--space-9)}.case-summary__title{font-size:3rem}.case-summary__closing{font-size:1.375rem}}
+
+/* next-case: cartão grande que leva ao próximo case (o cartão inteiro é o link) */
+.next-case{display:block;padding-block:var(--space-8)}
+.next-case__card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--radius-2xl);overflow:hidden;background:var(--next-case-bg,var(--color-surface-brand));color:var(--color-text-on-dark);text-decoration:none}
+.next-case__body{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-2);padding:var(--space-6) var(--space-5)}
+.next-case__eyebrow{color:var(--color-text-on-dark);margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.next-case__title{position:relative;display:block;margin:0;font-size:2rem;font-weight:800;line-height:1.1;color:var(--color-text-on-dark)}
+.next-case__title::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform var(--duration-base) var(--ease-out);pointer-events:none}
+.next-case__metric{margin:var(--space-2) 0 0;font-weight:900;font-size:clamp(2rem,6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:var(--next-case-accent,var(--color-highlight-sun))}
+.next-case__label{margin:0;font-size:1rem;font-weight:600;color:var(--color-text-on-dark)}
+.next-case__btn{margin-top:var(--space-4);pointer-events:none;background:var(--next-case-btn-bg,var(--color-highlight-sun));color:var(--next-case-btn-fg,var(--color-text-on-highlight))}
+.next-case__media{background:var(--next-case-media-bg,var(--color-surface-muted));display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.next-case__media img{width:100%;height:auto;display:block}
+.next-case__card:focus-visible{outline:3px solid var(--color-text-default);outline-offset:4px}
+.next-case__card:focus-visible .next-case__title::after{transform:scaleX(1)}
+@media (hover:hover){.next-case__card:hover{box-shadow:var(--elevation-1)}.next-case__card:hover .next-case__title::after{transform:scaleX(1)}}
+@media (min-width:900px){.next-case__card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.next-case__body{padding:var(--space-8) var(--space-7)}}
+@media (prefers-reduced-motion:reduce){.next-case__title::after{transition:none}}
+
+/* prototype-frame: protótipo navegável (iframe) na proporção de um celular, com tela cheia */
+.prototype-frame{position:relative;border-radius:var(--radius-2xl);overflow:hidden;aspect-ratio:388/828;width:min(100%,460px);height:auto;margin:0 auto}
+.prototype-frame__screen{width:100%;height:100%;border:none;display:block;background:var(--prototype-frame-bg,var(--color-text-default))}
+.prototype-frame__exit{display:none;position:absolute;top:var(--space-3);right:var(--space-3);z-index:5;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-pill);font:600 .875rem/1 var(--font-base);cursor:pointer;background:var(--color-surface-default);color:var(--color-text-default);border:2px solid var(--color-text-default);box-shadow:var(--elevation-1)}
+@media (max-width:1099px){
+  .prototype-frame{aspect-ratio:390/780;width:min(calc(100% - var(--space-5)),340px);border-radius:calc(var(--radius-2xl) * var(--ps,.85))}
+  .prototype-frame__screen{position:absolute;top:0;left:0;width:390px;height:780px;max-width:none;transform-origin:0 0;transform:scale(var(--ps,.85))}
+}
+@media (max-width:767px){.prototype-frame{width:min(calc(100% - var(--space-6)),320px)}}
+.prototype-frame:fullscreen,.prototype-frame:-webkit-full-screen{width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;background:var(--prototype-frame-bg,var(--color-text-default))}
+.prototype-frame:fullscreen .prototype-frame__exit,.prototype-frame:-webkit-full-screen .prototype-frame__exit{display:inline-flex}
+.prototype-frame:fullscreen .prototype-frame__screen,.prototype-frame:-webkit-full-screen .prototype-frame__screen{position:absolute;top:0;left:50%;width:390px;height:calc(100vh / var(--prototype-frame-fs,1));max-width:none;transform:translateX(-50%) scale(var(--prototype-frame-fs,1));transform-origin:top center}
+@media (max-width:820px){.prototype-frame:fullscreen .prototype-frame__screen,.prototype-frame:-webkit-full-screen .prototype-frame__screen{width:100vw;height:100%;transform:translateX(-50%)}}
+
+/* profile-bio: foto, texto de apresentação, formação e cursos */
+.profile-bio{display:flex;flex-direction:column;gap:var(--space-7);padding-block:var(--space-7) var(--space-8)}
+.profile-bio__photo{flex:0 0 auto;width:220px;margin-inline:auto}
+.profile-bio__photo img{width:100%;height:auto;display:block}
+.profile-bio__body{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--space-6)}
+.profile-bio__text{font-size:1rem;line-height:1.625;color:var(--color-text-default);margin:0 0 var(--space-4)}
+.profile-bio__text:last-child{margin-bottom:0}
+.profile-bio__label{font-weight:500;font-size:.875rem;color:var(--color-text-muted);margin:0 0 var(--space-2)}
+.profile-bio__chips{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0}
+.profile-bio__chips li{color:var(--color-text-on-highlight);font-weight:500;font-size:.875rem;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);min-height:32px;display:inline-flex;align-items:center}
+.profile-bio__chips li:nth-child(5n+1){background:var(--color-tag-lilac)}
+.profile-bio__chips li:nth-child(5n+2){background:var(--color-tag-mint)}
+.profile-bio__chips li:nth-child(5n+3){background:var(--color-tag-sky)}
+.profile-bio__chips li:nth-child(5n+4){background:var(--color-tag-amber)}
+.profile-bio__chips li:nth-child(5n+5){background:var(--color-tag-lime)}
+@media (min-width:640px){.profile-bio__photo{width:280px;margin-inline:0}}
+@media (min-width:900px){.profile-bio{flex-direction:row;align-items:flex-start;gap:var(--space-8)}.profile-bio__photo{width:340px}}
+
+/* avatar-toy: foto ou ilustração que reage ao toque (brincadeira opcional, sempre um botão de verdade) */
+.avatar-toy{display:block;position:relative;flex-shrink:0;width:var(--avatar-toy-size,96px);min-width:44px;min-height:44px;padding:0;border:none;background:none;cursor:pointer;border-radius:var(--radius-lg);transition:transform var(--duration-release) var(--ease-out)}
+.avatar-toy__img{display:block;position:relative;z-index:1;width:100%;height:auto;transition:transform var(--duration-fast) ease}
+.avatar-toy:active{transform:translateY(1px) scale(.97);transition-duration:var(--duration-press)}
+@media (hover:hover){.avatar-toy:hover .avatar-toy__img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.avatar-toy,.avatar-toy__img{transition:none}.avatar-toy:active{transform:none}@media (hover:hover){.avatar-toy:hover .avatar-toy__img{transform:none}}}
 /* ==========================================================================
    v0.7 Camada Material (Material 3 Expressive adaptado ao Prumo)
    Mesmas decisões do Material: camada de estado (8% hover, 10% foco e toque),

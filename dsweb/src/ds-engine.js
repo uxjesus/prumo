@@ -388,7 +388,11 @@
   }
   function changelogMd(d, A) {
     return ['# Histórico de mudanças', '', 'Formato: versão, data, o que mudou. Mantenha a mais nova no topo.', '',
-      '## ' + (A.catalog.version || '0.11.0') + ' - 2026-12-01',
+      '## ' + (A.catalog.version || '0.12.0') + ' - 2026-12-01',
+      '- 8 componentes novos vindos do portfólio do Érick (106 no total): Abertura de case (case-hero), Etapas do case (case-narrative), Vídeo incorporado (video-embed), Fechamento do case (case-summary), Próximo case (next-case), Moldura de protótipo (prototype-frame), Perfil (profile-bio) e Avatar que reage (avatar-toy).',
+      '- Cores por marca sem mexer na peça: a peça lê variáveis (ex.: --next-case-bg), e o seu escopo troca só elas. O fiscal aceita, porque nenhuma regra muda a peça por fora.',
+      '- O portfólio erickjesus.com passou a ser feito com o Prumo e é aprovado pelo fiscal.', '',
+      '## 0.11.0 - 2026-12-01',
       '- Fiscal do Prumo (fiscal.cjs e FISCAL.md): um comando que aprova ou reprova o site. Confere peças inventadas ou mal montadas, tokens soltos, contraste AAA, toque de 44 px, foco, hover só com mouse, básico da página e dark patterns óbvios, em 4 larguras.',
       '- Ciclo de correção: com --ciclo o fiscal guarda as tentativas e manda a IA parar (PRECISA DE HUMANO) quando não há progresso, depois de 5 tentativas ou quando um erro volta. Cada erro diz se a IA corrige ou se é decisão de uma pessoa.',
       '- Exceções só em prumo-fiscal.json, com motivo, sempre visíveis no relatório.',

@@ -181,7 +181,7 @@ function fiscalNucleo(E) {
         if (/:focus(?!-visible)(?!:not)/.test(sel) && !/:not\(:focus-visible\)/.test(sel)) add('foco-removido', 'erro', arquivo, r.linha, sel.slice(0, 80), 'outline: none no :focus.');
       }
       // peça do Prumo alterada por fora: o "sujeito" do seletor (último pedaço) é uma classe do Prumo
-      const ultimo = sel.split(',').map(s => s.trim().split(/[\s>+~]+/).pop());
+      const ultimo = sel.split(/,(?![^(]*\))/).map(s => s.trim().replace(/:(has|not|is|where)\((?:[^()]|\([^()]*\))*\)/g, '').split(/[\s>+~]+/).pop());
       const alvoPrumo = ultimo.map(u => (u.match(/\.(-?[_a-zA-Z][\w-]*)/g) || []).map(x => x.slice(1))).flat().filter(c => CLASSES_PRUMO.has(c));
       if (alvoPrumo.length) {
         const visuais = decl.filter(([p]) => PROPS_VISUAIS.test(p)).map(([p]) => p);
