@@ -398,8 +398,12 @@
         e.preventDefault();
         var ok = form.querySelector('.form-success');
         if (!ok) { ok = document.createElement('p'); ok.className = 'form-success'; ok.setAttribute('role', 'status'); form.appendChild(ok); }
+        // Ícone fixo + texto num span: a região anunciada muda só o texto, e o ícone fica alinhado à primeira linha.
+        if (!ok.querySelector('svg,.icon')) ok.insertAdjacentHTML('afterbegin', '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>');
+        var txt = ok.querySelector('.form-success__text');
+        if (!txt) { txt = document.createElement('span'); txt.className = 'form-success__text'; Array.prototype.slice.call(ok.childNodes).forEach(function (n) { if (n.nodeType === 3) txt.appendChild(n); }); ok.appendChild(txt); }
         var msg = form.getAttribute('data-ds-success');
-        if (msg !== '') { ok.textContent = ''; setTimeout(function () { ok.textContent = msg || 'Tudo certo. Recebemos as suas informações.'; }, 30); }
+        if (msg !== '') { txt.textContent = ''; setTimeout(function () { txt.textContent = msg || 'Tudo certo. Recebemos as suas informações.'; }, 30); }
       }
       // Avisa a página que o formulário passou na validação (os modelos usam para seguir para a próxima etapa).
       form.dispatchEvent(new CustomEvent('ds:valid', { bubbles: true }));
