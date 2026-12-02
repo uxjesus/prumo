@@ -57,7 +57,11 @@ a:is(.card,.card--link,.work-card,.idea-card,.pcard,.back-link,.seq-nav__link,.l
 .field-help{margin:0;font-size:.875rem;color:var(--color-text-muted)}
 .field-error{margin:0;font-size:.875rem;font-weight:600;color:var(--color-text-error)}
 .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--color-text-error);border-width:2px}
-.form-success{margin:0;padding:var(--space-4);border-radius:var(--radius-md);background:var(--color-surface-muted);color:var(--color-text-default);font-weight:600}
+/* Mensagem de sucesso do formulário: mesma forma do alerta de sucesso. Ícone fixo à esquerda, centrado na
+   primeira linha (1lh = altura de uma linha); o texto quebra alinhado ao próprio texto, nunca embaixo do ícone. */
+.form-success{display:flex;align-items:flex-start;gap:var(--space-3);margin:0;padding:var(--space-4);border:2px solid var(--color-feedback-success-border);border-left-width:8px;border-radius:var(--radius-md);background:var(--color-feedback-success-surface);color:var(--color-feedback-success-text);font-weight:600}
+.form-success>:is(svg,.icon){flex:none;width:1.5rem;height:1.5rem;margin-top:.1em;margin-top:calc((1lh - 1.5rem) / 2)}
+.form-success:focus{outline:none}.form-success:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
 /* metric-card */
 .metric-card{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-muted);color:var(--color-text-default)}
@@ -192,7 +196,7 @@ a.site-header__brand,.site-header__brand{display:inline-flex;align-items:center;
 .alert--success{--alert-border:var(--color-feedback-success-border);--alert-surface:var(--color-feedback-success-surface);--alert-text:var(--color-feedback-success-text)}
 .alert--warning{--alert-border:var(--color-feedback-warning-border);--alert-surface:var(--color-feedback-warning-surface);--alert-text:var(--color-feedback-warning-text)}
 .alert--error{--alert-border:var(--color-feedback-error-border);--alert-surface:var(--color-feedback-error-surface);--alert-text:var(--color-feedback-error-text)}
-.alert .icon{margin-top:2px;width:1.5rem;height:1.5rem}
+.alert .icon{flex:none;margin-top:2px;margin-top:calc((1lh - 1.5rem) / 2);width:1.5rem;height:1.5rem}
 .alert__body{flex:1;min-width:0}
 .alert__title{margin:0 0 var(--space-1);font-weight:800}
 .alert__text{margin:0}
