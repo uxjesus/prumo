@@ -3,6 +3,11 @@
 Cada versão nova entra aqui, da mais nova para a mais antiga.
 Item que começa com **QUEBRA** muda algo que um projeto já usa: o atualizador não instala sozinho e pede o OK de uma pessoa.
 
+## 0.12.10 (2026-12-02)
+- A mensagem de sucesso do formulário (`.form-success`) ganhou a forma do alerta de sucesso: borda, cor de sucesso e ícone à esquerda centrado na primeira linha. Quando o texto quebra, a segunda linha alinha com o texto, não embaixo do ícone.
+- O formulário de demonstração (`data-ds-demo`) agora mostra o ícone de check junto da mensagem.
+- O ícone do alerta (`.alert .icon`) também se alinha pela primeira linha, em qualquer tamanho de fonte.
+
 ## 0.12.9 (2026-12-01)
 - Regras novas no manual que a IA lê (AGENTS.md, CLAUDE.md e .cursorrules do pacote): pesquisar como o mercado faz hoje antes de decidir, citar as fontes e entregar com qualidade máxima por padrão.
 - Fiscal: com `--json`, o relatório grande não chega mais cortado quando outro programa lê a saída.
