@@ -54,7 +54,7 @@ comps = comps + CD.N
 # Atomic Design (Brad Frost): nível de cada peça. Átomo = não dá para dividir; molécula = poucos átomos com uma função;
 # organismo = seção completa da interface; template = esqueleto de página. Tokens são o nível abaixo do átomo; páginas, o acima do template.
 ATOMOS = {'button', 'tag', 'badge', 'avatar', 'divider', 'spinner', 'skeleton', 'progress', 'icon-button', 'wcag-badge'}
-ORGANISMOS_EXTRA = {'site-header', 'site-footer', 'modal', 'drawer', 'command-palette', 'table', 'cta-banner'}
+ORGANISMOS_EXTRA = {'site-header', 'site-footer', 'modal', 'drawer', 'bottom-sheet', 'command-palette', 'table', 'cta-banner'}
 for c in comps:
     if c['name'] in ATOMOS: c['level'] = 'atomo'
     elif c['name'] in ORGANISMOS_EXTRA: c['level'] = 'organismo'
@@ -68,6 +68,32 @@ def _versao_prumo():
     except Exception:
         return "0.0.0"
 PRUMO_VERSAO = _versao_prumo()
+
+def _changelog_md():
+    """CHANGELOG.md do pacote: sai do MUDANCAS.md do repositório (a fonte real). No lançamento
+    (PRUMO_VERSAO definido), as notas ainda em mudancas/ entram no topo como a versão nova."""
+    raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    try:
+        mud = open(os.path.join(raiz, 'MUDANCAS.md'), encoding='utf-8').read().replace('\r\n', '\n')
+    except Exception:
+        return None
+    i = mud.find('\n## ')
+    corpo = mud[i + 1:].strip() + '\n' if i >= 0 else ''
+    if os.environ.get('PRUMO_VERSAO'):
+        import re, datetime
+        pasta, notas = os.path.join(raiz, 'mudancas'), []
+        for nome in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+            if not nome.endswith('.md') or nome.lower() == 'readme.md': continue
+            txt = open(os.path.join(pasta, nome), encoding='utf-8').read().replace('\r\n', '\n')
+            m = re.match(r'^---\n([\s\S]*?)\n---\n?([\s\S]*)$', txt)
+            if not m: continue
+            tipo = (re.search(r'^tipo:\s*([a-z]+)', m.group(1), re.M) or [None, ''])[1]
+            itens = [re.sub(r'^\s*-\s+', '', l).strip() for l in m.group(2).split('\n') if re.match(r'^\s*-\s+\S', l)]
+            notas.append((tipo, itens))
+        itens = [('**QUEBRA**: ' + i) for t, its in notas if t == 'quebra' for i in its] + [i for t in ('novo', 'ajuste') for tt, its in notas if tt == t for i in its]
+        if itens and f'## {PRUMO_VERSAO} (' not in corpo:
+            corpo = f'## {PRUMO_VERSAO} ({datetime.date.today().isoformat()})\n' + '\n'.join('- ' + i for i in itens) + '\n\n' + corpo
+    return corpo
 catalog = {"name": "Catálogo de componentes", "version": PRUMO_VERSAO, "categories": CD.CAT, "components": [{k: v for k, v in c.items() if k not in ('schema','example','behavior')} | {"schema": f"schemas/{c['name']}.schema.json", "example": f"components/{c['name']}.html", "usesJs": bool(c.get('behavior'))} for c in comps]}
 
 guardrails = [
@@ -142,7 +168,7 @@ for _f in (f'{SRC}/base.css', f'{SRC}/pecas-portfolio.css', f'{SRC}/pecas-cases.
     _n = _hs.unscoped(_hs.parse(open(_f, encoding='utf-8').read())[0])
     if _n: raise SystemExit(f'{_f}: {_n} regra(s) com :hover fora de @media (hover: hover). Rode: python3 src/hover_scope.py {_f}')
 BASE = open(f'{SRC}/base.css', encoding='utf-8').read() + open(f'{SRC}/pecas-portfolio.css', encoding='utf-8').read() + open(f'{SRC}/pecas-cases.css', encoding='utf-8').read() + open(f'{SRC}/pecas-site.css', encoding='utf-8').read() + open(f'{SRC}/modelos.css', encoding='utf-8').read() + open(f'{SRC}/material.css', encoding='utf-8').read(); JS = open(f'{SRC}/ds-components.js', encoding='utf-8').read()
-assets = dict(dodMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','definicao-de-pronto.md'),encoding='utf-8').read(), mcpServer=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','mcp-servidor.cjs'),encoding='utf-8').read(), fiscalJs=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.cjs'),encoding='utf-8').read(), fiscalMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.md'),encoding='utf-8').read(), conceptsMd=concepts_data.to_markdown(), templates=[dict({k: t[k] for k in ('id','title','desc','body')}, group=t.get('group', t['id'])) for t in templates_pages.TEMPLATES], lang='pt', componentsJs=JS, licenseMit=MIT, licenseCc=CC, categories=CD.CAT, examples=[{"id": c['name'], "title": c['title'], "category": c['category'], "example": c['example'], "behavior": c.get('behavior'), "level": c.get('level'), "purpose": c['purpose']} for c in comps], baseCss=BASE, catalog=catalog, schemas=schemas, guardrails=guardrails, aiRules=ai_rules, aiA11y=ai_a11y, aiChecklist=ai_check, intentDescriptions=intent_desc, a11y=A11Y)
+assets = dict(dodMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','definicao-de-pronto.md'),encoding='utf-8').read(), mcpServer=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','mcp-servidor.cjs'),encoding='utf-8').read(), fiscalJs=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.cjs'),encoding='utf-8').read(), fiscalMd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','fiscal.md'),encoding='utf-8').read(), conceptsMd=concepts_data.to_markdown(), templates=[dict({k: t[k] for k in ('id','title','desc','body')}, group=t.get('group', t['id'])) for t in templates_pages.TEMPLATES], lang='pt', componentsJs=JS, licenseMit=MIT, licenseCc=CC, categories=CD.CAT, changelogMd=_changelog_md(), examples=[{"id": c['name'], "title": c['title'], "category": c['category'], "example": c['example'], "behavior": c.get('behavior'), "level": c.get('level'), "purpose": c['purpose']} for c in comps], baseCss=BASE, catalog=catalog, schemas=schemas, guardrails=guardrails, aiRules=ai_rules, aiA11y=ai_a11y, aiChecklist=ai_check, intentDescriptions=intent_desc, a11y=A11Y)
 json.dump(assets, open(f'{OUT}/ds-assets.json', 'w', encoding='utf-8'), ensure_ascii=False)
 open(f'{OUT}/ds-assets.js', 'w', encoding='utf-8').write('window.DS_ASSETS=' + json.dumps(assets, ensure_ascii=False) + ';\n')
 print('assets ok | a11y itens:', len(A11Y), '| componentes:', len(comps))

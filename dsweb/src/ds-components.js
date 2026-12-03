@@ -81,22 +81,56 @@
   }
 
   // ---------- dialog (modal, drawer, paleta) ----------
-  DS.open = function (dlg) {
+  DS.open = function (dlg, opener) {
     if (!dlg) return;
+    // quem abriu: guardado antes do showModal, porque o Safari não põe foco no botão ao clicar
+    var volta = opener || document.activeElement;
     if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
     document.documentElement.style.overflow = 'hidden';
-    dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; }, { once: true });
+    dlg.addEventListener('close', function () {
+      document.documentElement.style.overflow = ''; dlg.style.transform = ''; dlg.style.transition = '';
+      var a = document.activeElement;
+      if (volta && volta !== document.body && document.contains(volta) && (!a || a === document.body || dlg.contains(a))) volta.focus();
+    }, { once: true });
     dlg.dispatchEvent(new CustomEvent('ds:open'));
   };
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-ds-open]');
-    if (o) { DS.open(document.getElementById(o.getAttribute('data-ds-open'))); return; }
+    if (o) { DS.open(document.getElementById(o.getAttribute('data-ds-open')), o); return; }
     var c = e.target.closest('[data-ds-close]');
     if (c) { var d = c.closest('dialog'); if (d) d.close(); return; }
     if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close(); // clique no fundo escurecido
     var dm = e.target.closest('[data-ds-dismiss]');
     if (dm) { var a = dm.closest('.alert'); if (a) a.remove(); }
   });
+
+  // ---------- bottom sheet: arrastar o topo para baixo fecha (alternativas sem arrastar: Fechar, Esc, toque no fundo) ----------
+  var SHEET_MQ = '(max-width: 47.99rem)', arrasto = null;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || !e.target.closest) return;
+    var head = e.target.closest('.modal--sheet .modal__head');
+    if (!head || e.target.closest('button,a,input,select,textarea,[tabindex]')) return;
+    var dlg = head.closest('.modal--sheet');
+    if (!dlg.open || !(window.matchMedia && window.matchMedia(SHEET_MQ).matches)) return;
+    arrasto = { dlg: dlg, id: e.pointerId, y: e.clientY, t: Date.now(), dy: 0 };
+    if (head.setPointerCapture) try { head.setPointerCapture(e.pointerId); } catch (x) {}
+    dlg.style.transition = 'none';
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    arrasto.dy = Math.max(0, e.clientY - arrasto.y);
+    arrasto.dlg.style.transform = arrasto.dy ? 'translateY(' + arrasto.dy + 'px)' : '';
+  });
+  function soltar(e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    var a = arrasto; arrasto = null;
+    var rapido = a.dy > 40 && a.dy / Math.max(1, Date.now() - a.t) > 0.5;
+    if (e.type === 'pointerup' && (a.dy > a.dlg.offsetHeight * 0.3 || rapido)) { a.dlg.style.transform = ''; a.dlg.style.transition = ''; a.dlg.close(); return; }
+    a.dlg.style.transition = motionOff() ? 'none' : 'transform var(--duration-fast) var(--ease)';
+    a.dlg.style.transform = '';
+  }
+  document.addEventListener('pointerup', soltar);
+  document.addEventListener('pointercancel', soltar);
 
   // ---------- abas ----------
   function initTabs(root) {

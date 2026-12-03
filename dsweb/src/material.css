@@ -122,6 +122,7 @@
 .tooltip__content{border-radius:var(--radius-sm)}
 .modal,.cmdk{border-radius:var(--radius-2xl);box-shadow:var(--elevation-3)}
 .drawer{border-radius:var(--radius-2xl) 0 0 var(--radius-2xl)}
+@media (max-width:47.99rem){.modal--sheet{border-radius:var(--radius-2xl) var(--radius-2xl) 0 0}}
 .toast-region>*{box-shadow:var(--elevation-3)}
 .cookie{border:0;box-shadow:var(--elevation-3)}
 .fab{min-height:56px;border-radius:var(--radius-lg);background-color:var(--color-surface-muted);color:var(--color-text-default);box-shadow:var(--elevation-3)}
