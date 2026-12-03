@@ -387,8 +387,9 @@
       '## Peça para a IA ajudar', 'Cole no seu assistente: "Leia AGENTS.md e COMO-EVOLUIR.md. Crie o componente X reaproveitando o que já existe e siga o checklist final."', ''].join('\n');
   }
   function changelogMd(d, A) {
-    return ['# Histórico de mudanças', '', 'Formato: versão, data, o que mudou. Mantenha a mais nova no topo.', '',
-      '## ' + (A.catalog.version || '0.12.0') + ' - 2026-12-01',
+    var cab = ['# Histórico de mudanças', '', 'Formato: versão, data, o que mudou. Mantenha a mais nova no topo.', ''];
+    var hist = [
+      '## 0.12.0 - 2026-12-01',
       '- 8 componentes novos vindos do portfólio do Érick (106 no total): Abertura de case (case-hero), Etapas do case (case-narrative), Vídeo incorporado (video-embed), Fechamento do case (case-summary), Próximo case (next-case), Moldura de protótipo (prototype-frame), Perfil (profile-bio) e Avatar que reage (avatar-toy).',
       '- Cores por marca sem mexer na peça: a peça lê variáveis (ex.: --next-case-bg), e o seu escopo troca só elas. O fiscal aceita, porque nenhuma regra muda a peça por fora.',
       '- O portfólio erickjesus.com passou a ser feito com o Prumo e é aprovado pelo fiscal.', '',
@@ -430,7 +431,10 @@
       '- Fonte "portfólio" (texto em Archivo, títulos em Bricolage Grotesque 800), raio grande de 24px e tokens de movimento (pressionar, soltar, entrar, elevar).',
       '- Novos componentes: faixa de logos com pausa, card de ideia, selo de acessibilidade e troca de idioma (92 no total).', '',
       '## 0.4.0 - 2026-11-17', '- Novos organismos: login, cadastro, recuperar senha, verificação em duas etapas, configurações, perfil, pagamento (cartão, Pix e boleto, só interface), carrinho, resumo, endereço com CEP, pedido confirmado, vitrine, busca, rastreio, cabeçalho do app, menu lateral, barra de abas, notificações, painel de indicadores, tabela com ordenação, onboarding, página de erro, aviso de cookies, chat, comentários, hero, benefícios, números, depoimentos, planos, FAQ, contato, newsletter.', '- Novas moléculas: campo de senha, código OTP, quantidade, envio de arquivos, calendário.', '- 6 templates de página (landing, autenticação, dashboard, checkout, artigo, erro).', '- Validação de formulário em português (`data-ds-validate`) e campo `level` em todos os componentes.', '',
-      '## 0.3.0', '- 43 componentes, tokens de feedback, sombra e movimento, licença MIT + CC BY 4.0.', ''].join('\n');
+      '## 0.3.0', '- 43 componentes, tokens de feedback, sombra e movimento, licença MIT + CC BY 4.0.', ''];
+    // a lista de verdade vem do MUDANCAS.md do repositório (A.changelogMd); o histórico antigo (0.9 para trás) continua daqui
+    if (A.changelogMd) return cab.concat([A.changelogMd.trim(), ''], hist.slice(hist.indexOf('## 0.9.0 - 2026-11-30'))).join('\n') + '\n';
+    return cab.concat(hist).join('\n');
   }
   var TEMPLATE_HTML = '<!-- Template de componente novo. Troque os textos entre [colchetes]. Use SOMENTE tokens. -->\n<section class="card" aria-labelledby="ex-novo-t">\n  <h2 id="ex-novo-t">[Título]</h2>\n  <p>[Texto curto e direto]</p>\n  <!-- Todo controle precisa de nome acessível, foco visível e alvo de 44px. -->\n  <a class="btn btn--primary" href="#">[Ação clara]</a>\n</section>\n';
   function usageMd(d, A) {
